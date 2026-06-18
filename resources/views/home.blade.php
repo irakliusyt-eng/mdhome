@@ -2971,3 +2971,101 @@ document.addEventListener("DOMContentLoaded", function(){
 
 </body>
 </html>
+
+<style>
+@media (max-width: 768px){
+
+    .bank-calc{
+        margin: 22px 14px !important;
+        padding: 18px !important;
+        border-radius: 28px !important;
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)) !important;
+        border: 1px solid rgba(255,255,255,.14) !important;
+        box-shadow: 0 24px 70px rgba(0,0,0,.35) !important;
+        overflow: hidden !important;
+    }
+
+    body.light .bank-calc{
+        background: linear-gradient(180deg, #ffffff, #f4f7fb) !important;
+        border-color: #e5e9f0 !important;
+        box-shadow: 0 20px 55px rgba(20,30,50,.12) !important;
+    }
+
+    .bank-calc h2,
+    .bank-calc .section-title{
+        font-size: 22px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 10px !important;
+        text-align: left !important;
+    }
+
+    .bank-calc p{
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+        opacity: .82 !important;
+    }
+
+    .bank-calc input,
+    .bank-calc select{
+        width: 100% !important;
+        height: 56px !important;
+        border-radius: 18px !important;
+        font-size: 16px !important;
+        padding: 0 16px !important;
+        margin-top: 10px !important;
+        background: rgba(255,255,255,.09) !important;
+        border: 1px solid rgba(255,255,255,.14) !important;
+        color: inherit !important;
+        outline: none !important;
+    }
+
+    body.light .bank-calc input,
+    body.light .bank-calc select{
+        background: #fff !important;
+        border-color: #dde4ee !important;
+    }
+
+    .bank-calc button{
+        width: 100% !important;
+        height: 58px !important;
+        border-radius: 20px !important;
+        margin-top: 14px !important;
+        font-size: 16px !important;
+        font-weight: 900 !important;
+        border: none !important;
+        background: linear-gradient(135deg, #ff2f2f, #ff7a18) !important;
+        color: #fff !important;
+        box-shadow: 0 14px 35px rgba(255,55,55,.30) !important;
+    }
+
+    .bank-result,
+    .installment-result,
+    #bankResult,
+    #installmentResult{
+        margin-top: 16px !important;
+        padding: 16px !important;
+        border-radius: 22px !important;
+        background: rgba(255,255,255,.08) !important;
+        border: 1px solid rgba(255,255,255,.12) !important;
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+
+    body.light .bank-result,
+    body.light .installment-result,
+    body.light #bankResult,
+    body.light #installmentResult{
+        background: #fff !important;
+        border-color: #e3e8f0 !important;
+    }
+
+    .bank-calc .calc-grid,
+    .bank-calc .form-grid,
+    .bank-calc .bank-grid{
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+}
+</style>
