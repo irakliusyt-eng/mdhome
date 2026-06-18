@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MDSHOP | Premium Fitness Store</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--red:#ff1744;
+--red2:#ff4d6d;
+--dark:#060606;
+--dark2:#101010;
+--card:#171717;
+--text:#ffffff;
+--muted:#a9a9a9;
+--line:#2a2a2a;
+--bg:#060606;
+--white:#ffffff;
+}
+body.light{
+--red:#0f172a;
+--red2:#334155;
+--dark:#f6f6f6;
+--dark2:#ffffff;
+--card:#ffffff;
+--text:#111111;
+--muted:#666666;
+--line:#e5e5e5;
+--bg:#f6f6f6;
+}
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+overflow-x:hidden;
+transition:.25s;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1280px,92%);margin:auto}
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+padding:15px 24px;
+border-radius:999px;
+font-weight:900;
+border:0;
+cursor:pointer;
+transition:.25s;
+}
+.btn-red{
+background:linear-gradient(135deg,var(--red),var(--red2));
+color:white;
+box-shadow:0 18px 45px rgba(255,23,68,.28);
+}
+.btn-dark{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+}
+header{
+position:fixed;
+top:20px;
+left:0;
+right:0;
+z-index:100;
+}
+.nav{
+height:76px;
+padding:0 18px 0 26px;
+border-radius:999px;
+background:rgba(12,12,12,.72);
+border:1px solid rgba(255,255,255,.13);
+backdrop-filter:blur(22px);
+box-shadow:0 25px 80px rgba(0,0,0,.38);
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+body.light .nav{
+background:rgba(255,255,255,.86);
+border-color:#e5e5e5;
+}
+.logo{
+font-size:29px;
+font-weight:900;
+letter-spacing:-1px;
+display:flex;
+align-items:center;
+gap:10px;
+}
+.logo:before{
+content:"";
+width:34px;
+height:34px;
+border-radius:12px;
+background:linear-gradient(135deg,var(--red),var(--red2));
+box-shadow:0 0 28px rgba(255,23,68,.38);
+}
+.logo span{color:var(--red)}
+.menu{
+display:flex;
+gap:8px;
+background:rgba(255,255,255,.06);
+padding:7px;
+border-radius:999px;
+border:1px solid rgba(255,255,255,.08);
+}
+body.light .menu{background:#f1f1f1;border-color:#e5e5e5}
+.menu a{
+padding:13px 17px;
+border-radius:999px;
+font-size:13px;
+font-weight:900;
+color:var(--text);
+transition:.25s;
+}
+.menu a:hover{background:var(--red);color:#fff}
+.actions{display:flex;gap:10px;align-items:center}
+.icon{
+width:46px;
+height:46px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.12);
+display:grid;
+place-items:center;
+font-weight:900;
+cursor:pointer;
+}
+body.light .icon{background:#fff;border-color:#ddd}
+
+.hero{
+min-height:760px;
+position:relative;
+overflow:hidden;
+background:var(--dark);
+}
+.hero:before{
+content:"";
+position:absolute;
+inset:0;
+background:
+linear-gradient(90deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.63) 42%,rgba(0,0,0,.18) 100%),
+url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1800&q=90') right center/cover;
+}
+body.light .hero:before{
+background:
+linear-gradient(90deg,rgba(255,255,255,.96) 0%,rgba(255,255,255,.82) 42%,rgba(255,255,255,.18) 100%),
+url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1800&q=90') right center/cover;
+}
+.hero-grid{
+position:relative;
+z-index:2;
+min-height:760px;
+display:grid;
+grid-template-columns:1fr .88fr;
+gap:32px;
+align-items:center;
+padding-top:90px;
+}
+.badge{
+display:inline-flex;
+padding:11px 16px;
+border-radius:999px;
+background:rgba(255,23,68,.12);
+border:1px solid rgba(255,23,68,.25);
+color:var(--red2);
+font-weight:900;
+margin-bottom:22px;
+}
+h1{
+font-size:74px;
+line-height:.9;
+letter-spacing:-4px;
+margin-bottom:24px;
+max-width:760px;
+}
+h1 span{color:var(--red)}
+.lead{
+font-size:20px;
+line-height:1.75;
+color:#c9c9c9;
+max-width:650px;
+margin-bottom:30px;
+}
+body.light .lead{color:#444}
+.hero-buttons{display:flex;gap:13px;flex-wrap:wrap}
+.hero-features{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+margin-top:34px;
+max-width:680px;
+}
+.hf{
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.12);
+border-radius:24px;
+padding:18px;
+backdrop-filter:blur(16px);
+}
+body.light .hf{background:rgba(255,255,255,.78);border-color:#e5e5e5}
+.hf b{
+display:block;
+font-size:25px;
+color:var(--red);
+margin-bottom:6px;
+}
+.hero-card{
+height:520px;
+border-radius:42px;
+background:
+linear-gradient(180deg,transparent,rgba(0,0,0,.65)),
+url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=1000&q=90') center/cover;
+border:1px solid rgba(255,255,255,.12);
+box-shadow:0 45px 120px rgba(0,0,0,.55);
+position:relative;
+overflow:hidden;
+}
+.price-chip{
+position:absolute;
+left:24px;
+bottom:24px;
+background:#fff;
+color:#111;
+border-radius:24px;
+padding:18px 22px;
+font-weight:900;
+}
+
+.section{padding:78px 0}
+.head{
+display:flex;
+align-items:end;
+justify-content:space-between;
+gap:20px;
+margin-bottom:30px;
+}
+.head h2{font-size:46px;letter-spacing:-2px}
+.head p{color:var(--muted);line-height:1.6;margin-top:8px}
+
+.category-grid{
+display:grid;
+grid-template-columns:1.12fr repeat(4,1fr);
+gap:18px;
+}
+.cat-main,.cat{
+border-radius:34px;
+overflow:hidden;
+position:relative;
+min-height:285px;
+border:1px solid var(--line);
+background:var(--card);
+}
+.cat-main{
+background:
+linear-gradient(180deg,transparent,rgba(0,0,0,.9)),
+url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=900&q=90') center/cover;
+padding:30px;
+display:flex;
+flex-direction:column;
+justify-content:end;
+color:#fff;
+}
+.cat-main:after{
+content:"MAIN FOCUS";
+position:absolute;
+top:22px;
+left:22px;
+background:var(--red);
+padding:10px 14px;
+border-radius:999px;
+font-size:12px;
+font-weight:900;
+}
+.cat-main h2{font-size:40px;margin-bottom:12px}
+.cat-main p{color:#ddd;line-height:1.5}
+.cat{transition:.25s}
+.cat:hover{
+transform:translateY(-6px);
+border-color:var(--red);
+box-shadow:0 25px 70px rgba(255,23,68,.12);
+}
+.cat-img{height:185px;background-size:cover;background-position:center}
+.cat-body{padding:20px}
+.cat h3{font-size:22px;margin-bottom:8px}
+.cat p{color:var(--muted);line-height:1.5}
+
+.tread-section{
+background:#090909;
+border-top:1px solid #1e1e1e;
+border-bottom:1px solid #1e1e1e;
+}
+body.light .tread-section{background:#fff;border-color:#e5e5e5}
+.tread-grid{
+display:grid;
+grid-template-columns:.8fr repeat(3,1fr);
+gap:18px;
+}
+.intro{
+background:linear-gradient(145deg,#171717,#080808);
+border:1px solid var(--line);
+border-radius:34px;
+padding:32px;
+}
+body.light .intro{background:#f7f7f7}
+.intro h2{font-size:44px;line-height:1.05;margin-bottom:16px}
+.intro p{color:var(--muted);line-height:1.7;margin-bottom:22px}
+.specs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.spec{
+background:var(--dark2);
+border:1px solid var(--line);
+border-radius:20px;
+padding:16px;
+color:var(--muted);
+}
+.spec b{display:block;color:var(--red);font-size:24px;margin-bottom:5px}
+.product{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:30px;
+padding:18px;
+transition:.25s;
+}
+.product:hover{transform:translateY(-6px);border-color:var(--red)}
+.pimg{
+height:225px;
+border-radius:25px;
+background-size:cover;
+background-position:center;
+margin-bottom:18px;
+}
+.product h3{font-size:24px;margin-bottom:8px}
+.product p{color:var(--muted);line-height:1.5}
+.price{font-size:31px;font-weight:900;color:var(--red);margin:16px 0}
+.product-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn-buy{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff}
+.btn-install{background:var(--dark2);color:var(--text);border:1px solid var(--line)}
+
+.calc-grid{
+display:grid;
+grid-template-columns:.9fr 1fr .7fr;
+gap:22px;
+align-items:stretch;
+}
+.photo-card{
+border-radius:34px;
+min-height:400px;
+background:
+linear-gradient(180deg,transparent,rgba(0,0,0,.78)),
+url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=900&q=90') center/cover;
+border:1px solid var(--line);
+}
+.calc{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:34px;
+padding:32px;
+}
+.calc h2{font-size:36px;margin-bottom:10px}
+.calc p{color:var(--muted);line-height:1.6;margin-bottom:18px}
+.field{
+display:grid;
+grid-template-columns:1fr 120px;
+gap:14px;
+align-items:center;
+margin-bottom:14px;
+}
+.field label{font-weight:900;color:var(--text)}
+input,select{
+padding:15px;
+border-radius:18px;
+border:1px solid var(--line);
+background:var(--dark2);
+color:var(--text);
+font-weight:900;
+width:100%;
+}
+.result{
+background:linear-gradient(135deg,var(--red),var(--red2));
+color:#fff;
+border-radius:34px;
+padding:32px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+.result small{font-weight:900;opacity:.85}
+.result b{font-size:64px;display:block;margin:10px 0}
+.result p{line-height:1.55}
+
+.bank-calc{
+background:linear-gradient(145deg,#151515,#070707);
+border:1px solid #262626;
+border-radius:38px;
+padding:36px;
+display:grid;
+grid-template-columns:.9fr 1.1fr;
+gap:28px;
+align-items:center;
+}
+body.light .bank-calc{background:#fff;border-color:#e5e5e5}
+.bank-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0}
+.bank-tab{
+border:1px solid var(--line);
+background:var(--dark2);
+color:var(--text);
+border-radius:22px;
+padding:18px;
+font-weight:900;
+cursor:pointer;
+}
+.bank-tab.active.tbc{background:#00a3e0;color:#fff}
+.bank-tab.active.bog{background:#ff671f;color:#fff}
+.bank-tab.active.credo{background:#6f2dbd;color:#fff}
+.loan-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.loan-fields label{color:var(--text);font-weight:900}
+.loan-fields input,.loan-fields select{margin-top:8px}
+.loan-result-box{
+background:linear-gradient(135deg,var(--red),var(--red2));
+color:#fff;
+border-radius:34px;
+padding:34px;
+}
+.loan-result-box small{font-weight:900;opacity:.85}
+.loan-result-box b{display:block;font-size:72px;margin:10px 0}
+
+.other-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.other{
+height:360px;
+border-radius:34px;
+padding:25px;
+color:#fff;
+display:flex;
+flex-direction:column;
+justify-content:end;
+background-size:cover;
+background-position:center;
+position:relative;
+overflow:hidden;
+border:1px solid var(--line);
+}
+.other:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.9))}
+.other>*{position:relative;z-index:2}
+.other h3{font-size:30px;margin-bottom:8px}
+.other p{color:#e0e0e0;line-height:1.5;margin-bottom:16px}
+
+footer{
+background:#000;
+border-top:1px solid #1e1e1e;
+padding:48px 0 25px;
+color:#fff;
+}
+body.light footer{background:#fff;color:#111;border-color:#e5e5e5}
+.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}
+footer p,footer a{color:#aaa;line-height:1.9;font-size:14px}
+body.light footer p,body.light footer a{color:#555}
+.copy{border-top:1px solid #1f1f1f;margin-top:30px;padding-top:20px;color:#777;font-size:13px}
+
+@media(max-width:1050px){
+.hero-grid,.category-grid,.tread-grid,.calc-grid,.bank-calc,.footer-grid{grid-template-columns:1fr}
+.other-grid{grid-template-columns:repeat(2,1fr)}
+.menu{display:none}
+h1{font-size:56px}
+.hero-features{grid-template-columns:1fr}
+}
+@media(max-width:650px){
+.other-grid,.specs,.top .container,.loan-fields,.bank-tabs{grid-template-columns:1fr;display:grid}
+h1{font-size:42px}
+.hero{min-height:auto}
+.hero-grid{padding:110px 0 50px}
+.hero-card{height:360px}
+.actions .btn-red{display:none}
+.field{grid-template-columns:1fr}
+.head{display:block}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+<div class="logo">MD<span>SHOP</span></div>
+<nav class="menu">
+<a href="#treadmills">სარბენი ბილიკები</a>
+<a href="#calc">კალკულატორი</a>
+<a href="#installment">განვადება</a>
+<a href="#other">კატეგორიები</a>
+<a href="#contact">კონტაქტი</a>
+</nav>
+<div class="actions">
+<div class="icon" onclick="toggleTheme()" id="themeIcon">☀</div>
+<div class="icon">♡</div>
+<div class="icon">🛒</div>
+<a class="btn btn-red" href="#treadmills">კატალოგი</a>
+</div>
+</div>
+</header>
+
+<section class="hero">
+<div class="container hero-grid">
+<div>
+<div class="badge">REDLINE PREMIUM FITNESS STORE</div>
+<h1>სარბენი ბილიკები <span>ახალი სტილით</span></h1>
+<p class="lead">პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის. მთავარი აქცენტი ბილიკებზე, დანარჩენი კატეგორიები — სრულფასოვანი მაღაზიისთვის.</p>
+
+<div class="hero-buttons">
+<a class="btn btn-red" href="#treadmills">სარბენი ბილიკების ნახვა →</a>
+<a class="btn btn-dark" href="#calc">კალკულატორი</a>
+</div>
+
+<div class="hero-features">
+<div class="hf"><b>0%</b>განვადება</div>
+<div class="hf"><b>2 წელი</b>გარანტია</div>
+<div class="hf"><b>უფასო</b>მიწოდება</div>
+</div>
+</div>
+
+<div class="hero-card">
+<div class="price-chip">MDSHOP X6 Pro · 2,999₾</div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="container">
+<div class="head">
+<div>
+<h2>პრემიუმ კატეგორიები</h2>
+<p>მთავარი პროდუქტი — სარბენი ბილიკები. დანარჩენი კატეგორიები ქმნის სრულ სპორტულ და გასართობ სივრცეს.</p>
+</div>
+</div>
+
+<div class="category-grid">
+<div class="cat-main">
+<h2>სარბენი ბილიკები</h2>
+<p>ცალკე სექცია, კალკულატორები, მოდელები და განვადება.</p>
+</div>
+
+<div class="cat">
+<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=90')"></div>
+<div class="cat-body"><h3>მასაჟორები</h3><p>აღდგენა და კომფორტი</p></div>
+</div>
+
+<div class="cat">
+<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=600&q=90')"></div>
+<div class="cat-body"><h3>ტენისის მაგიდა</h3><p>აქტიური გართობა</p></div>
+</div>
+
+<div class="cat">
+<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=600&q=90')"></div>
+<div class="cat-body"><h3>ბილიარდი</h3><p>პრემიუმ ოთახისთვის</p></div>
+</div>
+
+<div class="cat">
+<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=90')"></div>
+<div class="cat-body"><h3>კალათბურთი</h3><p>ეზოსა და დარბაზისთვის</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section tread-section" id="treadmills">
+<div class="container tread-grid">
+<div class="intro">
+<h2>სარბენი ბილიკები</h2>
+<p>მთავარი გაყიდვადი სექცია: პროდუქტის კარტები, კალორიების კალკულატორი და განვადება პირდაპირ მთავარ გვერდზე.</p>
+<a class="btn btn-red" href="#">ყველა მოდელი</a>
+
+<div class="specs">
+<div class="spec"><b>20</b>კმ/სთ</div>
+<div class="spec"><b>15%</b>დახრა</div>
+<div class="spec"><b>150</b>კგ</div>
+</div>
+</div>
+
+<div class="product">
+<div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
+<h3>MDSHOP X6 Pro</h3>
+<p>ყველაზე მოთხოვნადი მოდელი ყოველდღიური ვარჯიშისთვის.</p>
+<div class="price">2,999₾</div>
+<div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">განვადება</a></div>
+</div>
+
+<div class="product">
+<div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=90')"></div>
+<h3>MDSHOP X3 Home</h3>
+<p>კომპაქტური მოდელი სახლისთვის.</p>
+<div class="price">2,249₾</div>
+<div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">განვადება</a></div>
+</div>
+
+<div class="product">
+<div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1570829460005-c840387bb1ca?auto=format&fit=crop&w=700&q=90')"></div>
+<h3>MDSHOP M1</h3>
+<p>ხელმისაწვდომი და მარტივი არჩევანი.</p>
+<div class="price">1,699₾</div>
+<div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">განვადება</a></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="calc">
+<div class="container calc-grid">
+<div class="photo-card"></div>
+
+<div class="calc">
+<h2>კალორიების კალკულატორი</h2>
+<p>შეიყვანე წონა, სიჩქარე და დრო — გაიგე რამდენ კალორიას დაწვავ სარბენ ბილიკზე.</p>
+
+<div class="field"><label>წონა კგ</label><input id="weight" type="number" value="90"></div>
+<div class="field"><label>სიჩქარე კმ/სთ</label><input id="speed" type="number" value="6"></div>
+<div class="field"><label>დრო წუთებში</label><input id="minutes" type="number" value="60"></div>
+
+<button class="btn btn-red" onclick="calcCalories()">დათვლა</button>
+</div>
+
+<div class="result">
+<small>დაახლოებით დაიწვება</small>
+<b id="calories">378</b>
+<p>კალორია. მონაცემი საშუალოა და დამოკიდებულია ინტენსივობაზე.</p>
+</div>
+</div>
+</section>
+
+<section class="section" id="installment">
+<div class="container">
+<div class="bank-calc">
+<div>
+<div class="badge">BANK INSTALLMENT</div>
+<h2 style="font-size:44px;margin:15px 0 10px">განვადების კალკულატორი</h2>
+<p style="color:var(--muted);line-height:1.7">აირჩიე ბანკი, ფასი და ვადა — მომხმარებელი პირდაპირ მთავარ გვერდზე დაინახავს თვეში რამდენი მოუწევს.</p>
+
+<div class="bank-tabs">
+<button class="bank-tab tbc active" onclick="setBank('tbc')">TBC</button>
+<button class="bank-tab bog" onclick="setBank('bog')">საქართველოს ბანკი</button>
+<button class="bank-tab credo" onclick="setBank('credo')">CREDO</button>
+</div>
+
+<div class="loan-fields">
+<label>პროდუქტის ფასი
+<input id="loanPrice" type="number" value="2999">
+</label>
+
+<label>ვადა
+<select id="loanMonths">
+<option value="6">6 თვე</option>
+<option value="12" selected>12 თვე</option>
+<option value="18">18 თვე</option>
+<option value="24">24 თვე</option>
+</select>
+</label>
+</div>
+
+<br>
+<button class="btn btn-red" onclick="loanCalcPro()">დათვლა</button>
+</div>
+
+<div class="loan-result-box">
+<small id="bankName">TBC განვადება</small>
+<b id="loanMonthly">250₾</b>
+<p>თვეში დაახლოებით · 0% განვადების demo კალკულაცია</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="other">
+<div class="container">
+<div class="head">
+<div>
+<h2>სხვა პროდუქტები</h2>
+<p>მაღაზია დარჩება სრულფასოვანი, მაგრამ მთავარ აქცენტს ინარჩუნებს სარბენ ბილიკებზე.</p>
+</div>
+</div>
+
+<div class="other-grid">
+<div class="other" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=90')">
+<h3>მასაჟორები</h3><p>აღდგენა და კომფორტი ვარჯიშის შემდეგ</p><a class="btn btn-red">ნახვა</a>
+</div>
+
+<div class="other" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=800&q=90')">
+<h3>ტენისის მაგიდა</h3><p>აქტიური გართობა სახლში და დარბაზში</p><a class="btn btn-red">ნახვა</a>
+</div>
+
+<div class="other" style="background-image:url('https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=800&q=90')">
+<h3>ბილიარდი</h3><p>პრემიუმ გასართობი სივრცისთვის</p><a class="btn btn-red">ნახვა</a>
+</div>
+
+<div class="other" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=90')">
+<h3>კალათბურთი</h3><p>ეზოსა და დარბაზის ინვენტარი</p><a class="btn btn-red">ნახვა</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer id="contact">
+<div class="container footer-grid">
+<div><h3>MDSHOP</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
+<div><h3>კატეგორიები</h3><a>სარბენი ბილიკები</a><br><a>მასაჟორები</a><br><a>ბილიარდი</a></div>
+<div><h3>ინფორმაცია</h3><a>მიწოდება</a><br><a>გარანტია</a><br><a>განვადება</a></div>
+<div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
+</div>
+<div class="container copy">© 2026 MDSHOP</div>
+</footer>
+
+<script>
+function toggleTheme(){
+document.body.classList.toggle('light');
+document.getElementById('themeIcon').innerText = document.body.classList.contains('light') ? '🌙' : '☀';
+}
+
+function calcCalories(){
+let weight=Number(document.getElementById('weight').value);
+let speed=Number(document.getElementById('speed').value);
+let minutes=Number(document.getElementById('minutes').value);
+let met=3.8;
+if(speed>=6)met=5;
+if(speed>=8)met=8.3;
+if(speed>=10)met=10;
+let cal=Math.round((met*3.5*weight/200)*minutes);
+document.getElementById('calories').innerText=cal;
+}
+calcCalories();
+
+let selectedBank='tbc';
+function setBank(bank){
+selectedBank=bank;
+document.querySelectorAll('.bank-tab').forEach(btn=>btn.classList.remove('active'));
+document.querySelector('.bank-tab.'+bank).classList.add('active');
+let name='TBC განვადება';
+if(bank==='bog') name='საქართველოს ბანკი';
+if(bank==='credo') name='CREDO განვადება';
+document.getElementById('bankName').innerText=name;
+loanCalcPro();
+}
+function loanCalcPro(){
+let price=Number(document.getElementById('loanPrice').value);
+let months=Number(document.getElementById('loanMonths').value);
+let monthly=Math.ceil(price/months);
+document.getElementById('loanMonthly').innerText=monthly+'₾';
+}
+loanCalcPro();
+</script>
+
+</body>
+</html>
