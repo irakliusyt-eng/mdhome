@@ -2485,6 +2485,41 @@ body.light .slide-gameroom{
 
 
 
+
+<!-- DESKTOP SPACING TIGHT FIX -->
+
+<style>
+@media(min-width:769px){
+    .desktop-fitness-console{
+        padding-top:45px !important;
+        padding-bottom:45px !important;
+        margin:0 !important;
+    }
+
+    .section{
+        padding-top:48px !important;
+        padding-bottom:48px !important;
+    }
+
+    .category-slider-section,
+    .insta-stories-section{
+        padding-top:45px !important;
+        padding-bottom:45px !important;
+    }
+
+    #other{
+        margin-top:0 !important;
+        padding-top:35px !important;
+    }
+
+    #installment,
+    #calc,
+    #treadmills{
+        margin-top:0 !important;
+    }
+}
+</style>
+
 </head>
 
 <body>
@@ -2983,6 +3018,312 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </section>
 
+<section class="desktop-fitness-console" id="fitness-console">
+    <div class="dfc-wrap">
+        <div class="dfc-left">
+            <span class="dfc-badge">MDSHOP SMART FITNESS</span>
+            <h2>Live Fitness Console</h2>
+            <p>მომხმარებელი პირდაპირ საიტიდან აკონტროლებს ვარჯიშს — დრო, კალორია, კილომეტრი, დღიური მიზანი და რეკომენდებული მოდელი.</p>
+
+            <div class="dfc-inputs">
+                <label>წონა <input type="number" id="dfcWeight" value="90"></label>
+                <label>სიჩქარე <input type="number" id="dfcSpeed" value="4.5" step="0.5"></label>
+                <label>დღიური მიზანი <input type="number" id="dfcGoal" value="300" step="50"></label>
+            </div>
+
+            <div class="dfc-controls">
+                <button id="dfcStart" type="button">Start</button>
+                <button id="dfcPause" type="button">Pause</button>
+                <button id="dfcReset" type="button">Reset</button>
+            </div>
+        </div>
+
+        <div class="dfc-right">
+            <div class="dfc-time" id="dfcTime">00:00</div>
+
+            <div class="dfc-stats">
+                <div><b id="dfcCalories">0</b><span>კალორია</span></div>
+                <div><b id="dfcDistance">0.00</b><span>კმ</span></div>
+                <div><b id="dfcSpeedView">4.5</b><span>კმ/სთ</span></div>
+            </div>
+
+            <div class="dfc-goal">
+                <div><span>დღიური მიზანი</span><b><em id="dfcGoalNow">0</em>/<em id="dfcGoalTarget">300</em></b></div>
+                <i><strong id="dfcGoalBar"></strong></i>
+                <small id="dfcGoalText">Start-ზე დაჭერის შემდეგ პროგრესი დაიწყება.</small>
+            </div>
+
+            <div class="dfc-match">
+                <small>Product Match</small>
+                <h3 id="dfcProduct">X3 Home</h3>
+                <p id="dfcProductText">ყოველდღიური სიარულისა და ცხიმის წვისთვის იდეალური მოდელი.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+.desktop-fitness-console{
+    display:block;
+    padding:90px 24px;
+    background:
+        radial-gradient(circle at 20% 0%, rgba(0,212,255,.20), transparent 34%),
+        radial-gradient(circle at 80% 20%, rgba(34,197,94,.16), transparent 30%),
+        linear-gradient(180deg,#02070b,#050b12);
+    color:#fff;
+}
+.dfc-wrap{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.05fr .95fr;
+    gap:28px;
+    align-items:stretch;
+}
+.dfc-left,.dfc-right{
+    border-radius:42px;
+    padding:34px;
+    border:1px solid rgba(255,255,255,.10);
+    background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.025));
+    box-shadow:0 35px 90px rgba(0,0,0,.35);
+}
+.dfc-badge{
+    display:inline-flex;
+    padding:10px 14px;
+    border-radius:999px;
+    background:rgba(0,212,255,.12);
+    color:#7de8ff;
+    font-size:12px;
+    font-weight:900;
+    letter-spacing:.8px;
+}
+.dfc-left h2{
+    font-size:58px;
+    line-height:.95;
+    letter-spacing:-3px;
+    margin:20px 0 16px;
+}
+.dfc-left p{
+    max-width:610px;
+    color:rgba(255,255,255,.68);
+    font-size:17px;
+    line-height:1.7;
+}
+.dfc-inputs{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:28px;
+}
+.dfc-inputs label{
+    padding:15px;
+    border-radius:24px;
+    background:rgba(255,255,255,.07);
+    color:rgba(255,255,255,.62);
+    font-size:12px;
+    font-weight:900;
+}
+.dfc-inputs input{
+    width:100%;
+    height:48px;
+    margin-top:8px;
+    border-radius:16px;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(0,0,0,.25);
+    color:#fff;
+    font-size:20px;
+    font-weight:950;
+    text-align:center;
+}
+.dfc-controls{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:18px;
+}
+.dfc-controls button{
+    height:54px;
+    border:0;
+    border-radius:18px;
+    color:#fff;
+    font-weight:950;
+    cursor:pointer;
+}
+#dfcStart{background:linear-gradient(135deg,#16a34a,#22c55e)}
+#dfcPause{background:linear-gradient(135deg,#f59e0b,#f97316)}
+#dfcReset{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.dfc-right{
+    background:radial-gradient(circle at top,rgba(34,197,94,.22),transparent 36%),linear-gradient(135deg,#06140d,#05070b);
+}
+.dfc-time{
+    text-align:center;
+    font-size:88px;
+    line-height:1;
+    font-weight:950;
+    letter-spacing:-4px;
+    text-shadow:0 0 35px rgba(34,197,94,.35);
+}
+.dfc-stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:24px;
+}
+.dfc-stats div{
+    min-height:105px;
+    border-radius:26px;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.09);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+.dfc-stats b{
+    font-size:34px;
+    line-height:1;
+}
+.dfc-stats span{
+    margin-top:8px;
+    font-size:12px;
+    color:rgba(255,255,255,.58);
+    font-weight:900;
+}
+.dfc-goal{
+    margin-top:18px;
+    padding:18px;
+    border-radius:28px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.09);
+}
+.dfc-goal div{
+    display:flex;
+    justify-content:space-between;
+    font-weight:900;
+}
+.dfc-goal span,.dfc-goal small{
+    color:rgba(255,255,255,.62);
+}
+.dfc-goal em{
+    font-style:normal;
+    color:#86efac;
+}
+.dfc-goal i{
+    display:block;
+    height:12px;
+    margin:13px 0 10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.10);
+    overflow:hidden;
+}
+.dfc-goal strong{
+    display:block;
+    width:0%;
+    height:100%;
+    border-radius:999px;
+    background:linear-gradient(135deg,#22c55e,#7de8ff);
+    transition:.35s ease;
+}
+.dfc-match{
+    margin-top:18px;
+    padding:20px;
+    border-radius:28px;
+    background:rgba(0,212,255,.10);
+    border:1px solid rgba(0,212,255,.14);
+}
+.dfc-match small{
+    color:#7de8ff;
+    font-weight:950;
+}
+.dfc-match h3{
+    font-size:34px;
+    margin:8px 0 6px;
+}
+.dfc-match p{
+    margin:0;
+    color:rgba(255,255,255,.68);
+}
+@media(max-width:768px){
+    .desktop-fitness-console{display:none!important}
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+    const timeEl=document.getElementById('dfcTime');
+    if(!timeEl)return;
+
+    const weight=document.getElementById('dfcWeight');
+    const speed=document.getElementById('dfcSpeed');
+    const goal=document.getElementById('dfcGoal');
+
+    const calEl=document.getElementById('dfcCalories');
+    const distEl=document.getElementById('dfcDistance');
+    const speedView=document.getElementById('dfcSpeedView');
+    const goalNow=document.getElementById('dfcGoalNow');
+    const goalTarget=document.getElementById('dfcGoalTarget');
+    const goalBar=document.getElementById('dfcGoalBar');
+    const goalText=document.getElementById('dfcGoalText');
+    const product=document.getElementById('dfcProduct');
+    const productText=document.getElementById('dfcProductText');
+
+    let sec=0,timer=null,running=false;
+
+    function pad(n){return String(n).padStart(2,'0')}
+    function render(){
+        const w=Number(weight.value)||90;
+        const s=Number(speed.value)||4.5;
+        const g=Number(goal.value)||300;
+        const h=sec/3600;
+        const km=s*h;
+        const met=s<=4?3.5:(s<=6?5.5:7.5);
+        const kcal=Math.round(met*w*h);
+        const percent=Math.min(100,Math.round((kcal/g)*100));
+
+        timeEl.textContent=pad(Math.floor(sec/60))+':'+pad(sec%60);
+        calEl.textContent=kcal;
+        distEl.textContent=km.toFixed(2);
+        speedView.textContent=s.toFixed(1);
+        goalNow.textContent=kcal;
+        goalTarget.textContent=g;
+        goalBar.style.width=percent+'%';
+        goalText.textContent=percent>=100?'დღიური მიზანი შესრულებულია.':'დღიური მიზნის '+percent+'% შესრულებულია.';
+
+        if(s>=6 || kcal>=180){
+            product.textContent='X6 Pro';
+            productText.textContent='აქტიური ვარჯიშისთვის და სწრაფი სირბილისთვის საუკეთესო არჩევანი.';
+        }else if(s>=4.5 || kcal>=80){
+            product.textContent='X3 Home';
+            productText.textContent='ყოველდღიური სიარულისა და ცხიმის წვისთვის იდეალური მოდელი.';
+        }else{
+            product.textContent='M1 Compact';
+            productText.textContent='მსუბუქი სიარულისთვის და პატარა სივრცისთვის კარგი არჩევანი.';
+        }
+    }
+
+    document.getElementById('dfcStart').onclick=function(){
+        if(running)return;
+        running=true;
+        timer=setInterval(function(){sec++;render()},1000);
+    };
+    document.getElementById('dfcPause').onclick=function(){
+        running=false;
+        clearInterval(timer);
+    };
+    document.getElementById('dfcReset').onclick=function(){
+        running=false;
+        clearInterval(timer);
+        sec=0;
+        render();
+    };
+
+    weight.addEventListener('input',render);
+    speed.addEventListener('input',render);
+    goal.addEventListener('input',render);
+    render();
+});
+</script>
+
 <section class="section" id="other">
 <div class="container">
 <div class="head">
@@ -3012,6 +3353,8 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </section>
 
+
+
 <footer id="contact">
 <div class="container footer-grid">
 <div><h3>MDSHOP</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
@@ -3020,6 +3363,10 @@ document.addEventListener("DOMContentLoaded", function(){
 <div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
 </div>
 <div class="container copy">© 2026 MDSHOP</div>
+
+
+
+
 </footer>
 
 <script>
