@@ -2563,6 +2563,18 @@ body.light .md-lang-switcher a.active{
 }
 </style>
 
+
+<style>
+html.md-lang-changing,
+html.md-lang-changing body{
+    background:#02070b !important;
+}
+html.md-lang-changing body{
+    opacity:0 !important;
+    visibility:hidden !important;
+}
+</style>
+
 </head>
 
 <body>
@@ -2573,11 +2585,11 @@ body.light .md-lang-switcher a.active{
 <div class="container nav">
 <div class="logo">MD<span>SHOP</span></div>
 <nav class="menu">
-<a href="/product/x6-pro">სარბენი ბილიკები</a>
-<a href="#calc">კალკულატორი</a>
-<a href="#installment">💳 თვეში 79₾-დან</a>
-<a href="#other">კატეგორიები</a>
-<a href="#contact">კონტაქტი</a>
+<a href="/product/x6-pro">{{ __("messages.menu_treadmills") }}</a>
+<a href="#calc">{{ __("messages.menu_calculator") }}</a>
+<a href="#installment">💳 {{ __("messages.menu_installment") }}</a>
+<a href="#other">{{ __("messages.menu_categories") }}</a>
+<a href="#contact">{{ __("messages.menu_contact") }}</a>
 </nav>
 
 <div class="md-lang-switcher">
@@ -2590,7 +2602,7 @@ body.light .md-lang-switcher a.active{
 <div class="icon" onclick="toggleTheme()" id="themeIcon">☀</div>
 <div class="icon">♡</div>
 <div class="icon">🛒</div>
-<a class="btn btn-red" href="/product/x3-home">კატალოგი</a>
+<a class="btn btn-red" href="/product/x3-home">{{ __("messages.menu_catalog") }}</a>
 </div>
 </div>
 </header>
@@ -2601,12 +2613,12 @@ body.light .md-lang-switcher a.active{
 
             <div class="cat-slide slide-treadmill active">
                 <div class="cat-copy">
-                    <div class="cat-kicker">PREMIUM FITNESS</div>
-                    <h2>აირჩიე ბილიკი <span>შენი სახლისთვის</span></h2>
-                    <p>სარბენი ბილიკები განვადებით — სწრაფად ნახე მოდელი, ფასი და თვიური გადასახადი.</p>
+                    <div class="cat-kicker">{{ __("messages.slide1_kicker") }}</div>
+                    <h2>{{ __("messages.slide1_title") }} <span>{{ __("messages.slide1_title_highlight") }}</span></h2>
+                    <p>{{ __("messages.slide1_text") }}</p>
                     <div class="cat-actions">
-                        <a class="cat-primary" href="#treadmills">ყველა ბილიკი</a>
-                        <a class="cat-secondary" href="#installment">განვადების დათვლა</a>
+                        <a class="cat-primary" href="#treadmills">{{ __("messages.slide1_btn_primary") }}</a>
+                        <a class="cat-secondary" href="#installment">{{ __("messages.slide1_btn_secondary") }}</a>
                     </div>
                 </div>
 
@@ -2614,79 +2626,79 @@ body.light .md-lang-switcher a.active{
                     <div class="cs-orbit-line"></div>
 
                     <div class="cs-orbit-center cs-bank-tbc" id="catBankCenter">
-                        <small>განვადება</small>
+                        <small>{{ __("messages.slide1_installment") }}</small>
                         <b>TBC</b>
                         <strong>79₾</strong>
-                        <span>თვეში • 24 თვემდე</span>
+                        <span>{{ __("messages.slide1_installment_period") }}</span>
                     </div>
 
                     <a class="cs-orbit-card one" href="/product/x6-pro">
                         <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=600&q=85" alt="X6 Pro">
-                        <div><b>X6 Pro</b><span>79₾/თვეში</span></div>
+                        <div><b>X6 Pro</b><span>79₾/{{ __("messages.month_short") }}</span></div>
                     </a>
 
                     <a class="cs-orbit-card two" href="/product/x3-home">
                         <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=85" alt="X3 Home">
-                        <div><b>X3 Home</b><span>69₾/თვეში</span></div>
+                        <div><b>X3 Home</b><span>69₾/{{ __("messages.month_short") }}</span></div>
                     </a>
 
                     <a class="cs-orbit-card three" href="/product/m1">
                         <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=85" alt="M1">
-                        <div><b>M1</b><span>59₾/თვეში</span></div>
+                        <div><b>M1</b><span>59₾/{{ __("messages.month_short") }}</span></div>
                     </a>
 
                     <a class="cs-orbit-card four" href="/product/x8-elite">
                         <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=600&q=85" alt="X8 Elite">
-                        <div><b>X8 Elite</b><span>89₾/თვეში</span></div>
+                        <div><b>X8 Elite</b><span>89₾/{{ __("messages.month_short") }}</span></div>
                     </a>
                 </div>
             </div>
 
             <div class="cat-slide slide-massage">
                 <div class="cat-copy">
-                    <div class="cat-kicker">RELAX LOUNGE</div>
-                    <h2>პრემიუმ <span>მასაჟორები</span></h2>
-                    <p>აეროპორტის Lounge სტილის მასაჟის სავარძლები სახლისთვის — სრული რელაქსი, კომფორტი და განვადება.</p>
+                    <div class="cat-kicker">{{ __("messages.slide2_kicker") }}</div>
+                    <h2>{{ __("messages.slide2_title") }} <span>{{ __("messages.slide2_title_highlight") }}</span></h2>
+                    <p>{{ __("messages.slide2_text") }}</p>
                     <div class="cat-actions">
-                        <a class="cat-primary" href="#other">მასაჟორების ნახვა</a>
-                        <a class="cat-secondary" href="#installment">განვადებით ყიდვა</a>
+                        <a class="cat-primary" href="#other">{{ __("messages.slide2_btn_primary") }}</a>
+                        <a class="cat-secondary" href="#installment">{{ __("messages.slide2_btn_secondary") }}</a>
                     </div>
                 </div>
 
                 <div class="massage-stage">
                     <div class="massage-price-card">
-                        <small>RELAX CHAIR</small>
-                        <b>499₾-დან</b>
-                        <span>განვადებით</span>
+                        <small>{{ __("messages.slide2_card_kicker") }}</small>
+                        <b>{{ __("messages.slide2_price") }}</b>
+                        <span>{{ __("messages.slide2_installment") }}</span>
                     </div>
 
                     <div class="massage-chair">
                         <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=900&q=85" alt="Massage Chair">
                     </div>
 
-                    <div class="massage-floating f1"><b>Zero Gravity</b><span>ღრმა რელაქსი</span></div>
-                    <div class="massage-floating f2"><b>Home Spa</b><span>ყოველდღე სახლში</span></div>
-                    <div class="massage-floating f3"><b>BOG • TBC • Credo</b><span>განვადება</span></div>
+                    <div class="massage-floating f1"><b>Zero Gravity</b><span>{{ __("messages.slide2_float1") }}</span></div>
+                    <div class="massage-floating f2"><b>Home Spa</b><span>{{ __("messages.slide2_float2") }}</span></div>
+                    <div class="massage-floating f3"><b>BOG • TBC • Credo</b><span>{{ __("messages.slide2_float3") }}</span></div>
                 </div>
             </div>
 
 
             <div class="cat-slide slide-gameroom">
                 <div class="cat-copy">
-                    <div class="cat-kicker">GAME ROOM</div>
-                    <h2>ტენისი და <span>ბილიარდი</span></h2>
-                    <p>შექმენი სახლში საკუთარი game room — მაგიდის ტენისი, ბილიარდი და პრემიუმ გასართობი სივრცე.</p>
+                    <div class="cat-kicker">{{ __("messages.slide3_kicker") }}</div>
+                    <h2>{{ __("messages.slide3_title") }} <span>{{ __("messages.slide3_title_highlight") }}</span></h2>
+                    <p>{{ __("messages.slide3_text") }}</p>
                     <div class="cat-actions">
-                        <a class="cat-primary" href="#other">კოლექციის ნახვა</a>
-                        <a class="cat-secondary" href="#installment">განვადებით ყიდვა</a>
+                        <a class="cat-primary" href="#other">{{ __("messages.slide3_btn_primary") }}</a>
+                        <a class="cat-secondary" href="#installment">{{ __("messages.slide3_btn_secondary") }}</a>
                     </div>
                 </div>
 
                 <div class="game-stage">
                     <div class="game-card tennis">
-                        <small>TABLE TENNIS</small>
-                        <b>699₾-დან</b>
-                        <span>სახლი / ოფისი</span>
+                        <small>{{ __("messages.slide3_card1_kicker") }}</small>
+                        <b>{{ __("messages.slide3_card1_price") }}</b>
+                        <span>{{ __("messages.slide3_card1_text") }}</span>
                     </div>
 
                     <div class="game-main">
@@ -2698,9 +2710,9 @@ body.light .md-lang-switcher a.active{
                     </div>
 
                     <div class="game-card billiard">
-                        <small>BILLIARD TABLE</small>
-                        <b>1,499₾-დან</b>
-                        <span>Premium room</span>
+                        <small>{{ __("messages.slide3_card2_kicker") }}</small>
+                        <b>{{ __("messages.slide3_card2_price") }}</b>
+                        <span>{{ __("messages.slide3_card2_text") }}</span>
                     </div>
 
                     <div class="game-floating">BOG • TBC • Credo განვადება</div>
@@ -2748,8 +2760,8 @@ body.light .md-lang-switcher a.active{
 <section class="insta-stories-section">
     <div class="container">
         <div class="insta-stories-head">
-            <h2>პოპულარული მოდელები</h2>
-            <span>Story-სავით ნახვა →</span>
+            <h2>{{ __("messages.stories_title") }}</h2>
+            <span>{{ __("messages.stories_subtitle") }}</span>
         </div>
 
         <div class="insta-stories-row">
@@ -2758,7 +2770,7 @@ body.light .md-lang-switcher a.active{
                     <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=500&q=85" alt="X6 Pro">
                 </div></div>
                 <div class="insta-story-name">X6 Pro</div>
-                <div class="insta-story-month">79₾/თვეში</div>
+                <div class="insta-story-month">79₾/{{ __("messages.month_short") }}</div>
             </button>
 
             <button class="insta-story-btn" data-story="1">
@@ -2766,7 +2778,7 @@ body.light .md-lang-switcher a.active{
                     <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=500&q=85" alt="X3 Home">
                 </div></div>
                 <div class="insta-story-name">X3 Home</div>
-                <div class="insta-story-month">69₾/თვეში</div>
+                <div class="insta-story-month">69₾/{{ __("messages.month_short") }}</div>
             </button>
 
             <button class="insta-story-btn" data-story="2">
@@ -2774,7 +2786,7 @@ body.light .md-lang-switcher a.active{
                     <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=500&q=85" alt="M1">
                 </div></div>
                 <div class="insta-story-name">M1</div>
-                <div class="insta-story-month">59₾/თვეში</div>
+                <div class="insta-story-month">59₾/{{ __("messages.month_short") }}</div>
             </button>
 
             <button class="insta-story-btn" data-story="3">
@@ -2782,7 +2794,7 @@ body.light .md-lang-switcher a.active{
                     <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=500&q=85" alt="X8 Elite">
                 </div></div>
                 <div class="insta-story-name">X8 Elite</div>
-                <div class="insta-story-month">89₾/თვეში</div>
+                <div class="insta-story-month">89₾/{{ __("messages.month_short") }}</div>
             </button>
         </div>
     </div>
@@ -2803,8 +2815,8 @@ body.light .md-lang-switcher a.active{
                 <span id="storyMonth"></span>
             </div>
             <div class="story-actions">
-                <a class="story-buy" id="storyBuy" href="#">ყიდვა</a>
-                <a class="story-install" id="storyInstall" href="#installment">განვადება</a>
+                <a class="story-buy" id="storyBuy" href="#">{{ __("messages.story_buy") }}</a>
+                <a class="story-install" id="storyInstall" href="#installment">{{ __("messages.story_installment") }}</a>
             </div>
         </div>
     </div>
@@ -2818,32 +2830,32 @@ document.addEventListener("DOMContentLoaded", function(){
         {
             title:"MDSHOP X6 Pro",
             price:"2,999₾",
-            month:"79₾ / თვეში",
-            desc:"პრემიუმ მოდელი ყოველდღიური ვარჯიშისთვის — ძლიერი, კომფორტული და თანამედროვე.",
+            month:"79₾ / {{ __("messages.month_short") }}",
+            desc:"{{ __("messages.story_desc_1") }}",
             img:"https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1100&q=90",
             link:"/product/x6-pro"
         },
         {
             title:"MDSHOP X3 Home",
             price:"2,249₾",
-            month:"69₾ / თვეში",
-            desc:"კომპაქტური მოდელი სახლისთვის — იდეალურია მცირე სივრცეში.",
+            month:"69₾ / {{ __("messages.month_short") }}",
+            desc:"{{ __("messages.story_desc_2") }}",
             img:"https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1100&q=90",
             link:"/product/x3-home"
         },
         {
             title:"MDSHOP M1",
             price:"1,699₾",
-            month:"59₾ / თვეში",
-            desc:"ბიუჯეტური და პრაქტიკული არჩევანი მსუბუქი ყოველდღიური ვარჯიშისთვის.",
+            month:"59₾ / {{ __("messages.month_short") }}",
+            desc:"{{ __("messages.story_desc_3") }}",
             img:"https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1100&q=90",
             link:"/product/m1"
         },
         {
             title:"MDSHOP X8 Elite",
             price:"3,499₾",
-            month:"89₾ / თვეში",
-            desc:"Elite კლასის სარბენი ბილიკი უფრო აქტიური და ინტენსიური ვარჯიშისთვის.",
+            month:"89₾ / {{ __("messages.month_short") }}",
+            desc:"{{ __("messages.story_desc_4") }}",
             img:"https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1100&q=90",
             link:"/product/x8-elite"
         }
@@ -2929,35 +2941,35 @@ document.addEventListener("DOMContentLoaded", function(){
 <div class="container">
 <div class="head">
 <div>
-<h2>პრემიუმ კატეგორიები</h2>
-<p>მთავარი პროდუქტი — სარბენი ბილიკები. დანარჩენი კატეგორიები ქმნის სრულ სპორტულ და გასართობ სივრცეს.</p>
+<h2>{{ __("messages.premium_categories_title") }}</h2>
+<p>{{ __("messages.premium_categories_text") }}</p>
 </div>
 </div>
 
 <div class="category-grid">
 <div class="cat-main">
-<h2>სარბენი ბილიკები</h2>
-<p>ცალკე სექცია, კალკულატორები, მოდელები და განვადება.</p>
+<h2>{{ __("messages.premium_cat_main_title") }}</h2>
+<p>{{ __("messages.premium_cat_main_text") }}</p>
 </div>
 
 <div class="cat">
 <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=90')"></div>
-<div class="cat-body"><h3>მასაჟორები</h3><p>აღდგენა და კომფორტი</p></div>
+<div class="cat-body"><h3>{{ __("messages.premium_cat_massage_title") }}</h3><p>{{ __("messages.premium_cat_massage_text") }}</p></div>
 </div>
 
 <div class="cat">
 <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=600&q=90')"></div>
-<div class="cat-body"><h3>ტენისის მაგიდა</h3><p>აქტიური გართობა</p></div>
+<div class="cat-body"><h3>{{ __("messages.premium_cat_tennis_title") }}</h3><p>{{ __("messages.premium_cat_tennis_text") }}</p></div>
 </div>
 
 <div class="cat">
 <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=600&q=90')"></div>
-<div class="cat-body"><h3>ბილიარდი</h3><p>პრემიუმ ოთახისთვის</p></div>
+<div class="cat-body"><h3>{{ __("messages.premium_cat_billiard_title") }}</h3><p>{{ __("messages.premium_cat_billiard_text") }}</p></div>
 </div>
 
 <div class="cat">
 <div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=90')"></div>
-<div class="cat-body"><h3>კალათბურთი</h3><p>ეზოსა და დარბაზისთვის</p></div>
+<div class="cat-body"><h3>{{ __("messages.premium_cat_basketball_title") }}</h3><p>{{ __("messages.premium_cat_basketball_text") }}</p></div>
 </div>
 </div>
 </div>
@@ -2966,39 +2978,39 @@ document.addEventListener("DOMContentLoaded", function(){
 <section class="section tread-section" id="treadmills">
 <div class="container tread-grid">
 <div class="intro">
-<h2>სარბენი ბილიკები</h2>
-<p>მთავარი გაყიდვადი სექცია: პროდუქტის კარტები, კალორიების კალკულატორი და განვადება პირდაპირ მთავარ გვერდზე.</p>
-<a class="btn btn-red" href="#">ყველა მოდელი</a>
+<h2>{{ __("messages.treadmills_title") }}</h2>
+<p>{{ __("messages.treadmills_text") }}</p>
+<a class="btn btn-red" href="#">{{ __("messages.treadmills_all_models") }}</a>
 
 <div class="specs">
-<div class="spec"><b>20</b>კმ/სთ</div>
-<div class="spec"><b>15%</b>დახრა</div>
-<div class="spec"><b>150</b>კგ</div>
+<div class="spec"><b>20</b>{{ __("messages.treadmills_spec_speed") }}</div>
+<div class="spec"><b>15%</b>{{ __("messages.treadmills_spec_incline") }}</div>
+<div class="spec"><b>150</b>{{ __("messages.treadmills_spec_weight") }}</div>
 </div>
 </div>
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
 <h3>MDSHOP X6 Pro</h3>
-<p>ყველაზე მოთხოვნადი მოდელი ყოველდღიური ვარჯიშისთვის.</p>
+<p>{{ __("messages.treadmills_product1_text") }}</p>
 <div class="price">2,999₾</div>
-<div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
+<div class="product-actions"><a class="btn btn-buy" href="#">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
 </div>
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=90')"></div>
 <h3>MDSHOP X3 Home</h3>
-<p>კომპაქტური მოდელი სახლისთვის.</p>
+<p>{{ __("messages.treadmills_product2_text") }}</p>
 <div class="price">2,249₾</div>
-<div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
+<div class="product-actions"><a class="btn btn-buy" href="#">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
 </div>
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1570829460005-c840387bb1ca?auto=format&fit=crop&w=700&q=90')"></div>
 <h3>MDSHOP M1</h3>
-<p>ხელმისაწვდომი და მარტივი არჩევანი.</p>
+<p>{{ __("messages.treadmills_product3_text") }}</p>
 <div class="price">1,699₾</div>
-<div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
+<div class="product-actions"><a class="btn btn-buy" href="#">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
 </div>
 </div>
 </section>
@@ -3008,20 +3020,20 @@ document.addEventListener("DOMContentLoaded", function(){
 <div class="photo-card"></div>
 
 <div class="calc">
-<h2>კალორიების კალკულატორი</h2>
-<p>შეიყვანე წონა, სიჩქარე და დრო — გაიგე რამდენ კალორიას დაწვავ სარბენ ბილიკზე.</p>
+<h2>{{ __("messages.calorie_title") }}</h2>
+<p>{{ __("messages.calorie_text") }}</p>
 
-<div class="field"><label>წონა კგ</label><input id="weight" type="number" value="90"></div>
-<div class="field"><label>სიჩქარე კმ/სთ</label><input id="speed" type="number" value="6"></div>
-<div class="field"><label>დრო წუთებში</label><input id="minutes" type="number" value="60"></div>
+<div class="field"><label>{{ __("messages.calorie_weight_label") }}</label><input id="weight" type="number" value="90"></div>
+<div class="field"><label>{{ __("messages.calorie_speed_label") }}</label><input id="speed" type="number" value="6"></div>
+<div class="field"><label>{{ __("messages.calorie_time_label") }}</label><input id="minutes" type="number" value="60"></div>
 
-<button class="btn btn-red" onclick="calcCalories()">დათვლა</button>
+<button class="btn btn-red" onclick="calcCalories()">{{ __("messages.calorie_button") }}</button>
 </div>
 
 <div class="result">
-<small>დაახლოებით დაიწვება</small>
+<small>{{ __("messages.calorie_result_small") }}</small>
 <b id="calories">378</b>
-<p>კალორია. მონაცემი საშუალოა და დამოკიდებულია ინტენსივობაზე.</p>
+<p>{{ __("messages.calorie_result_text") }}</p>
 </div>
 </div>
 </section>
@@ -3030,9 +3042,9 @@ document.addEventListener("DOMContentLoaded", function(){
 <div class="container">
 <div class="bank-calc">
 <div>
-<div class="badge">BANK INSTALLMENT</div>
-<h2 style="font-size:44px;margin:15px 0 10px">განვადების კალკულატორი</h2>
-<p style="color:var(--muted);line-height:1.7">აირჩიე ბანკი, ფასი და ვადა — მომხმარებელი პირდაპირ მთავარ გვერდზე დაინახავს თვეში რამდენი მოუწევს.</p>
+<div class="badge">{{ __("messages.installment_badge") }}</div>
+<h2 style="font-size:44px;margin:15px 0 10px">{{ __("messages.installment_title") }}</h2>
+<p style="color:var(--muted);line-height:1.7">{{ __("messages.installment_text") }}</p>
 
 <div class="bank-tabs">
 <button class="bank-tab tbc active" onclick="setBank('tbc')">TBC</button>
@@ -3041,28 +3053,28 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 
 <div class="loan-fields">
-<label>პროდუქტის ფასი
+<label>{{ __("messages.installment_product_price") }}
 <input id="loanPrice" type="number" value="2999">
 </label>
 
-<label>ვადა
+<label>{{ __("messages.installment_term") }}
 <select id="loanMonths">
-<option value="6">6 თვე</option>
-<option value="12" selected>12 თვე</option>
-<option value="18">18 თვე</option>
-<option value="24">24 თვე</option>
+<option value="6">6 {{ __("messages.installment_months") }}</option>
+<option value="12" selected>12 {{ __("messages.installment_months") }}</option>
+<option value="18">18 {{ __("messages.installment_months") }}</option>
+<option value="24">24 {{ __("messages.installment_months") }}</option>
 </select>
 </label>
 </div>
 
 <br>
-<button class="btn btn-red" onclick="loanCalcPro()">დათვლა</button>
+<button class="btn btn-red" onclick="loanCalcPro()">{{ __("messages.installment_calculate") }}</button>
 </div>
 
 <div class="loan-result-box">
-<small id="bankName">TBC განვადება</small>
+<small id="bankName">TBC {{ __("messages.installment_word") }}</small>
 <b id="loanMonthly">250₾</b>
-<p>თვეში დაახლოებით · 0% განვადების demo კალკულაცია</p>
+<p>{{ __("messages.installment_result_text") }}</p>
 </div>
 </div>
 </div>
@@ -3071,20 +3083,20 @@ document.addEventListener("DOMContentLoaded", function(){
 <section class="desktop-fitness-console" id="fitness-console">
     <div class="dfc-wrap">
         <div class="dfc-left">
-            <span class="dfc-badge">MDSHOP SMART FITNESS</span>
-            <h2>Live Fitness Console</h2>
-            <p>მომხმარებელი პირდაპირ საიტიდან აკონტროლებს ვარჯიშს — დრო, კალორია, კილომეტრი, დღიური მიზანი და რეკომენდებული მოდელი.</p>
+            <span class="dfc-badge">{{ __("messages.dfc_badge") }}</span>
+            <h2>{{ __("messages.dfc_title") }}</h2>
+            <p>{{ __("messages.dfc_text") }}</p>
 
             <div class="dfc-inputs">
-                <label>წონა <input type="number" id="dfcWeight" value="90"></label>
-                <label>სიჩქარე <input type="number" id="dfcSpeed" value="4.5" step="0.5"></label>
-                <label>დღიური მიზანი <input type="number" id="dfcGoal" value="300" step="50"></label>
+                <label>{{ __("messages.dfc_weight") }} <input type="number" id="dfcWeight" value="90"></label>
+                <label>{{ __("messages.dfc_speed") }} <input type="number" id="dfcSpeed" value="4.5" step="0.5"></label>
+                <label>{{ __("messages.dfc_goal") }} <input type="number" id="dfcGoal" value="300" step="50"></label>
             </div>
 
             <div class="dfc-controls">
-                <button id="dfcStart" type="button">Start</button>
-                <button id="dfcPause" type="button">Pause</button>
-                <button id="dfcReset" type="button">Reset</button>
+                <button id="dfcStart" type="button">{{ __("messages.dfc_start") }}</button>
+                <button id="dfcPause" type="button">{{ __("messages.dfc_pause") }}</button>
+                <button id="dfcReset" type="button">{{ __("messages.dfc_reset") }}</button>
             </div>
         </div>
 
@@ -3092,21 +3104,21 @@ document.addEventListener("DOMContentLoaded", function(){
             <div class="dfc-time" id="dfcTime">00:00</div>
 
             <div class="dfc-stats">
-                <div><b id="dfcCalories">0</b><span>კალორია</span></div>
-                <div><b id="dfcDistance">0.00</b><span>კმ</span></div>
-                <div><b id="dfcSpeedView">4.5</b><span>კმ/სთ</span></div>
+                <div><b id="dfcCalories">0</b><span>{{ __("messages.dfc_calories") }}</span></div>
+                <div><b id="dfcDistance">0.00</b><span>{{ __("messages.dfc_km") }}</span></div>
+                <div><b id="dfcSpeedView">4.5</b><span>{{ __("messages.dfc_kmh") }}</span></div>
             </div>
 
             <div class="dfc-goal">
-                <div><span>დღიური მიზანი</span><b><em id="dfcGoalNow">0</em>/<em id="dfcGoalTarget">300</em></b></div>
+                <div><span>{{ __("messages.dfc_goal_label") }}</span><b><em id="dfcGoalNow">0</em>/<em id="dfcGoalTarget">300</em></b></div>
                 <i><strong id="dfcGoalBar"></strong></i>
-                <small id="dfcGoalText">Start-ზე დაჭერის შემდეგ პროგრესი დაიწყება.</small>
+                <small id="dfcGoalText">{{ __("messages.dfc_goal_start_text") }}</small>
             </div>
 
             <div class="dfc-match">
-                <small>Product Match</small>
+                <small>{{ __("messages.dfc_product_match") }}</small>
                 <h3 id="dfcProduct">X3 Home</h3>
-                <p id="dfcProductText">ყოველდღიური სიარულისა და ცხიმის წვისთვის იდეალური მოდელი.</p>
+                <p id="dfcProductText">{{ __("messages.dfc_product_text_1") }}</p>
             </div>
         </div>
     </div>
@@ -3337,14 +3349,14 @@ document.addEventListener('DOMContentLoaded',function(){
         goalNow.textContent=kcal;
         goalTarget.textContent=g;
         goalBar.style.width=percent+'%';
-        goalText.textContent=percent>=100?'დღიური მიზანი შესრულებულია.':'დღიური მიზნის '+percent+'% შესრულებულია.';
+        goalText.textContent=percent>=100?'{{ __('messages.dfc_goal_done') }}':'{{ __('messages.dfc_goal_progress_prefix') }} '+percent+'% {{ __('messages.dfc_goal_progress_suffix') }}';
 
         if(s>=6 || kcal>=180){
             product.textContent='X6 Pro';
             productText.textContent='აქტიური ვარჯიშისთვის და სწრაფი სირბილისთვის საუკეთესო არჩევანი.';
         }else if(s>=4.5 || kcal>=80){
             product.textContent='X3 Home';
-            productText.textContent='ყოველდღიური სიარულისა და ცხიმის წვისთვის იდეალური მოდელი.';
+            productText.textContent='{{ __('messages.dfc_product_text_1') }}';
         }else{
             product.textContent='M1 Compact';
             productText.textContent='მსუბუქი სიარულისთვის და პატარა სივრცისთვის კარგი არჩევანი.';
@@ -3378,26 +3390,26 @@ document.addEventListener('DOMContentLoaded',function(){
 <div class="container">
 <div class="head">
 <div>
-<h2>სხვა პროდუქტები</h2>
-<p>მაღაზია დარჩება სრულფასოვანი, მაგრამ მთავარ აქცენტს ინარჩუნებს სარბენ ბილიკებზე.</p>
+<h2>{{ __("messages.other_title") }}</h2>
+<p>{{ __("messages.other_text") }}</p>
 </div>
 </div>
 
 <div class="other-grid">
 <div class="other" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=90')">
-<h3>მასაჟორები</h3><p>აღდგენა და კომფორტი ვარჯიშის შემდეგ</p><a class="btn btn-red">ნახვა</a>
+<h3>{{ __("messages.other_massage_title") }}</h3><p>{{ __("messages.other_massage_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
 </div>
 
 <div class="other" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=800&q=90')">
-<h3>ტენისის მაგიდა</h3><p>აქტიური გართობა სახლში და დარბაზში</p><a class="btn btn-red">ნახვა</a>
+<h3>{{ __("messages.other_tennis_title") }}</h3><p>{{ __("messages.other_tennis_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
 </div>
 
 <div class="other" style="background-image:url('https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=800&q=90')">
-<h3>ბილიარდი</h3><p>პრემიუმ გასართობი სივრცისთვის</p><a class="btn btn-red">ნახვა</a>
+<h3>{{ __("messages.other_billiard_title") }}</h3><p>{{ __("messages.other_billiard_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
 </div>
 
 <div class="other" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=90')">
-<h3>კალათბურთი</h3><p>ეზოსა და დარბაზის ინვენტარი</p><a class="btn btn-red">ნახვა</a>
+<h3>{{ __("messages.other_basketball_title") }}</h3><p>{{ __("messages.other_basketball_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
 </div>
 </div>
 </div>
@@ -3417,30 +3429,30 @@ document.addEventListener('DOMContentLoaded',function(){
         <article class="md-journal-card md-journal-featured">
             <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=1400&q=90')"></div>
             <div class="md-journal-content">
-                <span>წონის კლება</span>
-                <h3>როგორ დავიკლოთ 5 კგ 30 დღეში უსაფრთხოდ</h3>
-                <p>სწორი დეფიციტი, ყოველდღიური ნაბიჯები და მარტივი ვარჯიშის გეგმა სახლში.</p>
-                <a href="#">წაიკითხე სტატია →</a>
+                <span>{{ __("messages.journal_card1_category") }}</span>
+                <h3>{{ __("messages.journal_card1_title") }}</h3>
+                <p>{{ __("messages.journal_card1_text") }}</p>
+                <a href="#">{{ __("messages.journal_card1_link") }}</a>
             </div>
         </article>
 
         <article class="md-journal-card">
             <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90')"></div>
             <div class="md-journal-content">
-                <span>სარბენი ბილიკი</span>
-                <h3>ბილიკი სახლში თუ ქუჩაში სიარული?</h3>
-                <p>რომელი წვავს მეტ კალორიას და რომელი ჯობს ყოველდღიური რეჟიმისთვის.</p>
-                <a href="#">წაიკითხე →</a>
+                <span>{{ __("messages.journal_card2_category") }}</span>
+                <h3>{{ __("messages.journal_card2_title") }}</h3>
+                <p>{{ __("messages.journal_card2_text") }}</p>
+                <a href="#">{{ __("messages.journal_card_link") }}</a>
             </div>
         </article>
 
         <article class="md-journal-card">
             <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=90')"></div>
             <div class="md-journal-content">
-                <span>კალორიები</span>
-                <h3>რამდენი კალორია იწვება 10,000 ნაბიჯზე?</h3>
-                <p>მარტივი ახსნა წონის, სიჩქარის და ყოველდღიური აქტივობის მიხედვით.</p>
-                <a href="#">წაიკითხე →</a>
+                <span>{{ __("messages.journal_card3_category") }}</span>
+                <h3>{{ __("messages.journal_card3_title") }}</h3>
+                <p>{{ __("messages.journal_card3_text") }}</p>
+                <a href="#">{{ __("messages.journal_card_link") }}</a>
             </div>
         </article>
     </div>
@@ -3571,10 +3583,10 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <footer id="contact">
 <div class="container footer-grid">
-<div><h3>MDSHOP</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
-<div><h3>კატეგორიები</h3><a>სარბენი ბილიკები</a><br><a>მასაჟორები</a><br><a>ბილიარდი</a></div>
-<div><h3>ინფორმაცია</h3><a>მიწოდება</a><br><a>გარანტია</a><br><a>💳 თვეში 79₾-დან</a></div>
-<div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
+<div><h3>MDSHOP</h3><p>{{ __("messages.footer_about") }}</p></div>
+<div><h3>{{ __("messages.footer_categories") }}</h3><a>{{ __("messages.footer_treadmills") }}</a><br><a>{{ __("messages.footer_massagers") }}</a><br><a>{{ __("messages.footer_billiards") }}</a></div>
+<div><h3>{{ __("messages.footer_info") }}</h3><a>{{ __("messages.footer_delivery") }}</a><br><a>{{ __("messages.footer_warranty") }}</a><br><a>💳 {{ __("messages.footer_installment") }}</a></div>
+<div><h3>{{ __("messages.footer_contact") }}</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
 </div>
 <div class="container copy">© 2026 MDSHOP</div>
 
@@ -3607,9 +3619,9 @@ function setBank(bank){
 selectedBank=bank;
 document.querySelectorAll('.bank-tab').forEach(btn=>btn.classList.remove('active'));
 document.querySelector('.bank-tab.'+bank).classList.add('active');
-let name='TBC განვადება';
+let name='TBC {{ __('messages.installment_word') }}';
 if(bank==='bog') name='BOG';
-if(bank==='credo') name='CREDO განვადება';
+if(bank==='credo') name='CREDO {{ __('messages.installment_word') }}';
 document.getElementById('bankName').innerText=name;
 loanCalcPro();
 }
@@ -3744,10 +3756,10 @@ document.addEventListener("DOMContentLoaded", function(){
         bank.classList.remove("cs-bank-tbc","cs-bank-bog","cs-bank-credo");
         bank.classList.add(b.cls);
         bank.innerHTML = `
-            <small>განვადება</small>
+            <small>{{ __("messages.slide1_installment") }}</small>
             <b>${b.name}</b>
             <strong>${b.price}</strong>
-            <span>თვეში • 24 თვემდე</span>
+            <span>{{ __("messages.slide1_installment_period") }}</span>
         `;
     }
 
@@ -3762,6 +3774,17 @@ document.addEventListener("DOMContentLoaded", function(){
 
 
 
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('a[href*="/lang/"]').forEach(function(link){
+        link.addEventListener('click', function(){
+            document.documentElement.classList.add('md-lang-changing');
+        });
+    });
+});
+</script>
 
 </body>
 </html>

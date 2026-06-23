@@ -9,73 +9,73 @@
 
 
         <div class="xapp-stories">
-            <button class="xstory" data-title="X6 Pro" data-price="79₾ / თვეში" data-img="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90" data-link="/product/x6-pro">
+            <button class="xstory" data-title="X6 Pro" data-price="79₾ / {{ __("messages.month_short") }}" data-img="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90" data-link="/product/x6-pro">
                 <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=300&q=85">
                 <span>X6 Pro</span>
             </button>
-            <button class="xstory" data-title="X3 Home" data-price="69₾ / თვეში" data-img="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90" data-link="/product/x3-home">
+            <button class="xstory" data-title="X3 Home" data-price="69₾ / {{ __("messages.month_short") }}" data-img="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90" data-link="/product/x3-home">
                 <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=300&q=85">
                 <span>X3 Home</span>
             </button>
-            <button class="xstory" data-title="M1 Compact" data-price="59₾ / თვეში" data-img="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=90" data-link="/product/m1">
+            <button class="xstory" data-title="M1 Compact" data-price="59₾ / {{ __("messages.month_short") }}" data-img="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=90" data-link="/product/m1">
                 <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=300&q=85">
                 <span>M1</span>
             </button>
-            <button class="xstory" data-title="Massage Chair" data-price="განვადებით" data-img="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1200&q=90" data-link="#other">
+            <button class="xstory" data-title="Massage Chair" data-price="{{ __("messages.slide2_installment") }}" data-img="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1200&q=90" data-link="#other">
                 <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=300&q=85">
                 <span>Massage</span>
             </button>
         </div>
 
         <section class="xhero">
-            <div class="xisland">განვადება 79₾-დან თვეში</div>
+            <div class="xisland">{{ __("messages.mobile_hero_installment") }}</div>
             <div class="xhero-content">
-                <small>HOME FITNESS COLLECTION</small>
-                <h1>შენი პრემიუმ დარბაზი სახლში</h1>
-                <p>სარბენი ბილიკები, მასაჟორები და game room პროდუქტები პრემიუმ განვადებით.</p>
-                <a href="/product/x6-pro">X6 Pro-ის ნახვა</a>
+                <small>{{ __("messages.mobile_hero_kicker") }}</small>
+                <h1>{{ __("messages.mobile_hero_title") }}</h1>
+                <p>{{ __("messages.mobile_hero_text") }}</p>
+                <a href="/product/x6-pro">{{ __("messages.mobile_hero_btn") }}</a>
             </div>
         </section>
 
         <div class="xtitle">
-            <h2>პოპულარული მოდელები</h2>
-            <a href="#treadmills">ყველა</a>
+            <h2>{{ __("messages.mobile_popular_title") }}</h2>
+            <a href="#treadmills">{{ __("messages.mobile_all") }}</a>
         </div>
 
         <div class="xproducts">
             <a href="/product/x6-pro" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90')">
-                <small>BESTSELLER</small>
+                <small>{{ __("messages.mobile_product_badge_1") }}</small>
                 <div>
                     <h3>X6 Pro</h3>
-                    <b>79₾ / თვეში</b>
-                    <div class="xproduct-actions"><span>ყიდვა</span><em>განვადება</em></div>
+                    <b>79₾ / {{ __("messages.month_short") }}</b>
+                    <div class="xproduct-actions"><span>{{ __("messages.story_buy") }}</span><em>{{ __("messages.story_installment") }}</em></div>
                 </div>
             </a>
             <a href="/product/x3-home" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90')">
-                <small>HOME SERIES</small>
+                <small>{{ __("messages.mobile_product_badge_2") }}</small>
                 <div>
                     <h3>X3 Home</h3>
-                    <b>69₾ / თვეში</b>
-                    <div class="xproduct-actions"><span>ყიდვა</span><em>განვადება</em></div>
+                    <b>69₾ / {{ __("messages.month_short") }}</b>
+                    <div class="xproduct-actions"><span>{{ __("messages.story_buy") }}</span><em>{{ __("messages.story_installment") }}</em></div>
                 </div>
             </a>
         </div>
 
         <section class="xfinance" id="xfinance">
-            <small>PREMIUM INSTALLMENT</small>
-            <h2>იყიდე მარტივად</h2>
-            <p>აირჩიე ბანკი, ჩაწერე ფასი და ნახე თვიური გადასახადი.</p>
+            <small>{{ __("messages.mobile_installment_kicker") }}</small>
+            <h2>{{ __("messages.mobile_installment_title") }}</h2>
+            <p>{{ __("messages.mobile_installment_text") }}</p>
 
             <div class="xbank-tabs">
-                <button type="button" class="xbank active" data-bank="tbc" data-rate="1.18"><strong>TBC</strong><span>ლურჯი განვადება</span></button>
-                <button type="button" class="xbank" data-bank="bog" data-rate="1.22"><strong>BOG</strong><span>ნარინჯისფერი</span></button>
-                <button type="button" class="xbank" data-bank="credo" data-rate="1.26"><strong>Credo</strong><span>იისფერი</span></button>
+                <button type="button" class="xbank active" data-bank="tbc" data-rate="1.18"><strong>TBC</strong><span>{{ __("messages.mobile_bank_tbc") }}</span></button>
+                <button type="button" class="xbank" data-bank="bog" data-rate="1.22"><strong>BOG</strong><span>{{ __("messages.mobile_bank_bog") }}</span></button>
+                <button type="button" class="xbank" data-bank="credo" data-rate="1.26"><strong>Credo</strong><span>{{ __("messages.mobile_bank_credo") }}</span></button>
             </div>
 
             <div class="xloan-box tbc" id="xLoanBox">
                 <div class="xloan-fields">
-                    <label><span>ფასი</span><input type="number" id="xLoanPrice" value="1899"></label>
-                    <label><span>თვე</span>
+                    <label><span>{{ __("messages.mobile_loan_price") }}</span><input type="number" id="xLoanPrice" value="1899"></label>
+                    <label><span>{{ __("messages.mobile_loan_month") }}</span>
                         <select id="xLoanMonths">
                             <option value="12">12</option>
                             <option value="18">18</option>
@@ -86,63 +86,63 @@
                 </div>
 
                 <div class="xloan-result">
-                    <span>თვეში</span>
+                    <span>{{ __("messages.mobile_per_month") }}</span>
                     <b id="xLoanMonthly">0₾</b>
-                    <small id="xLoanBank">TBC განვადება</small>
+                    <small id="xLoanBank">TBC {{ __("messages.installment_word") }}</small>
                 </div>
             </div>
         </section>
 
         <section class="md-workout-tracker" id="workout">
             <div class="mdw-top">
-                <span>LIVE FITNESS TRACKER</span>
-                <h2>დაიწყე ვარჯიში</h2>
-                <p>დააჭირე Start-ს და სისტემა ლაივში დაითვლის დროს, კალორიას და გავლილ კილომეტრს.</p>
+                <span>{{ __("messages.mobile_tracker_kicker") }}</span>
+                <h2>{{ __("messages.mobile_tracker_title") }}</h2>
+                <p>{{ __("messages.mobile_tracker_text") }}</p>
             </div>
 
             <div class="mdw-display">
                 <div class="mdw-time" id="mdwTime">00:00</div>
 
                 <div class="mdw-stats">
-                    <div><b id="mdwCalories">0</b><small>კალორია</small></div>
-                    <div><b id="mdwDistance">0.00</b><small>კმ</small></div>
-                    <div><b id="mdwSpeedView">4.5</b><small>კმ/სთ</small></div>
+                    <div><b id="mdwCalories">0</b><small>{{ __("messages.dfc_calories") }}</small></div>
+                    <div><b id="mdwDistance">0.00</b><small>{{ __("messages.dfc_km") }}</small></div>
+                    <div><b id="mdwSpeedView">4.5</b><small>{{ __("messages.dfc_kmh") }}</small></div>
                 </div>
 
                 <div class="mdw-fields">
                     <label>
-                        <span>წონა</span>
+                        <span>{{ __("messages.dfc_weight") }}</span>
                         <input type="number" id="mdwWeight" value="90" min="40" max="180">
                     </label>
                     <label>
-                        <span>სიჩქარე</span>
+                        <span>{{ __("messages.dfc_speed") }}</span>
                         <input type="number" id="mdwSpeed" value="4.5" min="1" max="14" step="0.5">
                     </label>
                 </div>
 
                 <div class="mdw-buttons">
-                    <button type="button" id="mdwStart">Start</button>
-                    <button type="button" id="mdwPause">Pause</button>
-                    <button type="button" id="mdwReset">Reset</button>
+                    <button type="button" id="mdwStart">{{ __("messages.dfc_start") }}</button>
+                    <button type="button" id="mdwPause">{{ __("messages.dfc_pause") }}</button>
+                    <button type="button" id="mdwReset">{{ __("messages.dfc_reset") }}</button>
                 </div>
 
                 <div class="md-goal-box">
                     <div class="md-goal-head">
-                        <span>დღიური მიზანი</span>
-                        <b><em id="mdwGoalNow">0</em>/<em id="mdwGoalTargetView">300</em> კალორია</b>
+                        <span>{{ __("messages.dfc_goal_label") }}</span>
+                        <b><em id="mdwGoalNow">0</em>/<em id="mdwGoalTargetView">300</em> {{ __("messages.dfc_calories") }}</b>
                     </div>
                     <div class="md-goal-track">
                         <i id="mdwGoalBar"></i>
                     </div>
                     <label class="md-goal-edit">
-    <span>მიზანი</span>
+    <span>{{ __("messages.mobile_tracker_goal") }}</span>
     <input type="number" id="mdwGoalInput" value="300" min="100" max="900" step="50">
 </label>
-<small id="mdwGoalText">დაიწყე ვარჯიში და შეავსე დღიური მიზანი.</small>
+<small id="mdwGoalText">{{ __("messages.mobile_tracker_goal_start") }}</small>
                 </div>
 
                 <div class="mdw-note" id="mdwNote">
-                    მზადაა — დააჭირე Start-ს.
+                    {{ __("messages.mobile_tracker_ready") }}
                 </div>
             </div>
         </section>
@@ -150,23 +150,23 @@
         
         <section class="md-deficit-planner" id="deficit">
             <div class="mdp-head">
-                <span>SMART BODY PLAN</span>
-                <h2>დეფიციტის კალკულატორი</h2>
-                <p>ჩაწერე მონაცემები და ნახე უსაფრთხო დღიური დეფიციტი + რამდენი წუთი იარო ბილიკზე.</p>
+                <span>{{ __("messages.mobile_deficit_kicker") }}</span>
+                <h2>{{ __("messages.mobile_deficit_title") }}</h2>
+                <p>{{ __("messages.mobile_deficit_text") }}</p>
             </div>
 
             <div class="mdp-card">
                 <div class="mdp-fields">
-                    <label><span>წონა</span><input id="mdpWeight" type="number" value="100"></label>
-                    <label><span>სიმაღლე</span><input id="mdpHeight" type="number" value="170"></label>
-                    <label><span>ასაკი</span><input id="mdpAge" type="number" value="28"></label>
-                    <label><span>მიზანი თვეში კგ</span><input id="mdpGoal" type="number" value="3" min="1" max="10" step="0.5"></label>
+                    <label><span>{{ __("messages.dfc_weight") }}</span><input id="mdpWeight" type="number" value="100"></label>
+                    <label><span>{{ __("messages.mobile_deficit_height") }}</span><input id="mdpHeight" type="number" value="170"></label>
+                    <label><span>{{ __("messages.mobile_deficit_age") }}</span><input id="mdpAge" type="number" value="28"></label>
+                    <label><span>{{ __("messages.mobile_deficit_goal_month") }}</span><input id="mdpGoal" type="number" value="3" min="1" max="10" step="0.5"></label>
                 </div>
 
-                <button type="button" id="mdpCalc">გამოთვლა</button>
+                <button type="button" id="mdpCalc">{{ __("messages.mobile_deficit_calculate") }}</button>
 
                 <div class="mdp-result" id="mdpResult">
-                    შეავსე მონაცემები და დააჭირე გამოთვლას.
+                    {{ __("messages.mobile_deficit_empty") }}
                 </div>
             </div>
         </section>
@@ -174,40 +174,40 @@
         
         <section class="md-app-v2" id="app-v2">
             <div class="mdv2-head">
-                <span>MDSHOP SMART APP</span>
-                <h2>შენი ფიტნეს ასისტენტი</h2>
-                <p>აირჩიე მიზანი, შეასრულე გამოწვევა და ნახე რომელი მოდელი გერგება ყველაზე კარგად.</p>
+                <span>{{ __("messages.mobile_assistant_kicker") }}</span>
+                <h2>{{ __("messages.mobile_assistant_title") }}</h2>
+                <p>{{ __("messages.mobile_assistant_text") }}</p>
             </div>
 
             <div class="mdv2-grid">
                 <div class="mdv2-card mdv2-summary">
-                    <small>Workout Summary</small>
-                    <h3 id="mdv2SummaryTitle">ჯერ ვარჯიში არ დასრულებულა</h3>
-                    <p id="mdv2SummaryText">Start-ზე დაჭერის შემდეგ შედეგი აქ გამოჩნდება.</p>
+                    <small>{{ __("messages.mobile_assistant_summary") }}</small>
+                    <h3 id="mdv2SummaryTitle">{{ __("messages.mobile_assistant_summary_empty_title") }}</h3>
+                    <p id="mdv2SummaryText">{{ __("messages.mobile_assistant_summary_empty_text") }}</p>
                 </div>
 
                 <div class="mdv2-card mdv2-match">
-                    <small>Product Match</small>
+                    <small>{{ __("messages.dfc_product_match") }}</small>
                     <h3 id="mdv2Product">X3 Home</h3>
-                    <p id="mdv2ProductText">მსუბუქი ყოველდღიური სიარულისთვის იდეალური მოდელი.</p>
-                    <a href="/product/x3-home" id="mdv2ProductLink">მოდელის ნახვა</a>
+                    <p id="mdv2ProductText">{{ __("messages.mobile_assistant_product_x3") }}</p>
+                    <a href="/product/x3-home" id="mdv2ProductLink">{{ __("messages.mobile_assistant_product_btn") }}</a>
                 </div>
 
                 <div class="mdv2-card mdv2-challenge">
-                    <small>Daily Challenge</small>
-                    <h3>20 წუთი სიარული</h3>
+                    <small>{{ __("messages.mobile_assistant_challenge") }}</small>
+                    <h3>{{ __("messages.mobile_assistant_challenge_title") }}</h3>
                     <div class="mdv2-challengebar"><i id="mdv2ChallengeBar"></i></div>
-                    <p id="mdv2ChallengeText">დღის გამოწვევა: 20 წუთი საშუალო ტემპით.</p>
+                    <p id="mdv2ChallengeText">{{ __("messages.mobile_assistant_challenge_text") }}</p>
                 </div>
 
                 <div class="mdv2-card mdv2-weight">
-                    <small>Weight Goal</small>
+                    <small>{{ __("messages.mobile_assistant_weight_goal") }}</small>
                     <div class="mdv2-weight-fields">
-                        <label><span>ახლა</span><input type="number" id="mdv2NowWeight" value="100"></label>
-                        <label><span>მიზანი</span><input type="number" id="mdv2GoalWeight" value="95"></label>
+                        <label><span>{{ __("messages.mobile_assistant_now") }}</span><input type="number" id="mdv2NowWeight" value="100"></label>
+                        <label><span>{{ __("messages.mobile_tracker_goal") }}</span><input type="number" id="mdv2GoalWeight" value="95"></label>
                     </div>
                     <div class="mdv2-weightbar"><i id="mdv2WeightBar"></i></div>
-                    <p id="mdv2WeightText">მიზნამდე დარჩენილია 5 კგ.</p>
+                    <p id="mdv2WeightText">{{ __("messages.mobile_assistant_weight_left_default") }}</p>
                 </div>
 
                 
@@ -216,31 +216,31 @@
 
         <section class="xpremium-cats" id="other">
             <div class="xcat-head">
-                <small>PREMIUM COLLECTION</small>
-                <h2>სხვა კატეგორიები</h2>
-                <p>სახლში ვარჯიში, დასვენება და game room — ყველაფერი ერთ პრემიუმ სივრცეში.</p>
+                <small>{{ __("messages.mobile_collection_kicker") }}</small>
+                <h2>{{ __("messages.mobile_collection_title") }}</h2>
+                <p>{{ __("messages.mobile_collection_text") }}</p>
             </div>
 
             <div class="xcat-grid">
                 <a href="#massage" class="xcat-card xcat-massage">
-                    <span>Relax Zone</span>
-                    <h3>მასაჟორები</h3>
-                    <p>დასვენება ვარჯიშის შემდეგ</p>
-                    <b>ნახვა →</b>
+                    <span>{{ __("messages.mobile_collection_massage_kicker") }}</span>
+                    <h3>{{ __("messages.other_massage_title") }}</h3>
+                    <p>{{ __("messages.mobile_collection_massage_text") }}</p>
+                    <b>{{ __("messages.mobile_collection_view") }}</b>
                 </a>
 
                 <a href="#billiard" class="xcat-card xcat-game">
-                    <span>Game Room</span>
-                    <h3>ბილიარდი</h3>
-                    <p>პრემიუმ გართობა სახლში</p>
-                    <b>ნახვა →</b>
+                    <span>{{ __("messages.mobile_collection_game_kicker") }}</span>
+                    <h3>{{ __("messages.other_billiard_title") }}</h3>
+                    <p>{{ __("messages.mobile_collection_billiard_text") }}</p>
+                    <b>{{ __("messages.mobile_collection_view") }}</b>
                 </a>
 
                 <a href="#basketball" class="xcat-card xcat-sport">
-                    <span>Sport Gear</span>
-                    <h3>კალათბურთი</h3>
-                    <p>აქტიური ზონა ოჯახისთვის</p>
-                    <b>ნახვა →</b>
+                    <span>{{ __("messages.mobile_collection_sport_kicker") }}</span>
+                    <h3>{{ __("messages.other_basketball_title") }}</h3>
+                    <p>{{ __("messages.mobile_collection_basketball_text") }}</p>
+                    <b>{{ __("messages.mobile_collection_view") }}</b>
                 </a>
             </div>
         </section>
@@ -249,36 +249,36 @@
         <!-- Mobile Fitness Journal -->
         <section class="xmobile-journal">
             <div class="xmobile-journal-head">
-                <span>FITNESS JOURNAL</span>
-                <h2>რჩევები ფორმაში ჩასადგომად</h2>
-                <p>ვარჯიში • კვება • კალორიები</p>
+                <span>{{ __("messages.mobile_news_kicker") }}</span>
+                <h2>{{ __("messages.mobile_news_title") }}</h2>
+                <p>{{ __("messages.mobile_news_text") }}</p>
             </div>
 
             <div class="xmobile-journal-list">
                 <article class="xmobile-journal-card">
                     <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=900&q=90')"></div>
                     <div>
-                        <span>წონის კლება</span>
-                        <h3>როგორ დავიკლოთ 5 კგ 30 დღეში</h3>
-                        <p>დეფიციტი, ნაბიჯები და მარტივი გეგმა სახლში.</p>
+                        <span>{{ __("messages.journal_card1_category") }}</span>
+                        <h3>{{ __("messages.mobile_news_card1_title") }}</h3>
+                        <p>{{ __("messages.mobile_news_card1_text") }}</p>
                     </div>
                 </article>
 
                 <article class="xmobile-journal-card">
                     <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=90')"></div>
                     <div>
-                        <span>სარბენი ბილიკი</span>
-                        <h3>ბილიკი თუ ქუჩაში სიარული?</h3>
-                        <p>რომელი ჯობს ყოველდღიური კალორიების დასაწვავად.</p>
+                        <span>{{ __("messages.journal_card2_category") }}</span>
+                        <h3>{{ __("messages.mobile_news_card2_title") }}</h3>
+                        <p>{{ __("messages.mobile_news_card2_text") }}</p>
                     </div>
                 </article>
 
                 <article class="xmobile-journal-card">
                     <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=90')"></div>
                     <div>
-                        <span>კალორიები</span>
-                        <h3>რამდენი იწვება 10,000 ნაბიჯზე?</h3>
-                        <p>მარტივი ახსნა წონის და აქტივობის მიხედვით.</p>
+                        <span>{{ __("messages.journal_card3_category") }}</span>
+                        <h3>{{ __("messages.mobile_news_card3_title") }}</h3>
+                        <p>{{ __("messages.mobile_news_card3_text") }}</p>
                     </div>
                 </article>
             </div>
@@ -288,10 +288,10 @@
     </div>
 
     <nav class="xapp-nav">
-        <a href="#" class="active">⌂<span>მთავარი</span></a>
-        <a href="#treadmills">□<span>პროდუქტები</span></a>
-        <a href="#installment">▣<span>განვადება</span></a>
-        <a href="#contact">○<span>კონტაქტი</span></a>
+        <a href="#" class="active">⌂<span>{{ __("messages.mobile_nav_home") }}</span></a>
+        <a href="#treadmills">□<span>{{ __("messages.mobile_nav_products") }}</span></a>
+        <a href="#installment">▣<span>{{ __("messages.mobile_nav_installment") }}</span></a>
+        <a href="#contact">○<span>{{ __("messages.mobile_nav_contact") }}</span></a>
     </nav>
 </div>
 
@@ -488,7 +488,7 @@
 document.addEventListener('DOMContentLoaded',function(){
     const banks=[...document.querySelectorAll('.xbank')],price=document.getElementById('xLoanPrice'),months=document.getElementById('xLoanMonths'),monthly=document.getElementById('xLoanMonthly'),bankName=document.getElementById('xLoanBank'),box=document.getElementById('xLoanBox');
     let rate=1.18,name='TBC',key='tbc';
-    function calc(){if(!price||!months||!monthly)return;monthly.textContent=Math.ceil((Number(price.value||0)*rate)/Number(months.value||1))+'₾';bankName.textContent=name+' განვადება';box.className='xloan-box '+key}
+    function calc(){if(!price||!months||!monthly)return;monthly.textContent=Math.ceil((Number(price.value||0)*rate)/Number(months.value||1))+'₾';bankName.textContent=name+' {{ __('messages.installment_word') }}';box.className='xloan-box '+key}
     banks.forEach(b=>b.onclick=()=>{banks.forEach(x=>x.classList.remove('active'));b.classList.add('active');rate=Number(b.dataset.rate);key=b.dataset.bank;name=b.querySelector('strong').textContent;calc()});
     price&&price.addEventListener('input',calc);months&&months.addEventListener('change',calc);calc();
 });
@@ -531,11 +531,11 @@ document.addEventListener('DOMContentLoaded',function(){
             goalNow.textContent=kcal;
             goalBar.style.width=percent+'%';
             if(goalTargetView)goalTargetView.textContent=goal;
-            goalText.textContent=percent>=100?'მიზანი შესრულებულია — იდეალური შედეგია!':'დღიური მიზნის '+percent+'% შესრულებულია.';
+            goalText.textContent=percent>=100?'{{ __('messages.mobile_tracker_goal_done') }}':'{{ __('messages.dfc_goal_progress_prefix') }} '+percent+'% {{ __('messages.dfc_goal_progress_suffix') }}';
         }
 
         if(sec>0){
-            note.textContent='ვარჯიში მუშაობს — დაახლოებით '+kcal+' კალორია დაწვი და '+km.toFixed(2)+' კმ გაიარე.';
+            note.textContent='{{ __('messages.mobile_tracker_working_prefix') }} '+kcal+' {{ __('messages.dfc_calories') }} {{ __('messages.mobile_tracker_working_mid') }} '+km.toFixed(2)+' {{ __('messages.dfc_km') }} {{ __('messages.mobile_tracker_working_suffix') }}';
         }
     }
 
@@ -567,7 +567,7 @@ document.addEventListener('DOMContentLoaded',function(){
         if(goalNow&&goalBar&&goalText){
             goalNow.textContent='0';
             goalBar.style.width='0%';
-            goalText.textContent='დაიწყე ვარჯიში და შეავსე დღიური მიზანი.';
+            goalText.textContent='{{ __('messages.mobile_tracker_goal_start') }}';
             if(goalTargetView&&goalInput)goalTargetView.textContent=goalInput.value||300;
         }
     });
@@ -601,13 +601,13 @@ document.addEventListener('DOMContentLoaded',function(){
         const treadmillMinutes=Math.round((dailyDeficit*0.45)/walkKcalPerMin);
 
         const warning=goal>4
-            ? '<br><br><b style="color:#fde68a">შენმა მიზანმა გადააჭარბა უსაფრთხო ზონას. რეკომენდებულია თვეში დაახლოებით 2–4 კგ.</b>'
+            ? '<br><br><b style="color:#fde68a">{{ __('messages.mobile_deficit_warning') }}</b>'
             : '';
 
         result.innerHTML =
-            'შენი სავარაუდო დღიური ხარჯი: <b>'+maintenance+' კალორია</b><br>'+
-            'უსაფრთხო დღიური დეფიციტი: <b>'+dailyDeficit+' კალორია</b><br>'+
-            'სავარაუდო კვების სამიზნე: <b>'+targetCalories+' კალორია/დღე</b><br>'+
+            '{{ __('messages.mobile_deficit_result_maintenance') }} <b>'+maintenance+' {{ __('messages.dfc_calories') }}</b><br>'+
+            '{{ __('messages.mobile_deficit_result_deficit') }} <b>'+dailyDeficit+' {{ __('messages.dfc_calories') }}</b><br>'+
+            '{{ __('messages.mobile_deficit_result_target') }} <b>'+targetCalories+' {{ __('messages.mobile_calories_day') }}</b><br>'+
             'ბილიკზე სიარული: <b>'+treadmillMinutes+' წუთი</b> დღეში საშუალო ტემპით.'+
             warning;
     });
@@ -642,7 +642,7 @@ document.addEventListener('DOMContentLoaded',function(){
         const left=Math.max(0, now-goal);
         const percent=Math.max(0, Math.min(100, Math.round(((now-left)/now)*100)));
         weightBar.style.width=percent+'%';
-        weightText.textContent=left<=0?'მიზანი შესრულებულია.':'მიზნამდე დარჩენილია '+left.toFixed(1)+' კგ.';
+        weightText.textContent=left<=0?'{{ __('messages.mobile_assistant_weight_done') }}':'{{ __('messages.mobile_assistant_weight_left_prefix') }} '+left.toFixed(1)+' {{ __('messages.dfc_km') }}.';
     }
 
     function updateSmartCards(){
@@ -651,28 +651,28 @@ document.addEventListener('DOMContentLoaded',function(){
         const km=getNum('mdwDistance',0);
         const speed=getNum('mdwSpeedView',4.5);
 
-        summaryTitle.textContent=kcal>0?'შედეგი მზადაა':'ჯერ ვარჯიში არ დასრულებულა';
+        summaryTitle.textContent=kcal>0?'{{ __('messages.mobile_assistant_summary_ready') }}':'{{ __('messages.mobile_assistant_summary_empty_title') }}';
         summaryText.textContent=kcal>0
-            ? 'ივარჯიშე '+secondsText+' წუთი, დაწვი დაახლოებით '+kcal+' კალორია და გაიარე '+km.toFixed(2)+' კმ.'
-            : 'Start-ზე დაჭერის შემდეგ შედეგი აქ გამოჩნდება.';
+            ? '{{ __('messages.mobile_assistant_summary_prefix') }} '+secondsText+' {{ __('messages.mobile_assistant_minutes') }}, {{ __('messages.mobile_tracker_working_prefix') }} '+kcal+' {{ __('messages.dfc_calories') }} {{ __('messages.mobile_tracker_working_mid') }} '+km.toFixed(2)+' {{ __('messages.dfc_km') }} {{ __('messages.mobile_tracker_working_suffix') }}'
+            : '{{ __('messages.mobile_assistant_summary_empty_text') }}';
 
         const challengePercent=Math.min(100, Math.round((kcal/160)*100));
         challengeBar.style.width=challengePercent+'%';
         challengeText.textContent=challengePercent>=100
-            ? 'Challenge Completed — დღიური გამოწვევა შესრულებულია.'
-            : 'დღის გამოწვევის '+challengePercent+'% შესრულებულია.';
+            ? '{{ __('messages.mobile_assistant_challenge_done') }}'
+            : '{{ __('messages.mobile_assistant_challenge_prefix') }} '+challengePercent+'% {{ __('messages.dfc_goal_progress_suffix') }}';
 
         if(speed>=6 || kcal>=180){
             product.textContent='X6 Pro';
-            productText.textContent='აქტიური ვარჯიშისთვის და სწრაფი სირბილისთვის საუკეთესო არჩევანი.';
+            productText.textContent='{{ __('messages.mobile_assistant_product_x6') }}';
             productLink.href='/product/x6-pro';
         }else if(speed>=4.5 || kcal>=80){
             product.textContent='X3 Home';
-            productText.textContent='ყოველდღიური სიარულისა და ცხიმის წვისთვის იდეალური მოდელი.';
+            productText.textContent='{{ __('messages.mobile_assistant_product_x3') }}';
             productLink.href='/product/x3-home';
         }else{
             product.textContent='M1 Compact';
-            productText.textContent='მსუბუქი სიარულისთვის და პატარა სივრცისთვის კარგი არჩევანი.';
+            productText.textContent='{{ __('messages.mobile_assistant_product_m1') }}';
             productLink.href='/product/m1';
         }
     }
