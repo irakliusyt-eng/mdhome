@@ -1,0 +1,10 @@
+<?php
+
+return [
+    'menu_treadmills' => 'სარბენი ბილიკები',
+    'menu_calculator' => 'კალკულატორი',
+    'menu_installment' => 'თვეში 79₾-დან',
+    'menu_categories' => 'კატეგორიები',
+    'menu_contact' => 'კონტაქტი',
+    'menu_catalog' => 'კატალოგი',
+];

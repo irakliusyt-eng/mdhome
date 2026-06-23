@@ -1,0 +1,10 @@
+<?php
+
+return [
+    'menu_treadmills' => 'Treadmills',
+    'menu_calculator' => 'Calculator',
+    'menu_installment' => 'From 79₾ / month',
+    'menu_categories' => 'Categories',
+    'menu_contact' => 'Contact',
+    'menu_catalog' => 'Catalog',
+];

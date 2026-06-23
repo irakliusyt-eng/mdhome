@@ -1,0 +1,10 @@
+<?php
+
+return [
+    'menu_treadmills' => 'Беговые дорожки',
+    'menu_calculator' => 'Калькулятор',
+    'menu_installment' => 'От 79₾ в месяц',
+    'menu_categories' => 'Категории',
+    'menu_contact' => 'Контакты',
+    'menu_catalog' => 'Каталог',
+];

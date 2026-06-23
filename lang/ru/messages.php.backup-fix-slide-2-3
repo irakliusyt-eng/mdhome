@@ -1,0 +1,18 @@
+<?php
+
+return [
+    'menu_treadmills' => 'Беговые дорожки',
+    'menu_calculator' => 'Калькулятор',
+    'menu_installment' => 'От 79₾ в месяц',
+    'menu_categories' => 'Категории',
+    'menu_contact' => 'Контакты',
+    'menu_catalog' => 'Каталог',
+    'slide1_kicker' => 'PREMIUM FITNESS',
+    'slide1_title' => 'Выберите дорожку',
+    'slide1_title_highlight' => 'для вашего дома',
+    'slide1_text' => 'Беговые дорожки в рассрочку — быстро найдите модель, цену и ежемесячный платеж.',
+    'slide1_btn_primary' => 'Все дорожки',
+    'slide1_btn_secondary' => 'Рассчитать рассрочку',
+    'slide1_installment' => 'Рассрочка',
+    'slide1_installment_period' => 'В месяц • До 24 месяцев',
+];

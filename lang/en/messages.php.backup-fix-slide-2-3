@@ -1,0 +1,18 @@
+<?php
+
+return [
+    'menu_treadmills' => 'Treadmills',
+    'menu_calculator' => 'Calculator',
+    'menu_installment' => 'From 79₾ / month',
+    'menu_categories' => 'Categories',
+    'menu_contact' => 'Contact',
+    'menu_catalog' => 'Catalog',
+    'slide1_kicker' => 'PREMIUM FITNESS',
+    'slide1_title' => 'Choose a treadmill',
+    'slide1_title_highlight' => 'for your home',
+    'slide1_text' => 'Browse treadmills with installments, prices and monthly payments.',
+    'slide1_btn_primary' => 'All Treadmills',
+    'slide1_btn_secondary' => 'Calculate Installment',
+    'slide1_installment' => 'Installment',
+    'slide1_installment_period' => 'Per Month • Up to 24 Months',
+];

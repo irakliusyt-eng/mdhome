@@ -1,0 +1,18 @@
+<?php
+
+return [
+    'menu_treadmills' => 'სარბენი ბილიკები',
+    'menu_calculator' => 'კალკულატორი',
+    'menu_installment' => 'თვეში 79₾-დან',
+    'menu_categories' => 'კატეგორიები',
+    'menu_contact' => 'კონტაქტი',
+    'menu_catalog' => 'კატალოგი',
+    'slide1_kicker' => 'PREMIUM FITNESS',
+    'slide1_title' => 'აირჩიე ბილიკი',
+    'slide1_title_highlight' => 'შენი სახლისთვის',
+    'slide1_text' => 'სარბენი ბილიკები განვადებით — სწრაფად ნახე მოდელი, ფასი და თვიური გადასახადი.',
+    'slide1_btn_primary' => 'ყველა ბილიკი',
+    'slide1_btn_secondary' => 'განვადების დათვლა',
+    'slide1_installment' => 'განვადება',
+    'slide1_installment_period' => 'თვეში • 24 თვემდე',
+];
