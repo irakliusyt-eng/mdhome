@@ -639,3 +639,284 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 </script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const stories = [...document.querySelectorAll('.xstory')];
+    if (!stories.length) return;
+
+    let activeIndex = 0;
+    let timer = null;
+
+    let modal = document.getElementById('xStoryModal');
+
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'xStoryModal';
+        document.body.appendChild(modal);
+    }
+
+    modal.innerHTML = `
+        <div class="xstory-modal-bg"></div>
+        <div class="xstory-modal-card">
+            <div class="xstory-progress" id="xStoryProgress"></div>
+
+            <button class="xstory-modal-close" type="button">×</button>
+            <button class="xstory-arrow xstory-prev" type="button">‹</button>
+            <button class="xstory-arrow xstory-next" type="button">›</button>
+
+            <img id="xStoryModalImg" src="" alt="">
+
+            <div class="xstory-modal-content">
+                <h3 id="xStoryModalTitle"></h3>
+                <p id="xStoryModalPrice"></p>
+                <a id="xStoryModalLink" href="#">პროდუქტის ნახვა</a>
+            </div>
+        </div>
+    `;
+
+    const img = document.getElementById('xStoryModalImg');
+    const title = document.getElementById('xStoryModalTitle');
+    const price = document.getElementById('xStoryModalPrice');
+    const link = document.getElementById('xStoryModalLink');
+    const progress = document.getElementById('xStoryProgress');
+
+    function renderProgress() {
+        progress.innerHTML = stories.map((_, i) => {
+            return `<span class="${i === activeIndex ? 'active' : ''}"></span>`;
+        }).join('');
+    }
+
+    function showStory(index) {
+        activeIndex = (index + stories.length) % stories.length;
+        const story = stories[activeIndex];
+
+        img.src = story.dataset.img || '';
+        title.textContent = story.dataset.title || '';
+        price.textContent = story.dataset.price || '';
+        link.href = story.dataset.link || '#';
+
+        renderProgress();
+        restartAuto();
+    }
+
+    function openStory(index) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+        showStory(index);
+    }
+
+    function closeStory() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        clearInterval(timer);
+        timer = null;
+    }
+
+    function nextStory() {
+        showStory(activeIndex + 1);
+    }
+
+    function prevStory() {
+        showStory(activeIndex - 1);
+    }
+
+    function restartAuto() {
+        clearInterval(timer);
+        timer = setInterval(nextStory, 3000);
+    }
+
+    stories.forEach(function (story, index) {
+        story.style.cursor = 'pointer';
+        story.addEventListener('click', function () {
+            openStory(index);
+        });
+    });
+
+    modal.querySelector('.xstory-modal-close').addEventListener('click', closeStory);
+    modal.querySelector('.xstory-modal-bg').addEventListener('click', closeStory);
+    modal.querySelector('.xstory-next').addEventListener('click', nextStory);
+    modal.querySelector('.xstory-prev').addEventListener('click', prevStory);
+
+    document.addEventListener('keydown', function (e) {
+        if (!modal.classList.contains('active')) return;
+        if (e.key === 'Escape') closeStory();
+        if (e.key === 'ArrowRight') nextStory();
+        if (e.key === 'ArrowLeft') prevStory();
+    });
+});
+</script>
+
+<style>
+#xStoryModal{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    display:none;
+    align-items:stretch;
+    justify-content:stretch;
+    padding:0;
+}
+#xStoryModal.active{display:flex}
+.xstory-modal-bg{
+    position:absolute;
+    inset:0;
+    background:#000;
+}
+.xstory-modal-card{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    overflow:hidden;
+    border-radius:0;
+    background:#000;
+    border:0;
+    box-shadow:none;
+}
+.xstory-progress{
+    position:absolute;
+    top:14px;
+    left:16px;
+    right:62px;
+    z-index:4;
+    display:flex;
+    gap:6px;
+}
+.xstory-progress span{
+    flex:1;
+    height:4px;
+    border-radius:20px;
+    background:rgba(255,255,255,.28);
+}
+.xstory-progress span.active{background:#fff}
+.xstory-modal-card img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+}
+.xstory-modal-card:after{
+    content:"";
+    position:absolute;
+    left:0;
+    right:0;
+    bottom:0;
+    height:62%;
+    background:linear-gradient(to top,rgba(0,0,0,.96),rgba(0,0,0,.45),transparent);
+    pointer-events:none;
+}
+</style>
+
+
+<style>
+#xStoryModal .xstory-modal-close{
+    position:absolute !important;
+    top:18px !important;
+    right:16px !important;
+    z-index:20 !important;
+    width:42px !important;
+    height:42px !important;
+    border:0 !important;
+    border-radius:50% !important;
+    background:rgba(0,0,0,.55) !important;
+    color:#fff !important;
+    font-size:30px !important;
+    line-height:38px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+}
+
+#xStoryModal .xstory-arrow{
+    position:absolute !important;
+    top:50% !important;
+    transform:translateY(-50%) !important;
+    z-index:20 !important;
+    width:44px !important;
+    height:58px !important;
+    border:0 !important;
+    border-radius:18px !important;
+    background:rgba(0,0,0,.42) !important;
+    color:#fff !important;
+    font-size:44px !important;
+    line-height:44px !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+}
+
+#xStoryModal .xstory-prev{
+    left:12px !important;
+}
+
+#xStoryModal .xstory-next{
+    right:12px !important;
+}
+</style>
+
+<style>
+#xStoryModal .xstory-modal-content{
+    position:absolute !important;
+    z-index:25 !important;
+    left:20px !important;
+    right:20px !important;
+    bottom:28px !important;
+    color:#fff !important;
+}
+
+#xStoryModal .xstory-modal-content h3{
+    margin:0 0 8px !important;
+    font-size:28px !important;
+    font-weight:1000 !important;
+}
+
+#xStoryModal .xstory-modal-content p{
+    margin:0 0 16px !important;
+    color:#76e4ff !important;
+    font-weight:900 !important;
+}
+
+#xStoryModal .xstory-modal-content a{
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    width:100% !important;
+    height:52px !important;
+    border-radius:18px !important;
+    background:linear-gradient(135deg,#00d4ff,#0066ff) !important;
+    color:#fff !important;
+    text-decoration:none !important;
+    font-weight:1000 !important;
+    box-shadow:0 16px 40px rgba(0,102,255,.35) !important;
+}
+</style>
+
+<style>
+#xStoryModal .xstory-progress span{
+    position:relative !important;
+    overflow:hidden !important;
+    background:rgba(255,255,255,.28) !important;
+}
+
+#xStoryModal .xstory-progress span.active{
+    background:rgba(255,255,255,.28) !important;
+}
+
+#xStoryModal .xstory-progress span.active::after{
+    content:"";
+    position:absolute;
+    left:0;
+    top:0;
+    bottom:0;
+    width:100%;
+    background:#fff;
+    transform-origin:left;
+    animation:xStoryFill 3s linear forwards;
+}
+
+@keyframes xStoryFill{
+    from{transform:scaleX(0)}
+    to{transform:scaleX(1)}
+}
+</style>
