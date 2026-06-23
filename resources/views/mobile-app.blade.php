@@ -238,6 +238,46 @@
             </div>
         </section>
 
+
+        <!-- Mobile Fitness Journal -->
+        <section class="xmobile-journal">
+            <div class="xmobile-journal-head">
+                <span>FITNESS JOURNAL</span>
+                <h2>რჩევები ფორმაში ჩასადგომად</h2>
+                <p>ვარჯიში • კვება • კალორიები</p>
+            </div>
+
+            <div class="xmobile-journal-list">
+                <article class="xmobile-journal-card">
+                    <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=900&q=90')"></div>
+                    <div>
+                        <span>წონის კლება</span>
+                        <h3>როგორ დავიკლოთ 5 კგ 30 დღეში</h3>
+                        <p>დეფიციტი, ნაბიჯები და მარტივი გეგმა სახლში.</p>
+                    </div>
+                </article>
+
+                <article class="xmobile-journal-card">
+                    <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=90')"></div>
+                    <div>
+                        <span>სარბენი ბილიკი</span>
+                        <h3>ბილიკი თუ ქუჩაში სიარული?</h3>
+                        <p>რომელი ჯობს ყოველდღიური კალორიების დასაწვავად.</p>
+                    </div>
+                </article>
+
+                <article class="xmobile-journal-card">
+                    <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=90')"></div>
+                    <div>
+                        <span>კალორიები</span>
+                        <h3>რამდენი იწვება 10,000 ნაბიჯზე?</h3>
+                        <p>მარტივი ახსნა წონის და აქტივობის მიხედვით.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+        <!-- /Mobile Fitness Journal -->
+
     </div>
 
     <nav class="xapp-nav">
@@ -918,5 +958,92 @@ document.addEventListener('DOMContentLoaded', function () {
 @keyframes xStoryFill{
     from{transform:scaleX(0)}
     to{transform:scaleX(1)}
+}
+</style>
+
+
+<style>
+@media(max-width:900px){
+    .xmobile-journal{
+        margin:28px 0 12px;
+        padding:20px;
+        border-radius:30px;
+        background:
+            radial-gradient(circle at top left,rgba(0,212,255,.22),transparent 42%),
+            linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.035));
+        border:1px solid rgba(255,255,255,.1);
+        box-shadow:0 22px 70px rgba(0,0,0,.28);
+    }
+    .xmobile-journal-head span{
+        display:inline-flex;
+        padding:7px 11px;
+        border-radius:999px;
+        background:rgba(0,212,255,.12);
+        border:1px solid rgba(0,212,255,.25);
+        color:#73eaff;
+        font-size:10px;
+        font-weight:1000;
+        letter-spacing:.08em;
+    }
+    .xmobile-journal-head h2{
+        margin:13px 0 6px;
+        font-size:24px;
+        line-height:1.05;
+        font-weight:1000;
+        color:#fff;
+    }
+    .xmobile-journal-head p{
+        margin:0 0 16px;
+        color:rgba(255,255,255,.62);
+        font-size:13px;
+        font-weight:800;
+    }
+    .xmobile-journal-list{
+        display:flex;
+        flex-direction:column;
+        gap:12px;
+    }
+    .xmobile-journal-card{
+        display:grid;
+        grid-template-columns:96px 1fr;
+        gap:13px;
+        padding:10px;
+        border-radius:24px;
+        background:rgba(0,0,0,.24);
+        border:1px solid rgba(255,255,255,.08);
+        box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .xmobile-journal-img{
+        width:96px;
+        height:96px;
+        border-radius:20px;
+        background-size:cover;
+        background-position:center;
+        box-shadow:0 12px 30px rgba(0,0,0,.35);
+    }
+    .xmobile-journal-card span{
+        display:inline-flex;
+        margin:4px 0 7px;
+        color:#78eaff;
+        font-size:11px;
+        font-weight:1000;
+    }
+    .xmobile-journal-card h3{
+        margin:0 0 6px;
+        color:#fff;
+        font-size:15px;
+        line-height:1.18;
+        font-weight:1000;
+    }
+    .xmobile-journal-card p{
+        margin:0;
+        color:rgba(255,255,255,.58);
+        font-size:12px;
+        line-height:1.35;
+        font-weight:700;
+    }
+}
+@media(min-width:901px){
+    .xmobile-journal{display:none!important}
 }
 </style>

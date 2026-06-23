@@ -3355,6 +3355,170 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
+<!-- MDSHOP Fitness Journal Section -->
+<section class="md-fitness-journal-section">
+    <div class="md-journal-head">
+        <span class="md-journal-kicker">MDSHOP FITNESS JOURNAL</span>
+        <h2>ვარჯიში, კვება და შედეგები ერთ სივრცეში</h2>
+        <p>რჩევები, გეგმები და იდეები მათთვის, ვისაც ფორმაში ჩადგომა სახლში უნდა.</p>
+    </div>
+
+    <div class="md-journal-grid">
+        <article class="md-journal-card md-journal-featured">
+            <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=1400&q=90')"></div>
+            <div class="md-journal-content">
+                <span>წონის კლება</span>
+                <h3>როგორ დავიკლოთ 5 კგ 30 დღეში უსაფრთხოდ</h3>
+                <p>სწორი დეფიციტი, ყოველდღიური ნაბიჯები და მარტივი ვარჯიშის გეგმა სახლში.</p>
+                <a href="#">წაიკითხე სტატია →</a>
+            </div>
+        </article>
+
+        <article class="md-journal-card">
+            <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90')"></div>
+            <div class="md-journal-content">
+                <span>სარბენი ბილიკი</span>
+                <h3>ბილიკი სახლში თუ ქუჩაში სიარული?</h3>
+                <p>რომელი წვავს მეტ კალორიას და რომელი ჯობს ყოველდღიური რეჟიმისთვის.</p>
+                <a href="#">წაიკითხე →</a>
+            </div>
+        </article>
+
+        <article class="md-journal-card">
+            <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=90')"></div>
+            <div class="md-journal-content">
+                <span>კალორიები</span>
+                <h3>რამდენი კალორია იწვება 10,000 ნაბიჯზე?</h3>
+                <p>მარტივი ახსნა წონის, სიჩქარის და ყოველდღიური აქტივობის მიხედვით.</p>
+                <a href="#">წაიკითხე →</a>
+            </div>
+        </article>
+    </div>
+</section>
+
+<style>
+.md-fitness-journal-section{
+    max-width:1180px;
+    margin:90px auto 60px;
+    padding:44px;
+    border-radius:36px;
+    background:
+        radial-gradient(circle at top left,rgba(0,212,255,.24),transparent 34%),
+        linear-gradient(135deg,#050b12,#07111c 48%,#020409);
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 30px 100px rgba(0,0,0,.45);
+    color:#fff;
+}
+.md-journal-head{
+    max-width:720px;
+    margin-bottom:30px;
+}
+.md-journal-kicker{
+    display:inline-flex;
+    padding:9px 14px;
+    border-radius:999px;
+    background:rgba(0,212,255,.12);
+    border:1px solid rgba(0,212,255,.28);
+    color:#69e7ff;
+    font-size:12px;
+    font-weight:1000;
+    letter-spacing:.08em;
+}
+.md-journal-head h2{
+    margin:18px 0 10px;
+    font-size:42px;
+    line-height:1.05;
+    font-weight:1000;
+}
+.md-journal-head p{
+    margin:0;
+    color:rgba(255,255,255,.68);
+    font-size:16px;
+}
+.md-journal-grid{
+    display:grid;
+    grid-template-columns:1.25fr 1fr 1fr;
+    gap:18px;
+}
+.md-journal-card{
+    position:relative;
+    min-height:360px;
+    overflow:hidden;
+    border-radius:28px;
+    background:#08111a;
+    border:1px solid rgba(255,255,255,.1);
+    box-shadow:0 20px 50px rgba(0,0,0,.28);
+}
+.md-journal-featured{
+    min-height:410px;
+}
+.md-journal-img{
+    position:absolute;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    transform:scale(1.02);
+    transition:.45s ease;
+}
+.md-journal-card:hover .md-journal-img{
+    transform:scale(1.09);
+}
+.md-journal-card:after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.92),rgba(0,0,0,.35),transparent);
+}
+.md-journal-content{
+    position:absolute;
+    z-index:2;
+    left:22px;
+    right:22px;
+    bottom:22px;
+}
+.md-journal-content span{
+    display:inline-flex;
+    margin-bottom:10px;
+    padding:7px 11px;
+    border-radius:999px;
+    background:rgba(255,255,255,.14);
+    color:#8eefff;
+    font-size:12px;
+    font-weight:900;
+}
+.md-journal-content h3{
+    margin:0 0 10px;
+    font-size:24px;
+    line-height:1.12;
+    font-weight:1000;
+}
+.md-journal-content p{
+    margin:0 0 18px;
+    color:rgba(255,255,255,.7);
+    font-size:14px;
+    line-height:1.45;
+}
+.md-journal-content a{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    height:42px;
+    padding:0 16px;
+    border-radius:15px;
+    background:linear-gradient(135deg,#00d4ff,#0066ff);
+    color:#fff;
+    text-decoration:none;
+    font-weight:1000;
+    box-shadow:0 12px 30px rgba(0,102,255,.35);
+}
+@media(max-width:900px){
+    .md-fitness-journal-section{
+        display:none;
+    }
+}
+</style>
+<!-- /MDSHOP Fitness Journal Section -->
+
 <footer id="contact">
 <div class="container footer-grid">
 <div><h3>MDSHOP</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
@@ -3544,6 +3708,10 @@ document.addEventListener("DOMContentLoaded", function(){
     }, 5000);
 });
 </script>
+
+
+
+
 
 </body>
 </html>
