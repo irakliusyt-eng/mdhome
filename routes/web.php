@@ -1,7 +1,25 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
 
+use App\Http\Controllers\Admin\MdAdminController;
+use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\Admin\AuthController;
+
+Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
+    Route::get('/login', [AuthController::class, 'login'])->name('login');
+    Route::post('/login', [AuthController::class, 'attempt'])->name('login.attempt');
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::middleware('mdadmin.auth')->group(function () {
+        Route::get('/', [MdAdminController::class, 'dashboard'])->name('dashboard');
+
+        Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
+        Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
+        Route::post('/products', [AdminProductController::class, 'store'])->name('products.store');
+        Route::get('/products/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
+        Route::put('/products/{product}', [AdminProductController::class, 'update'])->name('products.update');
+    });
+});
 
 Route::get('/lang/{locale}', function ($locale) {
     abort_unless(in_array($locale, ['ka', 'en', 'ru'], true), 404);
