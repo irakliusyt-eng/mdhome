@@ -2,6 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 
+
+Route::get('/lang/{locale}', function ($locale) {
+    abort_unless(in_array($locale, ['ka', 'en', 'ru'], true), 404);
+
+    session(['locale' => $locale]);
+
+    return redirect()->back();
+})->name('lang.switch');
+
+
 Route::get('/', function () {
     return view('home');
 });

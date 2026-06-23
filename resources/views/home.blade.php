@@ -2520,6 +2520,49 @@ body.light .slide-gameroom{
 }
 </style>
 
+
+<style>
+.md-lang-switcher{
+    display:flex;
+    align-items:center;
+    gap:6px;
+    padding:6px;
+    border-radius:999px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+}
+.md-lang-switcher a{
+    width:38px;
+    height:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:999px;
+    color:rgba(255,255,255,.62);
+    text-decoration:none;
+    font-size:12px;
+    font-weight:1000;
+}
+.md-lang-switcher a.active{
+    color:#fff;
+    background:linear-gradient(135deg,#00d4ff,#0066ff);
+    box-shadow:0 10px 25px rgba(0,102,255,.28);
+}
+body.light .md-lang-switcher{
+    background:rgba(0,0,0,.04);
+    border-color:rgba(0,0,0,.08);
+}
+body.light .md-lang-switcher a{
+    color:#555;
+}
+body.light .md-lang-switcher a.active{
+    color:#fff;
+}
+@media(max-width:900px){
+    .md-lang-switcher{display:none!important}
+}
+</style>
+
 </head>
 
 <body>
@@ -2536,6 +2579,13 @@ body.light .slide-gameroom{
 <a href="#other">კატეგორიები</a>
 <a href="#contact">კონტაქტი</a>
 </nav>
+
+<div class="md-lang-switcher">
+    <a class="{{ app()->getLocale() === 'ka' ? 'active' : '' }}" href="{{ route('lang.switch','ka') }}">KA</a>
+    <a class="{{ app()->getLocale() === 'en' ? 'active' : '' }}" href="{{ route('lang.switch','en') }}">EN</a>
+    <a class="{{ app()->getLocale() === 'ru' ? 'active' : '' }}" href="{{ route('lang.switch','ru') }}">RU</a>
+</div>
+
 <div class="actions">
 <div class="icon" onclick="toggleTheme()" id="themeIcon">☀</div>
 <div class="icon">♡</div>
@@ -3358,9 +3408,9 @@ document.addEventListener('DOMContentLoaded',function(){
 <!-- MDSHOP Fitness Journal Section -->
 <section class="md-fitness-journal-section">
     <div class="md-journal-head">
-        <span class="md-journal-kicker">MDSHOP FITNESS JOURNAL</span>
-        <h2>ვარჯიში, კვება და შედეგები ერთ სივრცეში</h2>
-        <p>რჩევები, გეგმები და იდეები მათთვის, ვისაც ფორმაში ჩადგომა სახლში უნდა.</p>
+        <span class="md-journal-kicker">{{ __("messages.journal_kicker") }}</span>
+        <h2>{{ __("messages.journal_title") }}</h2>
+        <p>{{ __("messages.journal_text") }}</p>
     </div>
 
     <div class="md-journal-grid">

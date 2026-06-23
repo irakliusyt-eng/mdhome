@@ -1,6 +1,13 @@
 <div class="xapp">
     <div class="xapp-shell">
 
+        <div class="xmobile-lang-switcher">
+            <a class="{{ app()->getLocale() === 'ka' ? 'active' : '' }}" href="{{ route('lang.switch','ka') }}">KA</a>
+            <a class="{{ app()->getLocale() === 'en' ? 'active' : '' }}" href="{{ route('lang.switch','en') }}">EN</a>
+            <a class="{{ app()->getLocale() === 'ru' ? 'active' : '' }}" href="{{ route('lang.switch','ru') }}">RU</a>
+        </div>
+
+
         <div class="xapp-stories">
             <button class="xstory" data-title="X6 Pro" data-price="79₾ / თვეში" data-img="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90" data-link="/product/x6-pro">
                 <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=300&q=85">
@@ -1045,5 +1052,40 @@ document.addEventListener('DOMContentLoaded', function () {
 }
 @media(min-width:901px){
     .xmobile-journal{display:none!important}
+}
+</style>
+
+
+<style>
+@media(max-width:900px){
+    .xmobile-lang-switcher{
+        display:flex;
+        align-items:center;
+        justify-content:flex-end;
+        gap:6px;
+        margin:0 0 12px;
+    }
+    .xmobile-lang-switcher a{
+        width:38px;
+        height:32px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        border-radius:999px;
+        background:rgba(255,255,255,.07);
+        border:1px solid rgba(255,255,255,.1);
+        color:rgba(255,255,255,.62);
+        text-decoration:none;
+        font-size:12px;
+        font-weight:1000;
+    }
+    .xmobile-lang-switcher a.active{
+        color:#fff;
+        background:linear-gradient(135deg,#00d4ff,#0066ff);
+        box-shadow:0 10px 25px rgba(0,102,255,.28);
+    }
+}
+@media(min-width:901px){
+    .xmobile-lang-switcher{display:none!important}
 }
 </style>
