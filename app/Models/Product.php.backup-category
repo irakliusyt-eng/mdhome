@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Product extends Model
+{
+    protected $fillable = [
+        'name',
+        'slug',
+        'price',
+        'monthly_price',
+        'tbc_monthly',
+        'bog_monthly',
+        'credo_monthly',
+        'image',
+        'gallery',
+        'short_description',
+        'description',
+        'specs',
+        'is_featured',
+        'is_active',
+        'sort_order',
+    ];
+
+    protected $casts = [
+        'gallery' => 'array',
+        'specs' => 'array',
+        'is_featured' => 'boolean',
+        'is_active' => 'boolean',
+    ];
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class);
+    }
+}

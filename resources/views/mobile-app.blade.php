@@ -25,6 +25,25 @@
                 <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=300&q=85">
                 <span>Massage</span>
             </button>
+
+            @php
+                $mobileExtraStories = DB::table('stories')
+                    ->where('is_active', 1)
+                    ->orderBy('sort_order')
+                    ->orderByDesc('id')
+                    ->get();
+            @endphp
+
+            @foreach($mobileExtraStories as $mobileStory)
+                <button class="xstory"
+                    data-title="{{ $mobileStory->title }}"
+                    data-price="{{ $mobileStory->subtitle ?: 'Story' }}"
+                    data-img="{{ $mobileStory->image ?: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90' }}"
+                    data-link="{{ $mobileStory->button_url ?: '#' }}">
+                    <img src="{{ $mobileStory->image ?: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=300&q=85' }}">
+                    <span>{{ $mobileStory->title }}</span>
+                </button>
+            @endforeach
         </div>
 
         <section class="xhero">

@@ -9,6 +9,7 @@ class Product extends Model
     protected $fillable = [
         'name',
         'slug',
+        'category_key',
         'price',
         'monthly_price',
         'tbc_monthly',
