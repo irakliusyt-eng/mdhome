@@ -35,7 +35,7 @@ class AdminProductController extends Controller
             $data['image'] = $request->file('image_file')->store('products', 'public');
         }
 
-        $gallery = $product->gallery ?? [];
+        $gallery = [];
         $manualGallery = $this->makeArray($request->gallery);
 
         if (!empty($manualGallery)) {
@@ -129,9 +129,18 @@ class AdminProductController extends Controller
             'is_featured' => ['nullable'],
             'is_active' => ['nullable'],
             'sort_order' => ['nullable', 'integer'],
+            'landing_template' => ['nullable', 'string', 'max:255'],
+            'landing_title' => ['nullable', 'string', 'max:255'],
+            'landing_subtitle' => ['nullable', 'string'],
+            'landing_hero_image' => ['nullable', 'string'],
+            'landing_cta_text' => ['nullable', 'string', 'max:255'],
+            'landing_badge_1' => ['nullable', 'string', 'max:255'],
+            'landing_badge_2' => ['nullable', 'string', 'max:255'],
+            'landing_badge_3' => ['nullable', 'string', 'max:255'],
         ]) + [
             'is_featured' => $request->boolean('is_featured'),
             'is_active' => $request->boolean('is_active'),
+            'landing_enabled' => $request->boolean('landing_enabled'),
         ];
     }
 

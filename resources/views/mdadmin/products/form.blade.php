@@ -122,6 +122,64 @@
         <textarea name="specs" rows="7" placeholder="სიჩქარე: 20 კმ/სთ&#10;დახრა: 15%&#10;წონა: 150 კგ">{{ old('specs', is_array($product->specs) ? collect($product->specs)->map(fn($v, $k) => is_string($k) ? $k.': '.$v : $v)->implode("\n") : '') }}</textarea>
     </div>
 
+
+    <div style="margin-top:28px;padding:22px;border-radius:26px;background:rgba(255,23,68,.07);border:1px solid rgba(255,23,68,.18);">
+        <h2 style="margin:0 0 16px;font-size:24px;">🚀 Landing Builder</h2>
+
+        <label style="display:flex;gap:8px;align-items:center;margin-bottom:18px;">
+            <input type="checkbox" name="landing_enabled" value="1" {{ old('landing_enabled', $product->landing_enabled) ? 'checked' : '' }}>
+            Enable Landing Page
+        </label>
+
+        <div class="grid">
+            <div>
+                <label>Landing Template</label>
+                <select name="landing_template">
+                    <option value="premium" {{ old('landing_template', $product->landing_template) === 'premium' ? 'selected' : '' }}>Premium</option>
+                    <option value="sport" {{ old('landing_template', $product->landing_template) === 'sport' ? 'selected' : '' }}>Sport</option>
+                    <option value="spa" {{ old('landing_template', $product->landing_template) === 'spa' ? 'selected' : '' }}>Spa</option>
+                    <option value="metal" {{ old('landing_template', $product->landing_template) === 'metal' ? 'selected' : '' }}>Metal Detector</option>
+                    <option value="game" {{ old('landing_template', $product->landing_template) === 'game' ? 'selected' : '' }}>Game Room</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Landing CTA Text</label>
+                <input name="landing_cta_text" value="{{ old('landing_cta_text', $product->landing_cta_text) }}" placeholder="შეუკვეთე ახლა">
+            </div>
+        </div>
+
+        <div style="margin-top:18px">
+            <label>Landing Title</label>
+            <input name="landing_title" value="{{ old('landing_title', $product->landing_title) }}" placeholder="მაგ: იპოვე მეტი სიღრმეში">
+        </div>
+
+        <div style="margin-top:18px">
+            <label>Landing Subtitle</label>
+            <textarea name="landing_subtitle" rows="4" placeholder="მოკლე გაყიდვადი აღწერა">{{ old('landing_subtitle', $product->landing_subtitle) }}</textarea>
+        </div>
+
+        <div style="margin-top:18px">
+            <label>Landing Hero Image URL</label>
+            <input name="landing_hero_image" value="{{ old('landing_hero_image', $product->landing_hero_image) }}" placeholder="https://...">
+        </div>
+
+        <div class="grid" style="margin-top:18px">
+            <div>
+                <label>Badge 1</label>
+                <input name="landing_badge_1" value="{{ old('landing_badge_1', $product->landing_badge_1) }}" placeholder="Deep Search">
+            </div>
+            <div>
+                <label>Badge 2</label>
+                <input name="landing_badge_2" value="{{ old('landing_badge_2', $product->landing_badge_2) }}" placeholder="Fast Signal">
+            </div>
+            <div>
+                <label>Badge 3</label>
+                <input name="landing_badge_3" value="{{ old('landing_badge_3', $product->landing_badge_3) }}" placeholder="24 თვემდე">
+            </div>
+        </div>
+    </div>
+
     <div style="display:flex;gap:22px;margin-top:18px;align-items:center;">
         <label style="display:flex;gap:8px;align-items:center;">
             <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $product->is_featured) ? 'checked' : '' }}>
