@@ -3004,6 +3004,18 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </section>
 
+@php
+    $treadmillProducts = \App\Models\Product::where('is_active', 1)
+        ->where(function($q){
+            $q->where('category_key', 'treadmills')
+              ->orWhereNull('category_key');
+        })
+        ->orderBy('sort_order')
+        ->orderByDesc('id')
+        ->take(6)
+        ->get();
+@endphp
+
 <section class="section tread-section" id="treadmills">
 <div class="container tread-grid">
 <div class="intro">
@@ -3018,29 +3030,40 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
 
-<div class="product">
-<div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP X6 Pro</h3>
-<p>{{ __("messages.treadmills_product1_text") }}</p>
-<div class="price">2,999₾</div>
-<div class="product-actions"><a class="btn btn-buy" href="#">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
-</div>
+@if($treadmillProducts->count())
+    @foreach($treadmillProducts as $item)
+        @php
+            $itemImage = $item->image;
+            if ($itemImage && !str_starts_with($itemImage, 'http')) {
+                $itemImage = asset('storage/'.$itemImage);
+            }
+            if (!$itemImage) {
+                $itemImage = 'https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90';
+            }
+        @endphp
 
-<div class="product">
-<div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP X3 Home</h3>
-<p>{{ __("messages.treadmills_product2_text") }}</p>
-<div class="price">2,249₾</div>
-<div class="product-actions"><a class="btn btn-buy" href="#">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
-</div>
-
-<div class="product">
-<div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1570829460005-c840387bb1ca?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP M1</h3>
-<p>{{ __("messages.treadmills_product3_text") }}</p>
-<div class="price">1,699₾</div>
-<div class="product-actions"><a class="btn btn-buy" href="#">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
-</div>
+        <div class="product">
+            <a href="/product/{{ $item->slug }}">
+                <div class="pimg" style="background-image:url('{{ $itemImage }}')"></div>
+            </a>
+            <h3>{{ $item->name }}</h3>
+            <p>{{ $item->short_description ?: $item->description }}</p>
+            <div class="price">{{ $item->price }}</div>
+            <div class="product-actions">
+                <a class="btn btn-buy" href="/product/{{ $item->slug }}">{{ __("messages.story_buy") }}</a>
+                <a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a>
+            </div>
+        </div>
+    @endforeach
+@else
+    <div class="product">
+        <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
+        <h3>MDSHOP X6 Pro</h3>
+        <p>{{ __("messages.treadmills_product1_text") }}</p>
+        <div class="price">2,999₾</div>
+        <div class="product-actions"><a class="btn btn-buy" href="/product/x6-pro">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
+    </div>
+@endif
 </div>
 </section>
 
@@ -3816,126 +3839,6 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
-<!-- MDADMIN LIVE DEMO BLOCK START -->
-@php
-    $mdProduct = \Illuminate\Support\Facades\DB::table('products')->where('is_active', 1)->orderBy('sort_order')->first();
-    $mdNews = \Illuminate\Support\Facades\DB::table('news')->where('is_active', 1)->latest('id')->first();
-    $mdStory = \Illuminate\Support\Facades\DB::table('stories')->where('is_active', 1)->latest('id')->first();
-    $mdReview = \Illuminate\Support\Facades\DB::table('reviews')->where('is_active', 1)->latest('id')->first();
-@endphp
-
-<style>
-.md-live-admin{
-    max-width:1200px;
-    margin:70px auto;
-    padding:0 18px;
-}
-.md-live-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:end;
-    gap:20px;
-    margin-bottom:22px;
-}
-.md-live-head h2{
-    margin:0;
-    font-size:34px;
-    font-weight:900;
-    color:#fff;
-}
-.md-live-head p{
-    margin:8px 0 0;
-    color:#aaa;
-}
-.md-live-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:18px;
-}
-.md-live-card{
-    background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
-    border:1px solid rgba(255,255,255,.10);
-    border-radius:26px;
-    padding:22px;
-    min-height:210px;
-    box-shadow:0 25px 80px rgba(0,0,0,.28);
-}
-.md-live-card b{
-    color:#ffb15c;
-    font-size:13px;
-    text-transform:uppercase;
-    letter-spacing:.8px;
-}
-.md-live-card h3{
-    color:#fff;
-    font-size:22px;
-    margin:14px 0 10px;
-}
-.md-live-card p{
-    color:#bdbdbd;
-    line-height:1.6;
-    margin:0;
-}
-.md-live-price{
-    margin-top:18px;
-    display:inline-flex;
-    padding:10px 14px;
-    border-radius:999px;
-    background:linear-gradient(135deg,#ff7a18,#ffd36a);
-    color:#111;
-    font-weight:900;
-}
-@media(max-width:900px){
-    .md-live-grid{grid-template-columns:1fr}
-    .md-live-head{display:block}
-}
-</style>
-
-<section class="md-live-admin">
-    <div class="md-live-head">
-        <div>
-            <h2>MDADMIN Live Content</h2>
-            <p>ეს ბლოკი პირდაპირ ბაზიდან მოდის — Products, News, Stories და Reviews.</p>
-        </div>
-    </div>
-
-    <div class="md-live-grid">
-        @if($mdProduct)
-            <div class="md-live-card">
-                <b>Product</b>
-                <h3>{{ $mdProduct->name }}</h3>
-                <p>{{ $mdProduct->short_description ?? $mdProduct->description }}</p>
-                <div class="md-live-price">{{ $mdProduct->price }} / თვეში {{ $mdProduct->monthly_price }}</div>
-            </div>
-        @endif
-
-        @if($mdNews)
-            <div class="md-live-card">
-                <b>News</b>
-                <h3>{{ $mdNews->title }}</h3>
-                <p>{{ $mdNews->short_description ?? $mdNews->description ?? $mdNews->content }}</p>
-            </div>
-        @endif
-
-        @if($mdStory)
-            <div class="md-live-card">
-                <b>Story</b>
-                <h3>{{ $mdStory->title }}</h3>
-                <p>{{ $mdStory->description ?? 'Story content' }}</p>
-            </div>
-        @endif
-
-        @if($mdReview)
-            <div class="md-live-card">
-                <b>Review</b>
-                <h3>{{ $mdReview->name ?? $mdReview->author }}</h3>
-                <p>{{ $mdReview->text ?? $mdReview->comment }}</p>
-                <div class="md-live-price">★★★★★</div>
-            </div>
-        @endif
-    </div>
-</section>
-<!-- MDADMIN LIVE DEMO BLOCK END -->
 
 </body>
 </html>

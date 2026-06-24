@@ -95,6 +95,19 @@
     </div>
 
     <div style="margin-top:18px">
+        <label>Gallery ფოტოების ატვირთვა</label>
+        <input type="file" name="gallery_files[]" accept="image/*" multiple>
+
+        @if(is_array($product->gallery) && count($product->gallery))
+            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:12px">
+                @foreach($product->gallery as $g)
+                    <img src="{{ str_starts_with($g, 'http') ? $g : asset('storage/'.$g) }}" style="width:110px;height:80px;object-fit:cover;border-radius:14px;">
+                @endforeach
+            </div>
+        @endif
+    </div>
+
+    <div style="margin-top:18px">
         <label>მოკლე აღწერა</label>
         <textarea name="short_description" rows="4">{{ old('short_description', $product->short_description) }}</textarea>
     </div>

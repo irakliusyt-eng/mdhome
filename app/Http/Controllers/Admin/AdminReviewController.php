@@ -5,64 +5,102 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 class AdminReviewController extends Controller
 {
-    private string $table = 'reviews';
-
     public function index()
     {
-        $items = DB::table($this->table)->latest('id')->paginate(20);
+        $items = DB::table('reviews')->latest('id')->paginate(20);
         return view('mdadmin.reviews.index', compact('items'));
     }
 
     public function create()
     {
         $item = null;
-        return view('mdadmin.reviews.form', compact('item'));
+        $products = DB::table('products')->orderBy('id')->get();
+        return view('mdadmin.reviews.form', compact('item', 'products'));
     }
 
     public function store(Request $request)
     {
-        DB::table($this->table)->insert($this->data($request));
+        $data = $this->data($request);
+        $data['created_at'] = now();
+        $data['updated_at'] = now();
+
+        DB::table('reviews')->insert($data);
+
         return redirect()->route('mdadmin.reviews.index')->with('success', 'Review დაემატა');
     }
 
     public function edit($id)
     {
-        $item = DB::table($this->table)->where('id', $id)->first();
+        $item = DB::table('reviews')->where('id', $id)->first();
         abort_unless($item, 404);
-        return view('mdadmin.reviews.form', compact('item'));
+
+        $products = DB::table('products')->orderBy('id')->get();
+
+        return view('mdadmin.reviews.form', compact('item', 'products'));
     }
 
     public function update(Request $request, $id)
     {
-        DB::table($this->table)->where('id', $id)->update($this->data($request));
+        $old = DB::table('reviews')->where('id', $id)->first();
+        abort_unless($old, 404);
+
+        $data = $this->data($request, $old);
+        $data['updated_at'] = now();
+
+        DB::table('reviews')->where('id', $id)->update($data);
+
         return redirect()->route('mdadmin.reviews.index')->with('success', 'Review განახლდა');
     }
 
     public function destroy($id)
     {
-        DB::table($this->table)->where('id', $id)->delete();
+        $old = DB::table('reviews')->where('id', $id)->first();
+
+        if ($old && !empty($old->avatar) && str_starts_with($old->avatar, 'storage/reviews/')) {
+            Storage::disk('public')->delete(str_replace('storage/', '', $old->avatar));
+        }
+
+        DB::table('reviews')->where('id', $id)->delete();
+
         return redirect()->route('mdadmin.reviews.index')->with('success', 'Review წაიშალა');
     }
 
-    private function data(Request $request): array
+    private function data(Request $request, $old = null): array
     {
-        $cols = Schema::getColumnListing($this->table);
-        $data = [];
+        $request->validate([
+            'product_id' => ['required', 'integer'],
+            'name' => ['required', 'string', 'max:255'],
+            'city' => ['nullable', 'string', 'max:255'],
+            'rating' => ['required', 'integer', 'min:1', 'max:5'],
+            'comment' => ['required', 'string'],
+            'sort_order' => ['nullable', 'integer'],
+            'avatar_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
+        ]);
 
-        foreach (['title','slug','excerpt','short_description','description','content','image','sort_order'] as $field) {
-            if (in_array($field, $cols)) $data[$field] = $request->input($field);
+        $avatar = $old->avatar ?? null;
+
+        if ($request->hasFile('avatar_file')) {
+            if ($old && !empty($old->avatar) && str_starts_with($old->avatar, 'storage/reviews/')) {
+                Storage::disk('public')->delete(str_replace('storage/', '', $old->avatar));
+            }
+
+            $path = $request->file('avatar_file')->store('reviews', 'public');
+            $avatar = 'storage/'.$path;
         }
 
-        if (in_array('slug', $cols) && empty($data['slug'])) $data['slug'] = Str::slug($request->title);
-        if (in_array('is_active', $cols)) $data['is_active'] = $request->boolean('is_active');
-        if (in_array('updated_at', $cols)) $data['updated_at'] = now();
-        if (in_array('created_at', $cols) && !$request->route('id')) $data['created_at'] = now();
-
-        return $data;
+        return [
+            'product_id' => $request->product_id,
+            'name' => $request->name,
+            'city' => $request->city,
+            'avatar' => $avatar,
+            'rating' => $request->rating,
+            'comment' => $request->comment,
+            'is_active' => $request->boolean('is_active'),
+            'sort_order' => $request->sort_order ?? 1,
+        ];
     }
 }

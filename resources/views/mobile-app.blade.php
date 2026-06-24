@@ -61,23 +61,50 @@
             <a href="#treadmills">{{ __("messages.mobile_all") }}</a>
         </div>
 
+        @php
+            $mobileProducts = \App\Models\Product::where('is_active', 1)
+                ->where('category_key', 'treadmills')
+                ->orderBy('sort_order')
+                ->orderByDesc('id')
+                ->take(6)
+                ->get();
+        @endphp
+
         <div class="xproducts">
-            <a href="/product/x6-pro" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90')">
-                <small>{{ __("messages.mobile_product_badge_1") }}</small>
-                <div>
-                    <h3>X6 Pro</h3>
-                    <b>79₾ / {{ __("messages.month_short") }}</b>
-                    <div class="xproduct-actions"><span>{{ __("messages.story_buy") }}</span><em>{{ __("messages.story_installment") }}</em></div>
-                </div>
-            </a>
-            <a href="/product/x3-home" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90')">
-                <small>{{ __("messages.mobile_product_badge_2") }}</small>
-                <div>
-                    <h3>X3 Home</h3>
-                    <b>69₾ / {{ __("messages.month_short") }}</b>
-                    <div class="xproduct-actions"><span>{{ __("messages.story_buy") }}</span><em>{{ __("messages.story_installment") }}</em></div>
-                </div>
-            </a>
+            @forelse($mobileProducts as $product)
+                @php
+                    $mobileProductImage = $product->image;
+
+                    if ($mobileProductImage && !str_starts_with($mobileProductImage, 'http')) {
+                        $mobileProductImage = asset('storage/'.$mobileProductImage);
+                    }
+
+                    if (!$mobileProductImage) {
+                        $mobileProductImage = 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90';
+                    }
+                @endphp
+
+                <a href="/product/{{ $product->slug }}" class="xproduct" style="--img:url('{{ $mobileProductImage }}')">
+                    <small>{{ $product->category_key === 'treadmills' ? 'Treadmill' : 'MDSHOP' }}</small>
+                    <div>
+                        <h3>{{ $product->name }}</h3>
+                        <b>{{ $product->monthly_price ?: $product->price }} / {{ __("messages.month_short") }}</b>
+                        <div class="xproduct-actions">
+                            <span>{{ __("messages.story_buy") }}</span>
+                            <em>{{ __("messages.story_installment") }}</em>
+                        </div>
+                    </div>
+                </a>
+            @empty
+                <a href="/product/x6-pro" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90')">
+                    <small>{{ __("messages.mobile_product_badge_1") }}</small>
+                    <div>
+                        <h3>X6 Pro</h3>
+                        <b>79₾ / {{ __("messages.month_short") }}</b>
+                        <div class="xproduct-actions"><span>{{ __("messages.story_buy") }}</span><em>{{ __("messages.story_installment") }}</em></div>
+                    </div>
+                </a>
+            @endforelse
         </div>
 
         <section class="xfinance" id="xfinance">

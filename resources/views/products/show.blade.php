@@ -500,14 +500,19 @@ h1{
 <section class="hero">
     <div class="gallery">
         <div class="thumbs">
-            <div class="thumb"><img src="{{ $product['image'] }}" alt=""></div>
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=400&q=80" alt=""></div>
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=400&q=80" alt=""></div>
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=400&q=80" alt=""></div>
+            <div class="thumb">
+                <img src="{{ $product['image'] }}" alt="" onclick="document.getElementById('mainProductImage').src=this.src">
+            </div>
+
+            @foreach(($product['gallery'] ?? []) as $galleryImage)
+                <div class="thumb">
+                    <img src="{{ $galleryImage }}" alt="" onclick="document.getElementById('mainProductImage').src=this.src">
+                </div>
+            @endforeach
         </div>
 
         <div class="mainpic">
-            <img src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+            <img id="mainProductImage" src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
             <div class="pic-badges">
                 <div class="pic-badge">უფასო მიტანა</div>
                 <div class="pic-badge">2 წელი გარანტია</div>
@@ -603,6 +608,19 @@ h1{
     <div class="benefit"><i>⌁</i><div><strong>Bluetooth + APP</strong><span>Kinomap / Zwift მხარდაჭერა</span></div></div>
 </section>
 
+@php
+    $productReviews = collect();
+
+    if (!empty($product['db_id'])) {
+        $productReviews = \Illuminate\Support\Facades\DB::table('reviews')
+            ->where('product_id', $product['db_id'])
+            ->where('is_active', 1)
+            ->orderBy('sort_order')
+            ->orderByDesc('id')
+            ->get();
+    }
+@endphp
+
 <section class="block" id="reviews">
     <div class="title">
         <h2>რას ამბობენ მომხმარებლები ✦</h2>
@@ -610,23 +628,41 @@ h1{
     </div>
 
     <div class="reviews">
-        <div class="review">
-            <div class="stars">★★★★★</div>
-            <div class="quote">“ძალიან ჩუმად მუშაობს. საღამოსაც ვიყენებ და სახლში ხმაური საერთოდ არ მაწუხებს.”</div>
-            <div class="person"><div class="avatar"></div><div><strong>ნიკა აბაშიძე</strong><span>თბილისი</span></div></div>
-        </div>
+        @forelse($productReviews as $review)
+            <div class="review">
+                <div class="stars">{{ str_repeat('★', max(1, min(5, (int)($review->rating ?? 5)))) }}</div>
+                <div class="quote">“{{ $review->comment }}”</div>
+                <div class="person">
+                    @if(!empty($review->avatar))
+                        <div class="avatar" style="background-image:url('{{ str_starts_with($review->avatar, 'http') ? $review->avatar : asset($review->avatar) }}');background-size:cover;background-position:center;"></div>
+                    @else
+                        <div class="avatar"></div>
+                    @endif
+                    <div>
+                        <strong>{{ $review->name }}</strong>
+                        <span>{{ $review->city ?: 'საქართველო' }}</span>
+                    </div>
+                </div>
+            </div>
+        @empty
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <div class="quote">“ძალიან ჩუმად მუშაობს. საღამოსაც ვიყენებ და სახლში ხმაური საერთოდ არ მაწუხებს.”</div>
+                <div class="person"><div class="avatar"></div><div><strong>ნიკა აბაშიძე</strong><span>თბილისი</span></div></div>
+            </div>
 
-        <div class="review">
-            <div class="stars">★★★★★</div>
-            <div class="quote">“განვადებით ავიღე და ყოველდღე ვიყენებ. დიზაინითაც ძალიან პრემიუმ ჩანს.”</div>
-            <div class="person"><div class="avatar"></div><div><strong>მარიამ კიკნაძე</strong><span>ბათუმი</span></div></div>
-        </div>
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <div class="quote">“განვადებით ავიღე და ყოველდღე ვიყენებ. დიზაინითაც ძალიან პრემიუმ ჩანს.”</div>
+                <div class="person"><div class="avatar"></div><div><strong>მარიამ კიკნაძე</strong><span>ბათუმი</span></div></div>
+            </div>
 
-        <div class="review">
-            <div class="stars">★★★★★</div>
-            <div class="quote">“დახრა და სიჩქარე საკმარისზე მეტია. სახლში ვარჯიშისთვის იდეალური ვარიანტია.”</div>
-            <div class="person"><div class="avatar"></div><div><strong>გიორგი ლომიძე</strong><span>ქუთაისი</span></div></div>
-        </div>
+            <div class="review">
+                <div class="stars">★★★★★</div>
+                <div class="quote">“დახრა და სიჩქარე საკმარისზე მეტია. სახლში ვარჯიშისთვის იდეალური ვარიანტია.”</div>
+                <div class="person"><div class="avatar"></div><div><strong>გიორგი ლომიძე</strong><span>ქუთაისი</span></div></div>
+            </div>
+        @endforelse
     </div>
 </section>
 

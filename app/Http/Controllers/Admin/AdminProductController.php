@@ -35,7 +35,22 @@ class AdminProductController extends Controller
             $data['image'] = $request->file('image_file')->store('products', 'public');
         }
 
-        $data['gallery'] = $this->makeArray($request->gallery);
+        $gallery = $product->gallery ?? [];
+        $manualGallery = $this->makeArray($request->gallery);
+
+        if (!empty($manualGallery)) {
+            $gallery = array_values(array_unique(array_merge($gallery, $manualGallery)));
+        }
+
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $galleryFile) {
+                if ($galleryFile) {
+                    $gallery[] = $galleryFile->store('products/gallery', 'public');
+                }
+            }
+        }
+
+        $data['gallery'] = $gallery;
         $data['specs'] = $this->makeSpecs($request->specs);
 
         Product::create($data);
@@ -65,7 +80,17 @@ class AdminProductController extends Controller
             $data['image'] = $request->file('image_file')->store('products', 'public');
         }
 
-        $data['gallery'] = $this->makeArray($request->gallery);
+        $gallery = $this->makeArray($request->gallery);
+
+        if ($request->hasFile('gallery_files')) {
+            foreach ($request->file('gallery_files') as $galleryFile) {
+                if ($galleryFile) {
+                    $gallery[] = $galleryFile->store('products/gallery', 'public');
+                }
+            }
+        }
+
+        $data['gallery'] = $gallery;
         $data['specs'] = $this->makeSpecs($request->specs);
 
         $product->update($data);
