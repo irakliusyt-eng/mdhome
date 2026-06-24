@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+    <meta charset="UTF-8">
+    <title>MDADMIN</title>
+    <style>
+        body{margin:0;background:#080808;color:#eaeaea;font-family:Arial,sans-serif}
+        .wrap{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+        .side{background:#050505;border-right:1px solid #1d1d1d;padding:28px}
+        .logo{font-size:26px;font-weight:900;margin-bottom:34px}
+        .nav a{display:block;color:#bdbdbd;text-decoration:none;font-size:26px;font-weight:900;margin:0 0 34px}
+        .nav a:hover,.nav a.active{color:#fff}
+        .main{padding:34px}
+        .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+        h1{font-size:34px;margin:0}
+        .btn{background:#fff;color:#000;border:0;border-radius:12px;padding:11px 16px;text-decoration:none;font-weight:800;cursor:pointer}
+        .btn.ghost{background:#191919;color:#fff}
+        .btn.danger{background:#ff3b3b;color:#fff}
+        .alert{background:#102915;border:1px solid #245c31;color:#b7ffc5;padding:14px;border-radius:14px;margin-bottom:18px}
+        table{width:100%;border-collapse:collapse;background:#101010;border-radius:18px;overflow:hidden}
+        th,td{padding:15px;border-bottom:1px solid #242424;text-align:left}
+        th{color:#999;background:#0c0c0c}
+        input,textarea,select{width:100%;box-sizing:border-box;background:#101010;border:1px solid #292929;color:#fff;border-radius:14px;padding:13px;margin-top:7px}
+        label{font-weight:800;color:#ccc}
+        .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <aside class="side">
+        <div class="logo">MDADMIN</div>
+
+        <nav class="nav">
+            <a href="{{ route('mdadmin.dashboard') }}">Dashboard</a>
+            <a href="{{ route('mdadmin.products.index') }}">Products</a>
+            <a href="{{ route('mdadmin.news.index') }}">News</a>
+            <a href="{{ route('mdadmin.stories.index') }}">Stories</a>
+            <a href="{{ route('mdadmin.reviews.index') }}">Reviews</a>
+            <a href="{{ route('mdadmin.logout') }}">Logout</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+        @yield('content')
+    </main>
+</div>
+</body>
+</html>

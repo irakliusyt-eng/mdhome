@@ -2796,6 +2796,24 @@ html.md-lang-changing body{
                 <div class="insta-story-name">X8 Elite</div>
                 <div class="insta-story-month">89₾/{{ __("messages.month_short") }}</div>
             </button>
+
+            @php
+                $extraStories = \Illuminate\Support\Facades\DB::table('stories')
+                    ->where('is_active', 1)
+                    ->orderBy('sort_order')
+                    ->orderByDesc('id')
+                    ->get();
+            @endphp
+
+            @foreach($extraStories as $extraIndex => $extraStory)
+                <button class="insta-story-btn" data-story="{{ 4 + $extraIndex }}">
+                    <div class="insta-story-ring"><div class="insta-story-inner">
+                        <img src="{{ $extraStory->image ?: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=500&q=85' }}" alt="{{ $extraStory->title }}">
+                    </div></div>
+                    <div class="insta-story-name">{{ $extraStory->title }}</div>
+                    <div class="insta-story-month">{{ $extraStory->subtitle ?: 'Story' }}</div>
+                </button>
+            @endforeach
         </div>
     </div>
 </section>
@@ -2859,6 +2877,17 @@ document.addEventListener("DOMContentLoaded", function(){
             img:"https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=1100&q=90",
             link:"/product/x8-elite"
         }
+        @foreach($extraStories as $extraStory)
+        ,
+        {
+            title:@json($extraStory->title),
+            price:@json($extraStory->button_text ?: 'MDSHOP'),
+            month:@json($extraStory->subtitle ?: 'Story'),
+            desc:@json($extraStory->subtitle ?: ''),
+            img:@json($extraStory->image ?: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1100&q=90'),
+            link:@json($extraStory->button_url ?: '#')
+        }
+        @endforeach
     ];
 
     const modal = document.getElementById("storyModal");
@@ -3785,6 +3814,128 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 });
 </script>
+
+
+<!-- MDADMIN LIVE DEMO BLOCK START -->
+@php
+    $mdProduct = \Illuminate\Support\Facades\DB::table('products')->where('is_active', 1)->orderBy('sort_order')->first();
+    $mdNews = \Illuminate\Support\Facades\DB::table('news')->where('is_active', 1)->latest('id')->first();
+    $mdStory = \Illuminate\Support\Facades\DB::table('stories')->where('is_active', 1)->latest('id')->first();
+    $mdReview = \Illuminate\Support\Facades\DB::table('reviews')->where('is_active', 1)->latest('id')->first();
+@endphp
+
+<style>
+.md-live-admin{
+    max-width:1200px;
+    margin:70px auto;
+    padding:0 18px;
+}
+.md-live-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:end;
+    gap:20px;
+    margin-bottom:22px;
+}
+.md-live-head h2{
+    margin:0;
+    font-size:34px;
+    font-weight:900;
+    color:#fff;
+}
+.md-live-head p{
+    margin:8px 0 0;
+    color:#aaa;
+}
+.md-live-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+.md-live-card{
+    background:linear-gradient(145deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.10);
+    border-radius:26px;
+    padding:22px;
+    min-height:210px;
+    box-shadow:0 25px 80px rgba(0,0,0,.28);
+}
+.md-live-card b{
+    color:#ffb15c;
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.8px;
+}
+.md-live-card h3{
+    color:#fff;
+    font-size:22px;
+    margin:14px 0 10px;
+}
+.md-live-card p{
+    color:#bdbdbd;
+    line-height:1.6;
+    margin:0;
+}
+.md-live-price{
+    margin-top:18px;
+    display:inline-flex;
+    padding:10px 14px;
+    border-radius:999px;
+    background:linear-gradient(135deg,#ff7a18,#ffd36a);
+    color:#111;
+    font-weight:900;
+}
+@media(max-width:900px){
+    .md-live-grid{grid-template-columns:1fr}
+    .md-live-head{display:block}
+}
+</style>
+
+<section class="md-live-admin">
+    <div class="md-live-head">
+        <div>
+            <h2>MDADMIN Live Content</h2>
+            <p>ეს ბლოკი პირდაპირ ბაზიდან მოდის — Products, News, Stories და Reviews.</p>
+        </div>
+    </div>
+
+    <div class="md-live-grid">
+        @if($mdProduct)
+            <div class="md-live-card">
+                <b>Product</b>
+                <h3>{{ $mdProduct->name }}</h3>
+                <p>{{ $mdProduct->short_description ?? $mdProduct->description }}</p>
+                <div class="md-live-price">{{ $mdProduct->price }} / თვეში {{ $mdProduct->monthly_price }}</div>
+            </div>
+        @endif
+
+        @if($mdNews)
+            <div class="md-live-card">
+                <b>News</b>
+                <h3>{{ $mdNews->title }}</h3>
+                <p>{{ $mdNews->short_description ?? $mdNews->description ?? $mdNews->content }}</p>
+            </div>
+        @endif
+
+        @if($mdStory)
+            <div class="md-live-card">
+                <b>Story</b>
+                <h3>{{ $mdStory->title }}</h3>
+                <p>{{ $mdStory->description ?? 'Story content' }}</p>
+            </div>
+        @endif
+
+        @if($mdReview)
+            <div class="md-live-card">
+                <b>Review</b>
+                <h3>{{ $mdReview->name ?? $mdReview->author }}</h3>
+                <p>{{ $mdReview->text ?? $mdReview->comment }}</p>
+                <div class="md-live-price">★★★★★</div>
+            </div>
+        @endif
+    </div>
+</section>
+<!-- MDADMIN LIVE DEMO BLOCK END -->
 
 </body>
 </html>

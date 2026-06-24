@@ -4,6 +4,9 @@
 use App\Http\Controllers\Admin\MdAdminController;
 use App\Http\Controllers\Admin\AdminProductController;
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\AdminReviewController;
+use App\Http\Controllers\Admin\AdminStoryController;
+use App\Http\Controllers\Admin\AdminNewsController;
 
 Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
@@ -18,6 +21,28 @@ Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
         Route::post('/products', [AdminProductController::class, 'store'])->name('products.store');
         Route::get('/products/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
         Route::put('/products/{product}', [AdminProductController::class, 'update'])->name('products.update');
+        Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])->name('products.destroy');
+
+        Route::get('/news', [AdminNewsController::class, 'index'])->name('news.index');
+        Route::get('/news/create', [AdminNewsController::class, 'create'])->name('news.create');
+        Route::post('/news', [AdminNewsController::class, 'store'])->name('news.store');
+        Route::get('/news/{id}/edit', [AdminNewsController::class, 'edit'])->name('news.edit');
+        Route::put('/news/{id}', [AdminNewsController::class, 'update'])->name('news.update');
+        Route::delete('/news/{id}', [AdminNewsController::class, 'destroy'])->name('news.destroy');
+
+        Route::get('/stories', [AdminStoryController::class, 'index'])->name('stories.index');
+        Route::get('/stories/create', [AdminStoryController::class, 'create'])->name('stories.create');
+        Route::post('/stories', [AdminStoryController::class, 'store'])->name('stories.store');
+        Route::get('/stories/{id}/edit', [AdminStoryController::class, 'edit'])->name('stories.edit');
+        Route::put('/stories/{id}', [AdminStoryController::class, 'update'])->name('stories.update');
+        Route::delete('/stories/{id}', [AdminStoryController::class, 'destroy'])->name('stories.destroy');
+
+        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+        Route::get('/reviews/create', [AdminReviewController::class, 'create'])->name('reviews.create');
+        Route::post('/reviews', [AdminReviewController::class, 'store'])->name('reviews.store');
+        Route::get('/reviews/{id}/edit', [AdminReviewController::class, 'edit'])->name('reviews.edit');
+        Route::put('/reviews/{id}', [AdminReviewController::class, 'update'])->name('reviews.update');
+        Route::delete('/reviews/{id}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
     });
 });
 
@@ -107,3 +132,4 @@ Route::get('/product/{slug}', function ($slug) {
         'product' => $products[$slug],
     ]);
 });
+

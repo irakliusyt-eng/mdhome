@@ -14,81 +14,117 @@
     </div>
 @endif
 
-<form method="POST" action="{{ $mode === 'create' ? route('mdadmin.products.store') : route('mdadmin.products.update', $product) }}">
+<form method="POST"
+      enctype="multipart/form-data"
+      action="{{ $mode === 'create' ? route('mdadmin.products.store') : route('mdadmin.products.update', $product) }}">
+
     @csrf
+
     @if($mode === 'edit')
         @method('PUT')
     @endif
 
-    <div class="form">
-        <div class="field">
+    <div class="grid">
+        <div>
             <label>პროდუქტის სახელი</label>
             <input name="name" value="{{ old('name', $product->name) }}" required>
         </div>
 
-        <div class="field">
+        <div>
             <label>Slug</label>
-            <input name="slug" value="{{ old('slug', $product->slug) }}" placeholder="x6-pro">
+            <input name="slug" value="{{ old('slug', $product->slug) }}" placeholder="თუ ცარიელია, ავტომატურად შეიქმნება">
         </div>
 
-        <div class="field">
-            <label>სრული ფასი</label>
-            <input name="price" value="{{ old('price', $product->price) }}" placeholder="2,999₾">
+        <div>
+            <label>კატეგორია</label>
+            <select name="category_key">
+                <option value="">აირჩიე კატეგორია</option>
+                <option value="treadmills" {{ old('category_key', $product->category_key) === 'treadmills' ? 'selected' : '' }}>სარბენი ბილიკები</option>
+                <option value="exercise_bikes" {{ old('category_key', $product->category_key) === 'exercise_bikes' ? 'selected' : '' }}>ველოტრენაჟორები</option>
+                <option value="massage" {{ old('category_key', $product->category_key) === 'massage' ? 'selected' : '' }}>მასაჟორები</option>
+                <option value="game_room" {{ old('category_key', $product->category_key) === 'game_room' ? 'selected' : '' }}>Game Room</option>
+                <option value="accessories" {{ old('category_key', $product->category_key) === 'accessories' ? 'selected' : '' }}>აქსესუარები</option>
+            </select>
         </div>
 
-        <div class="field">
+        <div>
+            <label>ფასი</label>
+            <input name="price" value="{{ old('price', $product->price) }}" placeholder="2500₾">
+        </div>
+
+        <div>
             <label>თვეში</label>
-            <input name="monthly_price" value="{{ old('monthly_price', $product->monthly_price) }}" placeholder="79₾">
+            <input name="monthly_price" value="{{ old('monthly_price', $product->monthly_price) }}" placeholder="80₾">
         </div>
 
-        <div class="field">
+        <div>
             <label>TBC თვეში</label>
-            <input name="tbc_monthly" value="{{ old('tbc_monthly', $product->tbc_monthly) }}" placeholder="82₾">
+            <input name="tbc_monthly" value="{{ old('tbc_monthly', $product->tbc_monthly) }}">
         </div>
 
-        <div class="field">
+        <div>
             <label>BOG თვეში</label>
-            <input name="bog_monthly" value="{{ old('bog_monthly', $product->bog_monthly) }}" placeholder="82₾">
+            <input name="bog_monthly" value="{{ old('bog_monthly', $product->bog_monthly) }}">
         </div>
 
-        <div class="field">
+        <div>
             <label>Credo თვეში</label>
-            <input name="credo_monthly" value="{{ old('credo_monthly', $product->credo_monthly) }}" placeholder="76₾">
+            <input name="credo_monthly" value="{{ old('credo_monthly', $product->credo_monthly) }}">
         </div>
 
-        <div class="field">
+        <div>
             <label>Sort Order</label>
-            <input name="sort_order" type="number" value="{{ old('sort_order', $product->sort_order ?? 0) }}">
-        </div>
-
-        <div class="field full">
-            <label>მთავარი ფოტო URL</label>
-            <input name="image" value="{{ old('image', $product->image) }}">
-        </div>
-
-        <div class="field full">
-            <label>მოკლე აღწერა</label>
-            <textarea name="short_description">{{ old('short_description', $product->short_description) }}</textarea>
-        </div>
-
-        <div class="field full">
-            <label>სრული აღწერა</label>
-            <textarea name="description">{{ old('description', $product->description) }}</textarea>
-        </div>
-
-        <div class="field check">
-            <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $product->is_featured) ? 'checked' : '' }}>
-            <label style="margin:0">Featured</label>
-        </div>
-
-        <div class="field check">
-            <input type="checkbox" name="is_active" value="1" {{ old('is_active', $product->is_active ?? true) ? 'checked' : '' }}>
-            <label style="margin:0">Active</label>
+            <input type="number" name="sort_order" value="{{ old('sort_order', $product->sort_order ?? 0) }}">
         </div>
     </div>
 
-    <button class="btn" style="margin-top:18px" type="submit">
-        {{ $mode === 'create' ? 'დამატება' : 'შენახვა' }}
-    </button>
+    <div style="margin-top:18px">
+        <label>მთავარი ფოტო</label>
+        <input type="file" name="image_file" accept="image/*">
+
+        @if($product->image)
+            <div style="margin-top:12px">
+                <img src="{{ asset('storage/'.$product->image) }}" style="width:180px;height:120px;object-fit:cover;border-radius:16px;">
+            </div>
+        @endif
+    </div>
+
+    <div style="margin-top:18px">
+        <label>Gallery ფოტოები / ლინკები</label>
+        <textarea name="gallery" rows="5" placeholder="ერთი ფოტო ერთ ხაზზე">{{ old('gallery', is_array($product->gallery) ? implode("\n", $product->gallery) : '') }}</textarea>
+    </div>
+
+    <div style="margin-top:18px">
+        <label>მოკლე აღწერა</label>
+        <textarea name="short_description" rows="4">{{ old('short_description', $product->short_description) }}</textarea>
+    </div>
+
+    <div style="margin-top:18px">
+        <label>სრული აღწერა</label>
+        <textarea name="description" rows="8">{{ old('description', $product->description) }}</textarea>
+    </div>
+
+    <div style="margin-top:18px">
+        <label>მახასიათებლები</label>
+        <textarea name="specs" rows="7" placeholder="სიჩქარე: 20 კმ/სთ&#10;დახრა: 15%&#10;წონა: 150 კგ">{{ old('specs', is_array($product->specs) ? collect($product->specs)->map(fn($v, $k) => is_string($k) ? $k.': '.$v : $v)->implode("\n") : '') }}</textarea>
+    </div>
+
+    <div style="display:flex;gap:22px;margin-top:18px;align-items:center;">
+        <label style="display:flex;gap:8px;align-items:center;">
+            <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $product->is_featured) ? 'checked' : '' }}>
+            Featured
+        </label>
+
+        <label style="display:flex;gap:8px;align-items:center;">
+            <input type="checkbox" name="is_active" value="1" {{ old('is_active', $product->exists ? $product->is_active : true) ? 'checked' : '' }}>
+            Active
+        </label>
+    </div>
+
+    <div style="margin-top:24px">
+        <button class="btn" type="submit">
+            {{ $mode === 'create' ? 'პროდუქტის დამატება' : 'შენახვა' }}
+        </button>
+    </div>
 </form>
 @endsection
