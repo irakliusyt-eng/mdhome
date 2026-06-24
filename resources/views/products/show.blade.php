@@ -472,6 +472,171 @@ h1{
     .installment-mini-grid{grid-template-columns:1fr}
 }
 
+
+
+.order-modal{
+    position:fixed;
+    inset:0;
+    z-index:9999;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    background:
+        radial-gradient(circle at 50% 0%, rgba(18,232,242,.18), transparent 34%),
+        rgba(0,0,0,.78);
+    backdrop-filter:blur(18px);
+    padding:18px;
+}
+.order-modal.active{display:flex}
+.order-box{
+    width:min(560px,100%);
+    position:relative;
+    overflow:hidden;
+    background:
+        linear-gradient(145deg, rgba(13,20,34,.98), rgba(3,6,12,.98)),
+        #070b12;
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:32px;
+    padding:28px;
+    color:#fff;
+    box-shadow:
+        0 35px 100px rgba(0,0,0,.68),
+        inset 0 1px 0 rgba(255,255,255,.08);
+}
+.order-box:before{
+    content:"";
+    position:absolute;
+    width:220px;
+    height:220px;
+    right:-80px;
+    top:-90px;
+    background:radial-gradient(circle, rgba(18,232,242,.28), transparent 65%);
+    pointer-events:none;
+}
+.order-close{
+    position:absolute;
+    right:18px;
+    top:16px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.12);
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+}
+.order-box h3{
+    margin:0 48px 8px 0;
+    font-size:28px;
+    letter-spacing:-.04em;
+}
+.order-box p{
+    margin:0 0 22px;
+    color:rgba(255,255,255,.64);
+    line-height:1.5;
+}
+.order-form{display:grid;gap:13px}
+.order-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.order-form input,
+.order-form select,
+.order-form textarea{
+    width:100%;
+    border:1px solid rgba(255,255,255,.13);
+    background:rgba(255,255,255,.06);
+    color:#fff;
+    border-radius:17px;
+    padding:15px 16px;
+    outline:none;
+    font-size:14px;
+    transition:.2s ease;
+}
+.order-form input:focus,
+.order-form select:focus,
+.order-form textarea:focus{
+    border-color:rgba(18,232,242,.65);
+    box-shadow:0 0 0 4px rgba(18,232,242,.09);
+}
+.order-form textarea{min-height:92px;resize:vertical}
+.order-form input::placeholder,
+.order-form textarea::placeholder{color:rgba(255,255,255,.45)}
+.bank-choice-title{
+    margin:4px 0 -2px;
+    color:rgba(255,255,255,.72);
+    font-size:13px;
+    font-weight:800;
+}
+.bank-cards{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+.bank-radio input{display:none}
+.bank-card{
+    display:flex;
+    flex-direction:column;
+    gap:7px;
+    min-height:82px;
+    padding:14px;
+    border-radius:18px;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.12);
+    cursor:pointer;
+    transition:.2s ease;
+}
+.bank-card i{
+    width:34px;
+    height:34px;
+    border-radius:12px;
+    display:grid;
+    place-items:center;
+    font-style:normal;
+    font-weight:950;
+}
+.bank-card span{font-size:13px;font-weight:900}
+.bank-card small{color:rgba(255,255,255,.48);font-size:11px}
+.bank-radio input:checked + .bank-card{
+    border-color:#12e8f2;
+    background:rgba(18,232,242,.10);
+    box-shadow:0 0 0 4px rgba(18,232,242,.08);
+}
+.bank-tbc i{background:#0077ff}
+.bank-bog i{background:#ff6e24}
+.bank-credo i{background:#22c55e;color:#03120a}
+.order-submit{
+    margin-top:4px;
+    border:0;
+    border-radius:18px;
+    background:linear-gradient(135deg,#12e8f2,#72f7ff);
+    color:#001013;
+    font-weight:950;
+    padding:16px;
+    cursor:pointer;
+    font-size:15px;
+    box-shadow:0 18px 44px rgba(18,232,242,.22);
+}
+.order-secure{
+    text-align:center;
+    color:rgba(255,255,255,.46);
+    font-size:12px;
+    margin-top:2px;
+}
+.order-success{
+    margin:18px 0;
+    padding:14px 16px;
+    border-radius:16px;
+    background:rgba(20,184,166,.16);
+    border:1px solid rgba(20,184,166,.35);
+    color:#b7fff4;
+    font-weight:800;
+}
+@media(max-width:640px){
+    .order-box{padding:24px 18px;border-radius:26px}
+    .order-box h3{font-size:24px}
+    .order-row{grid-template-columns:1fr}
+    .bank-cards{grid-template-columns:1fr}
+}
+
 </style>
 </head>
 
@@ -595,8 +760,8 @@ h1{
             </div>
 
             <div class="actions">
-                <a class="btn buy" href="tel:500059926">🛒 ყიდვა</a>
-                <a class="btn install" href="tel:500059926">💳 განვადებით ყიდვა</a>
+                <button class="btn buy js-order-open" type="button" data-type="order">🛒 ყიდვა</button>
+                <button class="btn install js-order-open" type="button" data-type="installment">💳 განვადებით ყიდვა</button>
             </div>
         </div>
     </div>
@@ -722,9 +887,83 @@ h1{
 
 </main>
 
+
+@if(session('success'))
+    <div class="wrap">
+        <div class="order-success">{{ session('success') }}</div>
+    </div>
+@endif
+
+<div class="order-modal" id="orderModal">
+    <div class="order-box">
+        <button class="order-close" type="button" id="orderClose">×</button>
+        <h3 id="orderTitle">შეკვეთის მოთხოვნა</h3>
+        <p id="orderSubtitle">შეავსეთ ინფორმაცია და გააგრძელეთ შეკვეთის გაფორმება.</p>
+
+        <form class="order-form" method="POST" action="{{ route('orders.store') }}">
+            @csrf
+
+            <input type="hidden" name="type" id="orderType" value="order">
+            <input type="hidden" name="product_id" value="{{ $product['db_id'] ?? '' }}">
+            <input type="hidden" name="product_title" value="{{ $product['name'] }}">
+
+            <div class="order-row">
+                <input type="text" name="customer_name" placeholder="სახელი და გვარი" required>
+                <input type="tel" name="customer_phone" placeholder="ტელეფონის ნომერი" required>
+            </div>
+
+            <input type="text" name="delivery_address" placeholder="მიწოდების მისამართი">
+
+            <div class="bank-choice-title">აირჩიეთ ბანკი / გადახდის მეთოდი</div>
+
+            <div class="bank-cards">
+                <label class="bank-radio">
+                    <input type="radio" name="bank" value="TBC">
+                    <span class="bank-card bank-tbc">
+                        <i>T</i>
+                        <span>TBC</span>
+                        <small>გადახდა / განვადება</small>
+                    </span>
+                </label>
+
+                <label class="bank-radio">
+                    <input type="radio" name="bank" value="BOG">
+                    <span class="bank-card bank-bog">
+                        <i>B</i>
+                        <span>BOG</span>
+                        <small>საქართველოს ბანკი</small>
+                    </span>
+                </label>
+
+                <label class="bank-radio">
+                    <input type="radio" name="bank" value="Credo">
+                    <span class="bank-card bank-credo">
+                        <i>C</i>
+                        <span>Credo</span>
+                        <small>განვადება</small>
+                    </span>
+                </label>
+            </div>
+
+            <select name="months" id="monthsField" class="installment-only">
+                <option value="">აირჩიეთ თვეები</option>
+                <option value="12">12 თვე</option>
+                <option value="18">18 თვე</option>
+                <option value="24">24 თვე</option>
+                <option value="36">36 თვე</option>
+            </select>
+
+            <textarea name="comment" placeholder="კომენტარი სურვილისამებრ"></textarea>
+
+            <button class="order-submit" type="submit">გაგრძელება</button>
+            <div class="order-secure">თქვენი მონაცემები ინახება მხოლოდ შეკვეთის დასამუშავებლად</div>
+        </form>
+    </div>
+</div>
+
 <div class="mobilebar">
-    <a class="m-buy" href="tel:500059926">ყიდვა</a>
-    <a class="m-install" href="tel:500059926">განვადება</a>
+    <button class="m-buy js-order-open" type="button" data-type="order">ყიდვა</button>
+    <button class="m-install js-order-open" type="button" data-type="installment">განვადება</button>
 </div>
 
 </div>
@@ -746,6 +985,50 @@ h1{
     amount.addEventListener('input', calc);
     months.addEventListener('change', calc);
     calc();
+})();
+</script>
+
+
+<script>
+(function(){
+    const modal = document.getElementById('orderModal');
+    const close = document.getElementById('orderClose');
+    const typeInput = document.getElementById('orderType');
+    const title = document.getElementById('orderTitle');
+    const monthsField = document.getElementById('monthsField');
+    const subtitle = document.getElementById('orderSubtitle');
+
+    document.querySelectorAll('.js-order-open').forEach(btn => {
+        btn.addEventListener('click', function(){
+            const type = this.dataset.type || 'order';
+            typeInput.value = type;
+
+            if (type === 'installment') {
+                title.textContent = 'განვადების მოთხოვნა';
+                if (subtitle) subtitle.textContent = 'აირჩიეთ ბანკი და თვეები — განაცხადი შეინახება MDADMIN-ში.';
+                if (monthsField) monthsField.style.display = 'block';
+            } else {
+                title.textContent = 'შეკვეთის გაფორმება';
+                if (subtitle) subtitle.textContent = 'შეავსეთ მონაცემები და გააგრძელეთ გადახდაზე.';
+                if (monthsField) {
+                    monthsField.style.display = 'none';
+                    monthsField.value = '';
+                }
+            }
+
+            modal.classList.add('active');
+        });
+    });
+
+    if(close){
+        close.addEventListener('click', () => modal.classList.remove('active'));
+    }
+
+    if(modal){
+        modal.addEventListener('click', function(e){
+            if(e.target === modal) modal.classList.remove('active');
+        });
+    }
 })();
 </script>
 

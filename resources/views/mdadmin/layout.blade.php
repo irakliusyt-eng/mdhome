@@ -135,6 +135,7 @@
         <nav class="nav">
             <a href="{{ route('mdadmin.dashboard') }}">Dashboard <span>→</span></a>
             <a href="{{ route('mdadmin.products.index') }}">Products <span>→</span></a>
+            <a href="{{ route('mdadmin.orders.index') }}">Orders <span>→</span></a>
             <a href="{{ route('mdadmin.news.index') }}">News <span>→</span></a>
 <a href="{{ route('mdadmin.landings.index') }}">Landings <span>→</span></a>
             <a href="{{ route('mdadmin.stories.index') }}">Stories <span>→</span></a>

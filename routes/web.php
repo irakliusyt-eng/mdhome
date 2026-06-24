@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\OrderController;
+
 
 use App\Http\Controllers\Admin\MdAdminController;
 use App\Http\Controllers\Admin\AdminProductController;
@@ -8,6 +10,9 @@ use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminStoryController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminLandingController;
+use App\Http\Controllers\Admin\AdminOrderController;
+
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
 Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
@@ -16,6 +21,11 @@ Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
 
     Route::middleware('mdadmin.auth')->group(function () {
         Route::get('/', [MdAdminController::class, 'dashboard'])->name('dashboard');
+
+        Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
+        Route::get('/orders/{order}/edit', [AdminOrderController::class, 'edit'])->name('orders.edit');
+        Route::put('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
+        Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
 
         Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
         Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
