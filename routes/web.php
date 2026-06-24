@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminStoryController;
 use App\Http\Controllers\Admin\AdminNewsController;
+use App\Http\Controllers\Admin\AdminLandingController;
 
 Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
@@ -36,6 +37,14 @@ Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
         Route::get('/stories/{id}/edit', [AdminStoryController::class, 'edit'])->name('stories.edit');
         Route::put('/stories/{id}', [AdminStoryController::class, 'update'])->name('stories.update');
         Route::delete('/stories/{id}', [AdminStoryController::class, 'destroy'])->name('stories.destroy');
+
+
+        Route::get('/landings', [AdminLandingController::class, 'index'])->name('landings.index');
+        Route::get('/landings/create', [AdminLandingController::class, 'create'])->name('landings.create');
+        Route::post('/landings', [AdminLandingController::class, 'store'])->name('landings.store');
+        Route::get('/landings/{landing}/edit', [AdminLandingController::class, 'edit'])->name('landings.edit');
+        Route::put('/landings/{landing}', [AdminLandingController::class, 'update'])->name('landings.update');
+        Route::delete('/landings/{landing}', [AdminLandingController::class, 'destroy'])->name('landings.destroy');
 
         Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
         Route::get('/reviews/create', [AdminReviewController::class, 'create'])->name('reviews.create');
@@ -111,6 +120,16 @@ Route::get('/category/massage', function () {
 })->name('category.massage');
 
 
+Route::get('/landing/{slug}', function ($slug) {
+    $landing = \App\Models\LandingPage::with('product')
+        ->where('slug', $slug)
+        ->where('is_active', 1)
+        ->firstOrFail();
+
+    return view('landing.show', compact('landing'));
+})->name('landing.show');
+
+
 Route::get('/products', function (\Illuminate\Http\Request $request) {
     $category = $request->query('category');
 
@@ -141,6 +160,12 @@ Route::get('/product/{slug}', function ($slug) {
         ->first();
 
     if ($dbProduct) {
+        if ($dbProduct->landing_enabled) {
+            return view('products.dynamic-landing', [
+                'product' => $dbProduct,
+            ]);
+        }
+
         $image = $dbProduct->image;
 
         if ($image && !str_starts_with($image, 'http')) {

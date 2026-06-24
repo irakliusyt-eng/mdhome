@@ -136,6 +136,7 @@
             <a href="{{ route('mdadmin.dashboard') }}">Dashboard <span>→</span></a>
             <a href="{{ route('mdadmin.products.index') }}">Products <span>→</span></a>
             <a href="{{ route('mdadmin.news.index') }}">News <span>→</span></a>
+<a href="{{ route('mdadmin.landings.index') }}">Landings <span>→</span></a>
             <a href="{{ route('mdadmin.stories.index') }}">Stories <span>→</span></a>
             <a href="{{ route('mdadmin.reviews.index') }}">Reviews <span>→</span></a>
             <a href="{{ route('mdadmin.logout') }}">Logout <span>×</span></a>
