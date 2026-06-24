@@ -58,11 +58,84 @@ Route::get('/lang/{locale}', function ($locale) {
 
 
 Route::get('/', function () {
-    return view('home');
+    $featuredNews = \App\Models\News::where('is_active', 1)
+        ->where('is_featured', 1)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->latest('published_at')
+        ->latest('id')
+        ->first();
+
+    $latestNews = \App\Models\News::where('is_active', 1)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->latest('published_at')
+        ->latest('id')
+        ->take(6)
+        ->get();
+
+    return view('home', compact('featuredNews', 'latestNews'));
 });
+
+Route::get('/news/{slug}', function ($slug) {
+    $news = \App\Models\News::where('slug', $slug)
+        ->where('is_active', 1)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->firstOrFail();
+
+    $latestNews = \App\Models\News::where('is_active', 1)
+        ->where('id', '!=', $news->id)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->latest('published_at')
+        ->latest('id')
+        ->take(3)
+        ->get();
+
+    return view('news.show', compact('news', 'latestNews'));
+})->name('news.show');
+
+
+Route::get('/category/massage', function () {
+    $products = \App\Models\Product::where('is_active', 1)
+        ->where('category_key', 'massage')
+        ->latest('id')
+        ->get();
+
+    return view('categories.massage', compact('products'));
+})->name('category.massage');
+
+
+Route::get('/products', function (\Illuminate\Http\Request $request) {
+    $category = $request->query('category');
+
+    $products = \App\Models\Product::where('is_active', 1)
+        ->when($category, function ($q) use ($category) {
+            $q->where('category_key', $category);
+        })
+        ->latest('id')
+        ->get();
+
+    return view('products.index', compact('products', 'category'));
+})->name('products.index');
 
 
 Route::get('/product/{slug}', function ($slug) {
+    if ($slug === 'pro-billiard-table') {
+        $product = \App\Models\Product::where('slug', $slug)->where('is_active', 1)->first();
+        return view('products.billiard-table', compact('product'));
+    }
+
+    if ($slug === 'pro-tennis-table') {
+        $product = \App\Models\Product::where('slug', $slug)->where('is_active', 1)->first();
+        return view('products.tennis-table', compact('product'));
+    }
+
     $dbProduct = \App\Models\Product::where('slug', $slug)
         ->where('is_active', 1)
         ->first();
@@ -143,6 +216,6 @@ Route::get('/product/{slug}', function ($slug) {
     return view('products.show', [
         'product' => $products[$slug],
     ]);
-});
+})->name('product.show');
 
 

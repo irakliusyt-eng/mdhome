@@ -293,6 +293,7 @@
 
 
         <!-- Mobile Fitness Journal -->
+        @if(isset($latestNews) && $latestNews->count())
         <section class="xmobile-journal">
             <div class="xmobile-journal-head">
                 <span>{{ __("messages.mobile_news_kicker") }}</span>
@@ -301,43 +302,48 @@
             </div>
 
             <div class="xmobile-journal-list">
-                <article class="xmobile-journal-card">
-                    <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=900&q=90')"></div>
-                    <div>
-                        <span>{{ __("messages.journal_card1_category") }}</span>
-                        <h3>{{ __("messages.mobile_news_card1_title") }}</h3>
-                        <p>{{ __("messages.mobile_news_card1_text") }}</p>
-                    </div>
-                </article>
-
-                <article class="xmobile-journal-card">
-                    <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=90')"></div>
-                    <div>
-                        <span>{{ __("messages.journal_card2_category") }}</span>
-                        <h3>{{ __("messages.mobile_news_card2_title") }}</h3>
-                        <p>{{ __("messages.mobile_news_card2_text") }}</p>
-                    </div>
-                </article>
-
-                <article class="xmobile-journal-card">
-                    <div class="xmobile-journal-img" style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=900&q=90')"></div>
-                    <div>
-                        <span>{{ __("messages.journal_card3_category") }}</span>
-                        <h3>{{ __("messages.mobile_news_card3_title") }}</h3>
-                        <p>{{ __("messages.mobile_news_card3_text") }}</p>
-                    </div>
-                </article>
+                @foreach($latestNews->take(3) as $item)
+                    @php
+                        $mNewsImg = $item->image
+                            ? (str_starts_with($item->image, 'http') ? $item->image : asset('storage/'.$item->image))
+                            : 'https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=900&q=90';
+                    @endphp
+                    <a href="{{ route('news.show', $item->slug) }}" class="xmobile-journal-card" style="text-decoration:none;color:inherit;">
+                        <div class="xmobile-journal-img" style="background-image:url('{{ $mNewsImg }}')"></div>
+                        <div>
+                            <span>{{ $item->is_featured ? 'FEATURED' : 'MDSHOP JOURNAL' }}</span>
+                            <h3>{{ $item->title }}</h3>
+                            <p>{{ \Illuminate\Support\Str::limit($item->excerpt ?: $item->content, 90) }}</p>
+                        </div>
+                    </a>
+                @endforeach
             </div>
         </section>
+        @endif
         <!-- /Mobile Fitness Journal -->
 
     </div>
 
     <nav class="xapp-nav">
-        <a href="#" class="active">⌂<span>{{ __("messages.mobile_nav_home") }}</span></a>
-        <a href="#treadmills">□<span>{{ __("messages.mobile_nav_products") }}</span></a>
-        <a href="#installment">▣<span>{{ __("messages.mobile_nav_installment") }}</span></a>
-        <a href="#contact">○<span>{{ __("messages.mobile_nav_contact") }}</span></a>
+        <a href="#" class="active">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21h-6v-6H9v6H3v-9.5Z"/></svg>
+            <span>{{ __("messages.mobile_nav_home") }}</span>
+        </a>
+
+        <a href="{{ route('products.index') }}">
+            <svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg>
+            <span>{{ __("messages.mobile_nav_products") }}</span>
+        </a>
+
+        <a href="#installment">
+            <svg viewBox="0 0 24 24"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Zm2 2.5h14V7H5v2Zm2 5v2h5v-2H7Z"/></svg>
+            <span>{{ __("messages.mobile_nav_installment") }}</span>
+        </a>
+
+        <a href="#" id="openMobileContactModal">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.8-.4 1.2-.3 1 .3 2 .5 3.1.5.7 0 1.3.6 1.3 1.3V20c0 .7-.6 1.3-1.3 1.3C10.3 21.3 2.7 13.7 2.7 4.3 2.7 3.6 3.3 3 4 3h3.3c.7 0 1.3.6 1.3 1.3 0 1.1.2 2.1.5 3.1.1.4 0 .9-.3 1.2l-2.2 2.2Z"/></svg>
+            <span>{{ __("messages.mobile_nav_contact") }}</span>
+        </a>
     </nav>
 </div>
 
@@ -529,6 +535,59 @@
 }
 
 </style>
+
+<style>
+@media(max-width:768px){
+    .xapp-nav a{
+        gap:7px !important;
+    }
+
+    .xapp-nav a svg{
+        width:25px !important;
+        height:25px !important;
+        fill:none !important;
+        stroke:currentColor !important;
+        stroke-width:1.9 !important;
+        stroke-linecap:round !important;
+        stroke-linejoin:round !important;
+        opacity:.95 !important;
+        filter:drop-shadow(0 8px 18px rgba(0,212,255,.12));
+    }
+
+    .xapp-nav a.active svg{
+        color:#fff !important;
+        filter:drop-shadow(0 0 14px rgba(0,212,255,.45));
+    }
+
+    .xapp-nav a:nth-child(2) svg,
+    .xapp-nav a:nth-child(3) svg,
+    .xapp-nav a:nth-child(4) svg{
+        color:rgba(255,255,255,.58) !important;
+    }
+
+    .xapp-nav a:hover svg,
+    .xapp-nav a:active svg{
+        color:#fff !important;
+        filter:drop-shadow(0 0 14px rgba(0,212,255,.35));
+    }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const mobileContact = document.getElementById("openMobileContactModal");
+    const modal = document.getElementById("mdContactModal");
+
+    if(mobileContact && modal){
+        mobileContact.addEventListener("click", function(e){
+            e.preventDefault();
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
+    }
+});
+</script>
+
 
 <script>
 document.addEventListener('DOMContentLoaded',function(){

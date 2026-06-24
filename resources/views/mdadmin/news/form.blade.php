@@ -6,7 +6,15 @@
     <a class="btn ghost" href="{{ route('mdadmin.news.index') }}">← უკან</a>
 </div>
 
-<form method="POST" action="{{ $item ? route('mdadmin.news.update', $item->id) : route('mdadmin.news.store') }}">
+@if ($errors->any())
+    <div class="alert" style="background:#2a1010;color:#ffb3b3;border:1px solid #7f1d1d;">
+        @foreach ($errors->all() as $error)
+            <div>{{ $error }}</div>
+        @endforeach
+    </div>
+@endif
+
+<form method="POST" enctype="multipart/form-data" action="{{ $item ? route('mdadmin.news.update', $item->id) : route('mdadmin.news.store') }}">
     @csrf
     @if($item) @method('PUT') @endif
 
@@ -17,24 +25,47 @@
         </div>
         <div>
             <label>Slug</label>
-            <input name="slug" value="{{ old('slug', $item->slug ?? '') }}">
+            <input name="slug" value="{{ old('slug', $item->slug ?? '') }}" placeholder="ცარიელი დატოვე და ავტომატურად შეიქმნება">
         </div>
     </div>
 
     <div style="margin-top:18px">
+        <label>ფოტო</label>
+        <input type="file" name="image" accept="image/*">
+        @if($item && $item->image)
+            <div style="margin-top:12px">
+                <img src="{{ str_starts_with($item->image, 'http') ? $item->image : asset('storage/'.$item->image) }}" style="width:180px;height:110px;object-fit:cover;border-radius:16px;border:1px solid rgba(255,255,255,.12)">
+            </div>
+        @endif
+    </div>
+
+    <div style="margin-top:18px">
         <label>მოკლე ტექსტი</label>
-        <textarea name="short_description" rows="4">{{ old('short_description', $item->short_description ?? $item->excerpt ?? '') }}</textarea>
+        <textarea name="excerpt" rows="4">{{ old('excerpt', $item->excerpt ?? '') }}</textarea>
     </div>
 
     <div style="margin-top:18px">
         <label>სრული ტექსტი</label>
-        <textarea name="description" rows="8">{{ old('description', $item->description ?? $item->content ?? '') }}</textarea>
+        <textarea name="content" rows="10">{{ old('content', $item->content ?? '') }}</textarea>
     </div>
 
-    <label style="display:flex;gap:8px;margin-top:18px;">
-        <input type="checkbox" name="is_active" value="1" {{ old('is_active', $item->is_active ?? true) ? 'checked' : '' }}>
-        Active
-    </label>
+    <div class="grid" style="margin-top:18px">
+        <div>
+            <label>გამოქვეყნების თარიღი</label>
+            <input type="datetime-local" name="published_at" value="{{ old('published_at', optional($item->published_at ?? null)->format('Y-m-d\TH:i')) }}">
+        </div>
+        <div style="display:flex;align-items:end;gap:18px;padding-bottom:12px">
+            <label style="display:flex;gap:8px;align-items:center;">
+                <input type="checkbox" name="is_featured" value="1" {{ old('is_featured', $item->is_featured ?? false) ? 'checked' : '' }}>
+                Featured
+            </label>
+
+            <label style="display:flex;gap:8px;align-items:center;">
+                <input type="checkbox" name="is_active" value="1" {{ old('is_active', $item->is_active ?? true) ? 'checked' : '' }}>
+                Active
+            </label>
+        </div>
+    </div>
 
     <button class="btn" style="margin-top:24px;">შენახვა</button>
 </form>

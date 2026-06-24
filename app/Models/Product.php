@@ -11,6 +11,7 @@ class Product extends Model
         'slug',
         'category_key',
         'price',
+        'old_price',
         'monthly_price',
         'tbc_monthly',
         'bog_monthly',

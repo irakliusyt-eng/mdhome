@@ -118,6 +118,226 @@ color:var(--text);
 transition:.25s;
 }
 .menu a:hover{background:var(--red);color:#fff}
+
+
+.menu{
+    overflow:visible!important;
+    align-items:center;
+}
+.menu-drop{
+    position:relative;
+    display:flex;
+    align-items:center;
+}
+.menu-drop-btn{
+    border:0!important;
+    cursor:pointer;
+    font:inherit;
+    height:auto!important;
+    padding:10px 14px!important;
+    border-radius:999px!important;
+    background:var(--red)!important;
+    color:#fff!important;
+    font-size:14px!important;
+    font-weight:900!important;
+    line-height:1!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    gap:6px;
+    white-space:nowrap;
+    box-shadow:none!important;
+}
+.menu-drop-btn:hover{
+    background:var(--red)!important;
+    color:#fff!important;
+    transform:none!important;
+    box-shadow:none!important;
+}
+.menu-drop-panel{
+    position:absolute;
+    top:calc(100% - 2px);
+    left:50%;
+    transform:translateX(-50%) translateY(12px);
+    width:340px;
+    margin-top:6px;
+    padding:10px;
+    border-radius:26px;
+    background:
+        radial-gradient(circle at top left,rgba(255,23,68,.28),transparent 42%),
+        rgba(10,10,10,.96);
+    border:1px solid rgba(255,23,68,.28);
+    box-shadow:
+        0 34px 100px rgba(0,0,0,.55),
+        0 0 45px rgba(255,23,68,.18);
+    backdrop-filter:blur(24px);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:.18s ease;
+    z-index:99999;
+}
+.menu-drop:hover .menu-drop-panel,
+.menu-drop-panel:hover,
+.menu-drop.open .menu-drop-panel{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateX(-50%) translateY(0);
+}
+.menu-drop-panel:before{
+    content:"";
+    position:absolute;
+    top:-7px;
+    left:50%;
+    width:14px;
+    height:14px;
+    transform:translateX(-50%) rotate(45deg);
+    background:rgba(30,7,10,.96);
+    border-left:1px solid rgba(255,23,68,.28);
+    border-top:1px solid rgba(255,23,68,.28);
+}
+.menu-drop-panel a{
+    display:grid!important;
+    grid-template-columns:38px 1fr 20px;
+    align-items:center;
+    gap:12px;
+    padding:13px 14px!important;
+    border-radius:18px!important;
+    color:rgba(255,255,255,.88)!important;
+    font-size:14px!important;
+    font-weight:950!important;
+    white-space:nowrap;
+    background:transparent!important;
+}
+.menu-drop-panel a:hover,
+.menu-drop-panel a:first-child{
+    background:linear-gradient(135deg,rgba(255,23,68,.95),rgba(255,45,65,.72))!important;
+    color:#fff!important;
+}
+.menu-drop-panel a .dd-icon{
+    width:38px;
+    height:38px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.10);
+    font-size:18px;
+    box-shadow:0 0 22px rgba(255,23,68,.18);
+}
+.menu-drop-panel a .dd-icon svg{
+    width:20px;
+    height:20px;
+    fill:currentColor;
+}
+.menu-drop-panel a .dd-text{
+    display:flex;
+    flex-direction:column;
+    line-height:1.1;
+}
+.menu-drop-panel a small{
+    margin-top:5px;
+    color:rgba(255,255,255,.52);
+    font-size:12px;
+    font-weight:850;
+}
+.menu-drop-panel a .dd-arrow{
+    color:#fff;
+    font-size:24px;
+    font-weight:300;
+    opacity:.9;
+}
+body.light .menu-drop-btn{
+    color:#fff!important;
+}
+body.light .menu-drop-panel{
+    background:
+        radial-gradient(circle at top left,rgba(255,23,68,.18),transparent 42%),
+        rgba(255,255,255,.98);
+    border-color:rgba(255,23,68,.22);
+    box-shadow:0 28px 80px rgba(20,30,50,.15);
+}
+body.light .menu-drop-panel:before{
+    background:rgba(255,255,255,.98);
+    border-color:rgba(255,23,68,.22);
+}
+body.light .menu-drop-panel a{
+    color:#161616!important;
+}
+body.light .menu-drop-panel a:hover,
+body.light .menu-drop-panel a:first-child{
+    color:#fff!important;
+}
+body.light .menu-drop-panel a small{
+    color:#777;
+}
+body.light .menu-drop-panel a:hover small,
+body.light .menu-drop-panel a:first-child small{
+    color:rgba(255,255,255,.68);
+}
+@media(max-width:1180px){
+    .menu{
+        gap:6px!important;
+    }
+    .menu a{
+        padding:10px 10px!important;
+        font-size:13px!important;
+    }
+    .menu-drop-btn{
+        height:34px!important;
+        padding:0 12px!important;
+        border-radius:11px!important;
+        font-size:12px!important;
+    }
+    .menu-drop-panel{
+        left:auto;
+        right:0;
+        width:310px;
+        transform:translateY(12px);
+    }
+    .menu-drop:hover .menu-drop-panel,
+    .menu-drop.open .menu-drop-panel{
+        transform:translateY(0);
+    }
+    .menu-drop-panel:before{
+        left:auto;
+        right:30px;
+        transform:rotate(45deg);
+    }
+}
+
+@media(max-width:1180px){
+    .menu{
+        gap:6px!important;
+    }
+    .menu a{
+        padding:10px 10px!important;
+        font-size:13px!important;
+    }
+    .menu-drop-btn{
+        height:34px!important;
+        padding:0 12px!important;
+        border-radius:11px!important;
+        font-size:12px!important;
+    }
+    .menu-drop-panel{
+        left:auto;
+        right:0;
+        width:310px;
+        transform:translateY(12px);
+    }
+    .menu-drop:hover .menu-drop-panel,
+    .menu-drop.open .menu-drop-panel{
+        transform:translateY(0);
+    }
+    .menu-drop-panel:before{
+        left:auto;
+        right:30px;
+        transform:rotate(45deg);
+    }
+}
+
 .actions{display:flex;gap:10px;align-items:center}
 .icon{
 width:46px;
@@ -2575,10 +2795,138 @@ html.md-lang-changing body{
 }
 </style>
 
+
+<style>
+.md-contact-modal{
+    position:fixed;
+    inset:0;
+    z-index:999999;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:22px;
+    background:rgba(0,0,0,.68);
+    backdrop-filter:blur(18px);
+}
+.md-contact-modal.active{display:flex}
+.md-contact-card{
+    width:min(560px,100%);
+    border-radius:34px;
+    padding:26px;
+    background:
+        radial-gradient(circle at top left,rgba(255,23,68,.24),transparent 42%),
+        linear-gradient(145deg,rgba(18,18,18,.98),rgba(6,6,6,.98));
+    border:1px solid rgba(255,255,255,.12);
+    box-shadow:0 40px 140px rgba(0,0,0,.62),0 0 60px rgba(255,23,68,.16);
+    color:#fff;
+    position:relative;
+}
+.md-contact-close{
+    position:absolute;
+    right:18px;
+    top:18px;
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(255,255,255,.07);
+    color:#fff;
+    font-size:24px;
+    cursor:pointer;
+}
+.md-contact-kicker{
+    display:inline-flex;
+    padding:8px 12px;
+    border-radius:999px;
+    background:rgba(255,23,68,.14);
+    border:1px solid rgba(255,23,68,.28);
+    color:#ff6b83;
+    font-size:12px;
+    font-weight:1000;
+}
+.md-contact-card h2{
+    margin:18px 0 8px;
+    font-size:38px;
+    line-height:1;
+    letter-spacing:-1.5px;
+}
+.md-contact-card p{
+    color:rgba(255,255,255,.62);
+    line-height:1.6;
+    margin:0 0 22px;
+}
+.md-contact-list{
+    display:grid;
+    gap:12px;
+}
+.md-contact-item{
+    display:grid;
+    grid-template-columns:48px 1fr;
+    gap:14px;
+    padding:15px;
+    border-radius:24px;
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.09);
+}
+.md-contact-ico{
+    width:48px;
+    height:48px;
+    border-radius:18px;
+    display:grid;
+    place-items:center;
+    background:linear-gradient(135deg,#ff1744,#ff4d4d);
+    box-shadow:0 14px 35px rgba(255,23,68,.28);
+}
+.md-contact-item small{
+    display:block;
+    color:rgba(255,255,255,.48);
+    font-size:12px;
+    font-weight:1000;
+    margin-bottom:5px;
+}
+.md-contact-item a,
+.md-contact-item b{
+    display:block;
+    color:#fff;
+    font-size:17px;
+    font-weight:950;
+    line-height:1.45;
+}
+.md-contact-actions{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-top:18px;
+}
+.md-contact-btn{
+    height:54px;
+    border-radius:18px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:1000;
+    text-decoration:none;
+}
+.md-contact-btn.red{
+    background:linear-gradient(135deg,#ff1744,#ff4d4d);
+    color:#fff;
+}
+.md-contact-btn.dark{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    color:#fff;
+}
+@media(max-width:768px){
+    .md-contact-card{padding:22px;border-radius:28px}
+    .md-contact-card h2{font-size:31px}
+    .md-contact-actions{grid-template-columns:1fr}
+}
+</style>
+
 </head>
 
 <body>
-@include('mobile-app')
+@include('mobile-app', ['latestNews' => $latestNews ?? collect(), 'featuredNews' => $featuredNews ?? null])
 
 
 <header>
@@ -2587,9 +2935,45 @@ html.md-lang-changing body{
 <nav class="menu">
 <a href="/product/x6-pro">{{ __("messages.menu_treadmills") }}</a>
 <a href="#calc">{{ __("messages.menu_calculator") }}</a>
-<a href="#installment">💳 {{ __("messages.menu_installment") }}</a>
-<a href="#other">{{ __("messages.menu_categories") }}</a>
-<a href="#contact">{{ __("messages.menu_contact") }}</a>
+<a href="#installment">განვადება</a>
+
+<div class="menu-drop">
+    <button class="menu-drop-btn" type="button">{{ __("messages.menu_categories") }} ▾</button>
+    <div class="menu-drop-panel">
+        <a href="{{ route('products.index') }}">
+            <span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4V4Zm9 0h7v7h-7V4ZM4 13h7v7H4v-7Zm9 0h7v7h-7v-7Z"/></svg></span>
+            <span class="dd-text">ყველა პროდუქტი <small>All Products</small></span>
+            <span class="dd-arrow">›</span>
+        </a>
+        <a href="{{ route('products.index', ['category' => 'treadmills']) }}">
+            <span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M6 18h12v2H6v-2Zm2-5h8a3 3 0 0 1 3 3v1H5v-1a3 3 0 0 1 3-3Zm1-5h6v4H9V8Zm1-4h4v3h-4V4Z"/></svg></span>
+            <span class="dd-text">სარბენი ბილიკები <small>Treadmills</small></span>
+            <span class="dd-arrow">›</span>
+        </a>
+        <a href="{{ route('products.index', ['category' => 'massage']) }}">
+            <span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M8 3h8a2 2 0 0 1 2 2v7h-2V6H8v6H6V5a2 2 0 0 1 2-2Zm-3 10h14a2 2 0 0 1 2 2v4h-3v2h-2v-2H8v2H6v-2H3v-4a2 2 0 0 1 2-2Z"/></svg></span>
+            <span class="dd-text">მასაჟორები <small>Massage Equipment</small></span>
+            <span class="dd-arrow">›</span>
+        </a>
+        <a href="{{ route('products.index', ['category' => 'tennis']) }}">
+            <span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M4 7h16v9H4V7Zm7 0h2v9h-2V7Zm-6 11h14v2H5v-2Zm15-1a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg></span>
+            <span class="dd-text">ტენისის მაგიდა <small>Table Tennis</small></span>
+            <span class="dd-arrow">›</span>
+        </a>
+        <a href="{{ route('products.index', ['category' => 'billiard']) }}">
+            <span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6Zm0 7c2.2 0 4 1 4 2.2V18H8v-.8C8 16 9.8 15 12 15Z"/></svg></span>
+            <span class="dd-text">ბილიარდის მაგიდა <small>Billiard Tables</small></span>
+            <span class="dd-arrow">›</span>
+        </a>
+        <a href="{{ route('products.index', ['category' => 'metal-detectors']) }}">
+            <span class="dd-icon"><svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 0 1 4.7 9.7l4.3 4.3-1.4 1.4-4.3-4.3A6 6 0 1 1 10 4Zm0 2a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-1 3h2v4H9V9Z"/></svg></span>
+            <span class="dd-text">მეტალოდეტექტორები <small>Metal Detectors</small></span>
+            <span class="dd-arrow">›</span>
+        </a>
+    </div>
+</div>
+
+<a href="#" id="openContactModal">{{ __("messages.menu_contact") }}</a>
 </nav>
 
 <div class="md-lang-switcher">
@@ -3449,7 +3833,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 <div class="other-grid">
 <div class="other" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=90')">
-<h3>{{ __("messages.other_massage_title") }}</h3><p>{{ __("messages.other_massage_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
+<h3>{{ __("messages.other_massage_title") }}</h3><p>{{ __("messages.other_massage_text") }}</p><a href="{{ route('category.massage') }}" class="btn btn-red">{{ __("messages.other_view") }}</a>
 </div>
 
 <div class="other" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=800&q=90')">
@@ -3470,6 +3854,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 <!-- MDSHOP Fitness Journal Section -->
+@if(isset($latestNews) && $latestNews->count())
 <section class="md-fitness-journal-section">
     <div class="md-journal-head">
         <span class="md-journal-kicker">{{ __("messages.journal_kicker") }}</span>
@@ -3478,37 +3863,26 @@ document.addEventListener('DOMContentLoaded',function(){
     </div>
 
     <div class="md-journal-grid">
-        <article class="md-journal-card md-journal-featured">
-            <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=1400&q=90')"></div>
-            <div class="md-journal-content">
-                <span>{{ __("messages.journal_card1_category") }}</span>
-                <h3>{{ __("messages.journal_card1_title") }}</h3>
-                <p>{{ __("messages.journal_card1_text") }}</p>
-                <a href="#">{{ __("messages.journal_card1_link") }}</a>
-            </div>
-        </article>
+        @foreach($latestNews->take(3) as $index => $item)
+            @php
+                $jImg = $item->image
+                    ? (str_starts_with($item->image, 'http') ? $item->image : asset('storage/'.$item->image))
+                    : 'https://images.unsplash.com/photo-1571019613914-85f342c6a11e?auto=format&fit=crop&w=1200&q=90';
+            @endphp
 
-        <article class="md-journal-card">
-            <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90')"></div>
-            <div class="md-journal-content">
-                <span>{{ __("messages.journal_card2_category") }}</span>
-                <h3>{{ __("messages.journal_card2_title") }}</h3>
-                <p>{{ __("messages.journal_card2_text") }}</p>
-                <a href="#">{{ __("messages.journal_card_link") }}</a>
-            </div>
-        </article>
-
-        <article class="md-journal-card">
-            <div class="md-journal-img" style="background-image:url('https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=90')"></div>
-            <div class="md-journal-content">
-                <span>{{ __("messages.journal_card3_category") }}</span>
-                <h3>{{ __("messages.journal_card3_title") }}</h3>
-                <p>{{ __("messages.journal_card3_text") }}</p>
-                <a href="#">{{ __("messages.journal_card_link") }}</a>
-            </div>
-        </article>
+            <article class="md-journal-card {{ $index === 0 ? 'md-journal-featured' : '' }}">
+                <div class="md-journal-img" style="background-image:url('{{ $jImg }}')"></div>
+                <div class="md-journal-content">
+                    <span>{{ $item->is_featured ? 'FEATURED' : 'MDSHOP JOURNAL' }}</span>
+                    <h3>{{ $item->title }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($item->excerpt ?: $item->content, 115) }}</p>
+                    <a href="{{ route('news.show', $item->slug) }}">{{ __("messages.journal_card_link") }}</a>
+                </div>
+            </article>
+        @endforeach
     </div>
 </section>
+@endif
 
 <style>
 .md-fitness-journal-section{
@@ -3632,6 +4006,7 @@ document.addEventListener('DOMContentLoaded',function(){
 }
 </style>
 <!-- /MDSHOP Fitness Journal Section -->
+
 
 <footer id="contact">
 <div class="container footer-grid">
@@ -3839,6 +4214,107 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 
+
+
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const drop = document.querySelector(".menu-drop");
+    const btn = document.querySelector(".menu-drop-btn");
+    if(!drop || !btn) return;
+
+    btn.addEventListener("click", function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        drop.classList.toggle("open");
+    });
+
+    document.addEventListener("click", function(e){
+        if(!drop.contains(e.target)){
+            drop.classList.remove("open");
+        }
+    });
+});
+</script>
+
+
+<div class="md-contact-modal" id="mdContactModal">
+    <div class="md-contact-card">
+        <button class="md-contact-close" id="closeContactModal" type="button">×</button>
+
+        <span class="md-contact-kicker">MDSHOP CONTACT</span>
+        <h2>კონტაქტი</h2>
+        <p>დაგვიკავშირდით კონსულტაციისთვის, შეკვეთისთვის ან განვადების პირობების გასაგებად.</p>
+
+        <div class="md-contact-list">
+            <div class="md-contact-item">
+                <div class="md-contact-ico">✉</div>
+                <div>
+                    <small>ელ-ფოსტა</small>
+                    <a href="mailto:info@mdshop.ge">info@mdshop.ge</a>
+                </div>
+            </div>
+
+            <div class="md-contact-item">
+                <div class="md-contact-ico">☎</div>
+                <div>
+                    <small>ტელეფონი</small>
+                    <a href="tel:+995551399978">+995 551 39 99 78</a>
+                    <a href="tel:+995555331493">+995 555 33 14 93</a>
+                </div>
+            </div>
+
+            <div class="md-contact-item">
+                <div class="md-contact-ico">⌖</div>
+                <div>
+                    <small>ლოკაცია</small>
+                    <b>ქინძმარაულის #15</b>
+                </div>
+            </div>
+        </div>
+
+        <div class="md-contact-actions">
+            <a class="md-contact-btn red" href="tel:+995551399978">დარეკვა</a>
+            <a class="md-contact-btn dark" href="mailto:info@mdshop.ge">ელ-ფოსტა</a>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function(){
+    const openBtn = document.getElementById("openContactModal");
+    const modal = document.getElementById("mdContactModal");
+    const closeBtn = document.getElementById("closeContactModal");
+
+    if(!openBtn || !modal || !closeBtn) return;
+
+    openBtn.addEventListener("click", function(e){
+        e.preventDefault();
+        modal.classList.add("active");
+        document.body.style.overflow = "hidden";
+    });
+
+    closeBtn.addEventListener("click", function(){
+        modal.classList.remove("active");
+        document.body.style.overflow = "";
+    });
+
+    modal.addEventListener("click", function(e){
+        if(e.target === modal){
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+    });
+
+    document.addEventListener("keydown", function(e){
+        if(e.key === "Escape"){
+            modal.classList.remove("active");
+            document.body.style.overflow = "";
+        }
+    });
+});
+</script>
 
 </body>
 </html>
