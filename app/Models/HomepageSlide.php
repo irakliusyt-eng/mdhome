@@ -10,6 +10,7 @@ class HomepageSlide extends Model
         'key',
         'title',
         'image',
+        'mobile_image',
 
         'product_1_id',
         'product_2_id',

@@ -127,7 +127,7 @@ h1{font-size:clamp(42px,5vw,76px);line-height:.9;letter-spacing:-4px;margin:18px
             </div>
 
             <div class="visual">
-                <img src="{{ $hero }}" alt="{{ $landing->title }}">
+                <img loading="lazy" decoding="async" src="{{ $hero }}" alt="{{ $landing->title }}">
                 <div class="badges">
                     @foreach($badges as $badge)
                         <span>{{ $badge }}</span>

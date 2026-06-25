@@ -50,6 +50,19 @@
                 <div class="error">{{ $message }}</div>
             @enderror
 
+            <label>Mobile Hero Photo</label>
+            <input type="file" name="mobile_image" accept="image/*">
+
+            @error('mobile_image')
+                <div class="error">{{ $message }}</div>
+            @enderror
+
+            @if($slide->mobile_image)
+                <div style="margin-top:12px;">
+                    <img src="{{ asset('storage/' . $slide->mobile_image) }}" alt="{{ $slide->title }}" style="max-width:220px;border-radius:14px;border:1px solid rgba(255,255,255,.12);">
+                </div>
+            @endif
+
             <button class="save-btn" type="submit">Save Slide</button>
         </div>
 

@@ -18,11 +18,21 @@
             <label>Title</label>
             <input type="text" name="title" value="{{ old('title', $otherCategory->title) }}">
 
-            <label>Select Product</label>
+            <label>Desktop Product</label>
             <select name="product_id">
                 <option value="">— Select Product —</option>
                 @foreach($products as $product)
                     <option value="{{ $product->id }}" {{ (string) old('product_id', $otherCategory->product_id) === (string) $product->id ? 'selected' : '' }}>
+                        {{ $product->name }} — {{ $product->monthly_price ?: $product->price }}
+                    </option>
+                @endforeach
+            </select>
+
+            <label>📱 Mobile Product</label>
+            <select name="mobile_product_id">
+                <option value="">— Select Mobile Product —</option>
+                @foreach($products as $product)
+                    <option value="{{ $product->id }}" {{ (string) old('mobile_product_id', $otherCategory->mobile_product_id) === (string) $product->id ? 'selected' : '' }}>
                         {{ $product->name }} — {{ $product->monthly_price ?: $product->price }}
                     </option>
                 @endforeach

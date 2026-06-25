@@ -11,7 +11,7 @@ class AdminOtherCategoryController extends Controller
 {
     public function index()
     {
-        $categories = OtherCategory::with('product')
+        $categories = OtherCategory::with(['product', 'mobileProduct'])
             ->orderBy('sort_order')
             ->orderBy('id')
             ->get();
@@ -34,6 +34,7 @@ class AdminOtherCategoryController extends Controller
         $data = $request->validate([
             'title' => 'nullable|string|max:255',
             'product_id' => 'nullable|exists:products,id',
+            'mobile_product_id' => 'nullable|exists:products,id',
             'sort_order' => 'nullable|integer|min:0|max:999',
             'is_active' => 'nullable|boolean',
         ]);
@@ -41,6 +42,7 @@ class AdminOtherCategoryController extends Controller
         $otherCategory->update([
             'title' => $data['title'] ?? $otherCategory->title,
             'product_id' => $data['product_id'] ?? null,
+            'mobile_product_id' => $data['mobile_product_id'] ?? null,
             'sort_order' => $data['sort_order'] ?? 0,
             'is_active' => $request->has('is_active'),
         ]);

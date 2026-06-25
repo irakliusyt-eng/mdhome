@@ -10,6 +10,7 @@ class OtherCategory extends Model
         'key',
         'title',
         'product_id',
+        'mobile_product_id',
         'sort_order',
         'is_active',
     ];
@@ -21,5 +22,10 @@ class OtherCategory extends Model
     public function product()
     {
         return $this->belongsTo(Product::class);
+    }
+
+    public function mobileProduct()
+    {
+        return $this->belongsTo(Product::class, 'mobile_product_id');
     }
 }

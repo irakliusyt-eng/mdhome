@@ -46,28 +46,71 @@
             @endforeach
         </div>
 
-        <section class="xhero">
-            <div class="xisland">{{ __("messages.mobile_hero_installment") }}</div>
+        @php
+            $mobileHeroBgSlide = \App\Models\HomepageSlide::where('is_active', 1)
+                ->orderBy('sort_order')
+                ->orderBy('id')
+                ->first();
+
+            $mobileHeroProduct = null;
+
+            if ($mobileHeroBgSlide && $mobileHeroBgSlide->product_1_id) {
+                $mobileHeroProduct = \App\Models\Product::where('is_active', 1)
+                    ->where('id', $mobileHeroBgSlide->product_1_id)
+                    ->first();
+            }
+
+            $mobileHeroBg = $mobileHeroProduct && $mobileHeroProduct->image
+                ? (str_starts_with($mobileHeroProduct->image, 'http') ? $mobileHeroProduct->image : asset('storage/' . $mobileHeroProduct->image))
+                : 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90';
+
+            $mobileHeroLink = $mobileHeroProduct && $mobileHeroProduct->slug
+                ? '/product/' . $mobileHeroProduct->slug
+                : '/product/x6-pro';
+        @endphp
+
+        <section class="xhero" style="--xhero-bg:url('{{ $mobileHeroBg }}')">
             <div class="xhero-content">
-                <small>{{ __("messages.mobile_hero_kicker") }}</small>
-                <h1>{{ __("messages.mobile_hero_title") }}</h1>
-                <p>{{ __("messages.mobile_hero_text") }}</p>
-                <a href="/product/x6-pro">{{ __("messages.mobile_hero_btn") }}</a>
+                
+                
+                <a href="{{ route('products.index', ['category' => 'treadmills']) }}">სარბენი ბილიკების ნახვა</a>
             </div>
         </section>
 
-        <div class="xtitle">
+        <div class="xtitle" id="treadmills">
             <h2>{{ __("messages.mobile_popular_title") }}</h2>
             <a href="#treadmills">{{ __("messages.mobile_all") }}</a>
         </div>
 
         @php
-            $mobileProducts = \App\Models\Product::where('is_active', 1)
-                ->where('category_key', 'treadmills')
+            $mobileHeroSlide = \App\Models\HomepageSlide::where('is_active', 1)
                 ->orderBy('sort_order')
-                ->orderByDesc('id')
-                ->take(6)
-                ->get();
+                ->orderBy('id')
+                ->first();
+
+            $mobileSlideProductIds = $mobileHeroSlide
+                ? collect([
+                    $mobileHeroSlide->product_1_id,
+                    $mobileHeroSlide->product_2_id,
+                    $mobileHeroSlide->product_3_id,
+                    $mobileHeroSlide->product_4_id,
+                ])->filter()->values()->all()
+                : [];
+
+            $mobileProducts = count($mobileSlideProductIds)
+                ? \App\Models\Product::whereIn('id', $mobileSlideProductIds)
+                    ->where('is_active', 1)
+                    ->get()
+                    ->sortBy(function ($product) use ($mobileSlideProductIds) {
+                        return array_search($product->id, $mobileSlideProductIds);
+                    })
+                    ->values()
+                : \App\Models\Product::where('is_active', 1)
+                    ->where('category_key', 'treadmills')
+                    ->orderBy('sort_order')
+                    ->orderByDesc('id')
+                    ->take(6)
+                    ->get();
         @endphp
 
         <div class="xproducts">
@@ -260,6 +303,32 @@
             </div>
         </section>
 
+        @php
+            $mobileOtherCategories = \App\Models\OtherCategory::with(['product', 'mobileProduct'])
+                ->where('is_active', 1)
+                ->get()
+                ->keyBy('key');
+
+            $mobileCatData = function ($key, $fallbackImage, $fallbackLink) use ($mobileOtherCategories) {
+                $category = $mobileOtherCategories->get($key);
+                $product = $category ? ($category->mobileProduct ?: $category->product) : null;
+
+                $image = $product && $product->image
+                    ? (str_starts_with($product->image, 'http') ? $product->image : asset('storage/' . $product->image))
+                    : $fallbackImage;
+
+                $link = $product && $product->slug
+                    ? '/product/' . $product->slug
+                    : $fallbackLink;
+
+                return ['image' => $image, 'link' => $link];
+            };
+
+            $mobileMassageCat = $mobileCatData('massage', 'https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=90', '#massage');
+            $mobileBilliardCat = $mobileCatData('billiard', 'https://images.unsplash.com/photo-1601645191163-3fc0d5d64e35?auto=format&fit=crop&w=1200&q=90', '#billiard');
+            $mobileBasketballCat = $mobileCatData('basketball', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=90', '#basketball');
+        @endphp
+
         <section class="xpremium-cats" id="other">
             <div class="xcat-head">
                 <small>{{ __("messages.mobile_collection_kicker") }}</small>
@@ -268,21 +337,21 @@
             </div>
 
             <div class="xcat-grid">
-                <a href="#massage" class="xcat-card xcat-massage">
+                <a href="{{ $mobileMassageCat['link'] }}" class="xcat-card xcat-massage" style="--cat-img:url('{{ $mobileMassageCat['image'] }}')">
                     <span>{{ __("messages.mobile_collection_massage_kicker") }}</span>
                     <h3>{{ __("messages.other_massage_title") }}</h3>
                     <p>{{ __("messages.mobile_collection_massage_text") }}</p>
                     <b>{{ __("messages.mobile_collection_view") }}</b>
                 </a>
 
-                <a href="#billiard" class="xcat-card xcat-game">
+                <a href="{{ $mobileBilliardCat['link'] }}" class="xcat-card xcat-game" style="--cat-img:url('{{ $mobileBilliardCat['image'] }}')">
                     <span>{{ __("messages.mobile_collection_game_kicker") }}</span>
                     <h3>{{ __("messages.other_billiard_title") }}</h3>
                     <p>{{ __("messages.mobile_collection_billiard_text") }}</p>
                     <b>{{ __("messages.mobile_collection_view") }}</b>
                 </a>
 
-                <a href="#basketball" class="xcat-card xcat-sport">
+                <a href="{{ $mobileBasketballCat['link'] }}" class="xcat-card xcat-sport" style="--cat-img:url('{{ $mobileBasketballCat['image'] }}')">
                     <span>{{ __("messages.mobile_collection_sport_kicker") }}</span>
                     <h3>{{ __("messages.other_basketball_title") }}</h3>
                     <p>{{ __("messages.mobile_collection_basketball_text") }}</p>
@@ -363,7 +432,7 @@
     .xstory img{width:72px;height:72px;border-radius:50%;object-fit:cover;padding:3px;background:linear-gradient(#02070b,#02070b) padding-box,linear-gradient(135deg,#fff,#00d4ff,#0066ff) border-box;border:2px solid transparent}
     .xstory span{display:block;margin-top:7px;font-size:11px;font-weight:900;color:rgba(255,255,255,.7)}
 
-    .xhero{min-height:500px;border-radius:42px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.96)),url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90') center/cover;border:1px solid rgba(0,212,255,.18);box-shadow:0 40px 110px rgba(0,0,0,.6)}
+    .xhero{min-height:500px;border-radius:42px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.96)),var(--xhero-bg) center/cover;border:1px solid rgba(0,212,255,.18);box-shadow:0 40px 110px rgba(0,0,0,.6)}
     .xisland{width:max-content;margin:0 auto;padding:10px 16px;border-radius:999px;background:rgba(0,212,255,.13);border:1px solid rgba(0,212,255,.22);font-size:12px;font-weight:900}
     .xhero-content small{display:inline-flex;padding:9px 13px;border-radius:999px;background:rgba(0,212,255,.13);font-size:11px;font-weight:900;margin-bottom:14px}
     .xhero h1{font-size:44px;line-height:.9;letter-spacing:-2.4px;margin:0;color:#fff}
@@ -376,9 +445,9 @@
 
     .xproducts{display:flex;gap:14px;overflow-x:auto;margin:0 -16px 28px;padding:0 16px 8px;scroll-snap-type:x mandatory}
     .xproduct{min-width:84%;height:285px;border-radius:36px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.94)),var(--img) center/cover;color:#fff;text-decoration:none;border:1px solid rgba(0,212,255,.16);scroll-snap-align:center}
-    .xproduct small{width:max-content;padding:8px 12px;border-radius:999px;background:rgba(0,212,255,.13);font-size:11px;font-weight:900}
-    .xproduct h3{font-size:34px;margin:0 0 8px;letter-spacing:-1.5px}
-    .xproduct b{font-size:22px}
+    .xproduct small{width:max-content;padding:8px 13px;border-radius:999px;background:rgba(0,212,255,.16);border:1px solid rgba(0,212,255,.22);backdrop-filter:blur(12px);font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#eafbff}
+    .xproduct h3{max-width:92%;font-size:26px;line-height:1.08;margin:0 0 10px;letter-spacing:-.8px;text-shadow:0 8px 26px rgba(0,0,0,.55)}
+    .xproduct b{display:inline-flex;width:max-content;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(12px);font-size:17px;font-weight:900;color:#fff}
     .xproduct-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:13px}
     .xproduct-actions span,.xproduct-actions em{height:42px;border-radius:999px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;font-style:normal}
     .xproduct-actions span{background:#fff;color:#061018}
@@ -475,9 +544,9 @@
     .xcat-card h3{font-size:30px;margin:0 0 5px;letter-spacing:-1px}
     .xcat-card p{margin:0 0 12px;color:rgba(255,255,255,.68);font-size:13px}
     .xcat-card b{width:max-content;padding:10px 14px;border-radius:999px;background:#fff;color:#061018;font-size:12px;font-weight:950}
-    .xcat-massage{background:linear-gradient(135deg,rgba(142,36,170,.30),rgba(0,0,0,.10)),url('https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=1200&q=90') center/cover}
-    .xcat-game{background:linear-gradient(135deg,rgba(0,212,255,.24),rgba(0,0,0,.10)),url('https://images.unsplash.com/photo-1601645191163-3fc0d5d64e35?auto=format&fit=crop&w=1200&q=90') center/cover}
-    .xcat-sport{background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(0,0,0,.10)),url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1200&q=90') center/cover}
+    .xcat-massage{background:linear-gradient(135deg,rgba(142,36,170,.30),rgba(0,0,0,.10)),var(--cat-img) center/cover}
+    .xcat-game{background:linear-gradient(135deg,rgba(0,212,255,.24),rgba(0,0,0,.10)),var(--cat-img) center/cover}
+    .xcat-sport{background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(0,0,0,.10)),var(--cat-img) center/cover}
 
 
     .md-workout-tracker{margin:26px 0 0;border-radius:38px;padding:22px;background:linear-gradient(145deg,rgba(34,197,94,.12),rgba(0,212,255,.055));border:1px solid rgba(34,197,94,.20);box-shadow:0 28px 80px rgba(0,0,0,.35)}

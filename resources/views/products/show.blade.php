@@ -666,18 +666,18 @@ h1{
     <div class="gallery">
         <div class="thumbs">
             <div class="thumb">
-                <img src="{{ $product['image'] }}" alt="" onclick="document.getElementById('mainProductImage').src=this.src">
+                <img loading="lazy" decoding="async" src="{{ $product['image'] }}" alt="" onclick="document.getElementById('mainProductImage').src=this.src">
             </div>
 
             @foreach(($product['gallery'] ?? []) as $galleryImage)
                 <div class="thumb">
-                    <img src="{{ $galleryImage }}" alt="" onclick="document.getElementById('mainProductImage').src=this.src">
+                    <img loading="lazy" decoding="async" src="{{ $galleryImage }}" alt="" onclick="document.getElementById('mainProductImage').src=this.src">
                 </div>
             @endforeach
         </div>
 
         <div class="mainpic">
-            <img id="mainProductImage" src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
+            <img loading="lazy" decoding="async" id="mainProductImage" src="{{ $product['image'] }}" alt="{{ $product['name'] }}">
             <div class="pic-badges">
                 <div class="pic-badge">უფასო მიტანა</div>
                 <div class="pic-badge">2 წელი გარანტია</div>
@@ -839,7 +839,7 @@ h1{
 
     <div class="products">
         <div class="card">
-            <div class="cardpic"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt=""></div>
+            <div class="cardpic"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
                 <h3>MDSHOP X3 Home</h3>
                 <div class="cardprice">69₾ <small>/ თვეში</small></div>
@@ -848,7 +848,7 @@ h1{
         </div>
 
         <div class="card">
-            <div class="cardpic"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt=""></div>
+            <div class="cardpic"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
                 <h3>MDSHOP M1</h3>
                 <div class="cardprice">59₾ <small>/ თვეში</small></div>
@@ -857,7 +857,7 @@ h1{
         </div>
 
         <div class="card">
-            <div class="cardpic"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80" alt=""></div>
+            <div class="cardpic"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
                 <h3>MDSHOP X8 Elite</h3>
                 <div class="cardprice">89₾ <small>/ თვეში</small></div>
@@ -866,7 +866,7 @@ h1{
         </div>
 
         <div class="card">
-            <div class="cardpic"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80" alt=""></div>
+            <div class="cardpic"><img loading="lazy" decoding="async" src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
                 <h3>MDSHOP X5</h3>
                 <div class="cardprice">72₾ <small>/ თვეში</small></div>
