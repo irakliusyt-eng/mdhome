@@ -3016,25 +3016,36 @@ html.md-lang-changing body{
                         <span>{{ __("messages.slide1_installment_period") }}</span>
                     </div>
 
-                    <a class="cs-orbit-card one" href="/product/x6-pro">
-                        <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=600&q=85" alt="X6 Pro">
-                        <div><b>X6 Pro</b><span>79₾/{{ __("messages.month_short") }}</span></div>
-                    </a>
+                    @php
+                        $treadmillSlide = \App\Models\HomepageSlide::with(['product1','product2','product3','product4'])
+                            ->where('key', 'slide_treadmill')
+                            ->where('is_active', 1)
+                            ->first();
 
-                    <a class="cs-orbit-card two" href="/product/x3-home">
-                        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=85" alt="X3 Home">
-                        <div><b>X3 Home</b><span>69₾/{{ __("messages.month_short") }}</span></div>
-                    </a>
+                        $orbitProducts = [
+                            ['class' => 'one', 'product' => $treadmillSlide?->product1, 'fallback_slug' => 'x6-pro', 'fallback_name' => 'X6 Pro', 'fallback_price' => '79₾', 'fallback_img' => 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=600&q=85'],
+                            ['class' => 'two', 'product' => $treadmillSlide?->product2, 'fallback_slug' => 'x3-home', 'fallback_name' => 'X3 Home', 'fallback_price' => '69₾', 'fallback_img' => 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=600&q=85'],
+                            ['class' => 'three', 'product' => $treadmillSlide?->product3, 'fallback_slug' => 'm1', 'fallback_name' => 'M1', 'fallback_price' => '59₾', 'fallback_img' => 'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=85'],
+                            ['class' => 'four', 'product' => $treadmillSlide?->product4, 'fallback_slug' => 'x8-elite', 'fallback_name' => 'X8 Elite', 'fallback_price' => '89₾', 'fallback_img' => 'https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=600&q=85'],
+                        ];
+                    @endphp
 
-                    <a class="cs-orbit-card three" href="/product/m1">
-                        <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=600&q=85" alt="M1">
-                        <div><b>M1</b><span>59₾/{{ __("messages.month_short") }}</span></div>
-                    </a>
+                    @foreach($orbitProducts as $orbitItem)
+                        @php
+                            $orbitProduct = $orbitItem['product'];
+                            $orbitName = $orbitProduct?->name ?: $orbitItem['fallback_name'];
+                            $orbitSlug = $orbitProduct?->slug ?: $orbitItem['fallback_slug'];
+                            $orbitPrice = $orbitProduct?->monthly_price ?: $orbitItem['fallback_price'];
+                            $orbitImage = $orbitProduct?->image
+                                ? (str_starts_with($orbitProduct->image, 'http') ? $orbitProduct->image : asset('storage/' . $orbitProduct->image))
+                                : $orbitItem['fallback_img'];
+                        @endphp
 
-                    <a class="cs-orbit-card four" href="/product/x8-elite">
-                        <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=600&q=85" alt="X8 Elite">
-                        <div><b>X8 Elite</b><span>89₾/{{ __("messages.month_short") }}</span></div>
-                    </a>
+                        <a class="cs-orbit-card {{ $orbitItem['class'] }}" href="/product/{{ $orbitSlug }}">
+                            <img src="{{ $orbitImage }}" alt="{{ $orbitName }}">
+                            <div><b>{{ $orbitName }}</b><span>{{ $orbitPrice }}/{{ __("messages.month_short") }}</span></div>
+                        </a>
+                    @endforeach
                 </div>
             </div>
 
@@ -3056,8 +3067,20 @@ html.md-lang-changing body{
                         <span>{{ __("messages.slide2_installment") }}</span>
                     </div>
 
+                    @php
+                        $massageSlide = \App\Models\HomepageSlide::with('product1')
+                            ->where('key', 'slide_massage')
+                            ->where('is_active', 1)
+                            ->first();
+
+                        $massageProduct = $massageSlide?->product1;
+                        $massageImage = $massageProduct?->image
+                            ? (str_starts_with($massageProduct->image, 'http') ? $massageProduct->image : asset('storage/' . $massageProduct->image))
+                            : 'https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=900&q=85';
+                    @endphp
+
                     <div class="massage-chair">
-                        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=900&q=85" alt="Massage Chair">
+                        <img src="{{ $massageImage }}" alt="{{ $massageProduct?->name ?: 'Massage Chair' }}">
                     </div>
 
                     <div class="massage-floating f1"><b>Zero Gravity</b><span>{{ __("messages.slide2_float1") }}</span></div>
@@ -3085,12 +3108,30 @@ html.md-lang-changing body{
                         <span>{{ __("messages.slide3_card1_text") }}</span>
                     </div>
 
+                    @php
+                        $gameSlide = \App\Models\HomepageSlide::with(['product1','product2'])
+                            ->where('key', 'slide_gameroom')
+                            ->where('is_active', 1)
+                            ->first();
+
+                        $gameProduct1 = $gameSlide?->product1;
+                        $gameProduct2 = $gameSlide?->product2;
+
+                        $gameImage1 = $gameProduct1?->image
+                            ? (str_starts_with($gameProduct1->image, 'http') ? $gameProduct1->image : asset('storage/' . $gameProduct1->image))
+                            : 'https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=900&q=85';
+
+                        $gameImage2 = $gameProduct2?->image
+                            ? (str_starts_with($gameProduct2->image, 'http') ? $gameProduct2->image : asset('storage/' . $gameProduct2->image))
+                            : 'https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?auto=format&fit=crop&w=900&q=85';
+                    @endphp
+
                     <div class="game-main">
-                        <img src="https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=900&q=85" alt="მაგიდის ტენისი">
+                        <img src="{{ $gameImage1 }}" alt="{{ $gameProduct1?->name ?: 'მაგიდის ტენისი' }}">
                     </div>
 
                     <div class="game-side">
-                        <img src="https://images.unsplash.com/photo-1609710228159-0fa9bd7c0827?auto=format&fit=crop&w=900&q=85" alt="ბილიარდის მაგიდა">
+                        <img src="{{ $gameImage2 }}" alt="{{ $gameProduct2?->name ?: 'ბილიარდის მაგიდა' }}">
                     </div>
 
                     <div class="game-card billiard">
@@ -3359,45 +3400,64 @@ document.addEventListener("DOMContentLoaded", function(){
 </div>
 </div>
 
+@php
+    $popularCategories = \App\Models\PopularCategory::with('product')
+        ->where('is_active', 1)
+        ->orderBy('sort_order')
+        ->orderBy('id')
+        ->get()
+        ->keyBy('key');
+
+    $popularCategoryImage = function ($key, $fallback) use ($popularCategories) {
+        $product = $popularCategories->get($key)?->product;
+
+        if ($product && $product->image) {
+            return str_starts_with($product->image, 'http')
+                ? $product->image
+                : asset('storage/' . $product->image);
+        }
+
+        return $fallback;
+    };
+@endphp
+
 <div class="category-grid">
 <div class="cat-main">
 <h2>{{ __("messages.premium_cat_main_title") }}</h2>
 <p>{{ __("messages.premium_cat_main_text") }}</p>
 </div>
 
-<div class="cat">
-<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=90')"></div>
+<a class="cat" href="{{ optional($popularCategories->get('massage')?->product)->slug ? '/product/' . $popularCategories->get('massage')->product->slug : route('category.massage') }}">
+<div class="cat-img" style="background-image:url('{{ $popularCategoryImage('massage', 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=90') }}')"></div>
 <div class="cat-body"><h3>{{ __("messages.premium_cat_massage_title") }}</h3><p>{{ __("messages.premium_cat_massage_text") }}</p></div>
-</div>
+</a>
 
-<div class="cat">
-<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=600&q=90')"></div>
+<a class="cat" href="{{ optional($popularCategories->get('tennis')?->product)->slug ? '/product/' . $popularCategories->get('tennis')->product->slug : route('products.index', ['category' => 'tennis']) }}">
+<div class="cat-img" style="background-image:url('{{ $popularCategoryImage('tennis', 'https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=600&q=90') }}')"></div>
 <div class="cat-body"><h3>{{ __("messages.premium_cat_tennis_title") }}</h3><p>{{ __("messages.premium_cat_tennis_text") }}</p></div>
-</div>
+</a>
 
-<div class="cat">
-<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=600&q=90')"></div>
+<a class="cat" href="{{ optional($popularCategories->get('billiard')?->product)->slug ? '/product/' . $popularCategories->get('billiard')->product->slug : route('products.index', ['category' => 'billiard']) }}">
+<div class="cat-img" style="background-image:url('{{ $popularCategoryImage('billiard', 'https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=600&q=90') }}')"></div>
 <div class="cat-body"><h3>{{ __("messages.premium_cat_billiard_title") }}</h3><p>{{ __("messages.premium_cat_billiard_text") }}</p></div>
-</div>
+</a>
 
-<div class="cat">
-<div class="cat-img" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=90')"></div>
+<a class="cat" href="{{ optional($popularCategories->get('basketball')?->product)->slug ? '/product/' . $popularCategories->get('basketball')->product->slug : route('products.index', ['category' => 'basketball']) }}">
+<div class="cat-img" style="background-image:url('{{ $popularCategoryImage('basketball', 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=600&q=90') }}')"></div>
 <div class="cat-body"><h3>{{ __("messages.premium_cat_basketball_title") }}</h3><p>{{ __("messages.premium_cat_basketball_text") }}</p></div>
-</div>
+</a>
 </div>
 </div>
 </section>
 
 @php
-    $treadmillProducts = \App\Models\Product::where('is_active', 1)
-        ->where(function($q){
-            $q->where('category_key', 'treadmills')
-              ->orWhereNull('category_key');
-        })
+    $treadmillProducts = \App\Models\FeaturedProduct::with('product')
+        ->where('is_active', 1)
         ->orderBy('sort_order')
-        ->orderByDesc('id')
-        ->take(6)
-        ->get();
+        ->orderBy('id')
+        ->get()
+        ->pluck('product')
+        ->filter();
 @endphp
 
 <section class="section tread-section" id="treadmills">
@@ -3831,22 +3891,60 @@ document.addEventListener('DOMContentLoaded',function(){
 </div>
 </div>
 
+@php
+    $otherCategories = \App\Models\OtherCategory::with('product')
+        ->where('is_active', 1)
+        ->orderBy('sort_order')
+        ->orderBy('id')
+        ->get()
+        ->keyBy('key');
+
+    $otherData = [
+        'massage' => [
+            'title' => __("messages.other_massage_title"),
+            'text' => __("messages.other_massage_text"),
+            'fallback' => 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=90',
+            'url' => route('category.massage'),
+        ],
+        'tennis' => [
+            'title' => __("messages.other_tennis_title"),
+            'text' => __("messages.other_tennis_text"),
+            'fallback' => 'https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=800&q=90',
+            'url' => route('products.index', ['category' => 'tennis']),
+        ],
+        'billiard' => [
+            'title' => __("messages.other_billiard_title"),
+            'text' => __("messages.other_billiard_text"),
+            'fallback' => 'https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=800&q=90',
+            'url' => route('products.index', ['category' => 'billiard']),
+        ],
+        'basketball' => [
+            'title' => __("messages.other_basketball_title"),
+            'text' => __("messages.other_basketball_text"),
+            'fallback' => 'https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=90',
+            'url' => route('products.index', ['category' => 'basketball']),
+        ],
+    ];
+@endphp
+
 <div class="other-grid">
-<div class="other" style="background-image:url('https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=800&q=90')">
-<h3>{{ __("messages.other_massage_title") }}</h3><p>{{ __("messages.other_massage_text") }}</p><a href="{{ route('category.massage') }}" class="btn btn-red">{{ __("messages.other_view") }}</a>
-</div>
+@foreach($otherData as $key => $data)
+    @php
+        $selectedProduct = $otherCategories->get($key)?->product;
 
-<div class="other" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=800&q=90')">
-<h3>{{ __("messages.other_tennis_title") }}</h3><p>{{ __("messages.other_tennis_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
-</div>
+        $otherImage = $selectedProduct?->image
+            ? (str_starts_with($selectedProduct->image, 'http') ? $selectedProduct->image : asset('storage/' . $selectedProduct->image))
+            : $data['fallback'];
 
-<div class="other" style="background-image:url('https://images.unsplash.com/photo-1533236897111-3e94666b2edf?auto=format&fit=crop&w=800&q=90')">
-<h3>{{ __("messages.other_billiard_title") }}</h3><p>{{ __("messages.other_billiard_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
-</div>
+        $otherUrl = $selectedProduct?->slug ? '/product/' . $selectedProduct->slug : $data['url'];
+    @endphp
 
-<div class="other" style="background-image:url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=90')">
-<h3>{{ __("messages.other_basketball_title") }}</h3><p>{{ __("messages.other_basketball_text") }}</p><a class="btn btn-red">{{ __("messages.other_view") }}</a>
-</div>
+    <div class="other" style="background-image:url('{{ $otherImage }}')">
+        <h3>{{ $data['title'] }}</h3>
+        <p>{{ $data['text'] }}</p>
+        <a href="{{ $otherUrl }}" class="btn btn-red">{{ __("messages.other_view") }}</a>
+    </div>
+@endforeach
 </div>
 </div>
 </section>
@@ -4416,3 +4514,21 @@ document.addEventListener("DOMContentLoaded", function(){
 
 }
 </style>
+
+<style>
+/* Hide product names only on first orbit slider cards */
+.slide-treadmill .cs-orbit-card div b{
+    display:none!important;
+}
+.slide-treadmill .cs-orbit-card div{
+    justify-content:center!important;
+}
+</style>
+
+<style>
+/* First slider - hide monthly labels under orbit images */
+.slide-treadmill .cs-orbit-card span{
+    display:none!important;
+}
+</style>
+

@@ -135,6 +135,10 @@
         <nav class="nav">
             <a href="{{ route('mdadmin.dashboard') }}">Dashboard <span>→</span></a>
             <a href="{{ route('mdadmin.products.index') }}">Products <span>→</span></a>
+            <a href="{{ route('mdadmin.homepage-slides.index') }}">Homepage Slides <span>→</span></a>
+            <a href="{{ route('mdadmin.popular-categories.index') }}">Popular Categories <span>→</span></a>
+            <a href="{{ route('mdadmin.featured-products.index') }}">Featured Products <span>→</span></a>
+            <a href="{{ route('mdadmin.other-categories.index') }}">Other Categories <span>→</span></a>
             <a href="{{ route('mdadmin.orders.index') }}">Orders <span>→</span></a>
             <a href="{{ route('mdadmin.news.index') }}">News <span>→</span></a>
 <a href="{{ route('mdadmin.landings.index') }}">Landings <span>→</span></a>

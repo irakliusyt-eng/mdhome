@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class HomepageSlide extends Model
+{
+    protected $fillable = [
+        'key',
+        'title',
+        'image',
+        'product_1_id',
+        'product_2_id',
+        'product_3_id',
+        'product_4_id',
+        'sort_order',
+        'is_active',
+    ];
+
+    protected $casts = [
+        'is_active' => 'boolean',
+    ];
+
+    public function product1()
+    {
+        return $this->belongsTo(Product::class, 'product_1_id');
+    }
+
+    public function product2()
+    {
+        return $this->belongsTo(Product::class, 'product_2_id');
+    }
+
+    public function product3()
+    {
+        return $this->belongsTo(Product::class, 'product_3_id');
+    }
+
+    public function product4()
+    {
+        return $this->belongsTo(Product::class, 'product_4_id');
+    }
+}

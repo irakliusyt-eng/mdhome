@@ -11,6 +11,10 @@ use App\Http\Controllers\Admin\AdminStoryController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminLandingController;
 use App\Http\Controllers\Admin\AdminOrderController;
+use App\Http\Controllers\Admin\AdminHomepageSlideController;
+use App\Http\Controllers\Admin\AdminPopularCategoryController;
+use App\Http\Controllers\Admin\AdminFeaturedProductController;
+use App\Http\Controllers\Admin\AdminOtherCategoryController;
 
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
@@ -21,6 +25,22 @@ Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
 
     Route::middleware('mdadmin.auth')->group(function () {
         Route::get('/', [MdAdminController::class, 'dashboard'])->name('dashboard');
+
+        Route::get('/other-categories', [AdminOtherCategoryController::class, 'index'])->name('other-categories.index');
+        Route::get('/other-categories/{otherCategory}/edit', [AdminOtherCategoryController::class, 'edit'])->name('other-categories.edit');
+        Route::put('/other-categories/{otherCategory}', [AdminOtherCategoryController::class, 'update'])->name('other-categories.update');
+
+        Route::get('/featured-products', [AdminFeaturedProductController::class, 'index'])->name('featured-products.index');
+        Route::get('/featured-products/{featuredProduct}/edit', [AdminFeaturedProductController::class, 'edit'])->name('featured-products.edit');
+        Route::put('/featured-products/{featuredProduct}', [AdminFeaturedProductController::class, 'update'])->name('featured-products.update');
+
+        Route::get('/popular-categories', [AdminPopularCategoryController::class, 'index'])->name('popular-categories.index');
+        Route::get('/popular-categories/{popularCategory}/edit', [AdminPopularCategoryController::class, 'edit'])->name('popular-categories.edit');
+        Route::put('/popular-categories/{popularCategory}', [AdminPopularCategoryController::class, 'update'])->name('popular-categories.update');
+
+        Route::get('/homepage-slides', [AdminHomepageSlideController::class, 'index'])->name('homepage-slides.index');
+        Route::get('/homepage-slides/{slide}/edit', [AdminHomepageSlideController::class, 'edit'])->name('homepage-slides.edit');
+        Route::put('/homepage-slides/{slide}', [AdminHomepageSlideController::class, 'update'])->name('homepage-slides.update');
 
         Route::get('/orders', [AdminOrderController::class, 'index'])->name('orders.index');
         Route::get('/orders/{order}/edit', [AdminOrderController::class, 'edit'])->name('orders.edit');
