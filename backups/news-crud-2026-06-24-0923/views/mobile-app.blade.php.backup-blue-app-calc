@@ -1,0 +1,423 @@
+<div class="xapp">
+    <div class="xapp-shell">
+
+        <div class="xapp-header">
+            <div>
+                <span>PREMIUM FITNESS STORE</span>
+                <strong>MD<span>SHOP</span></strong>
+            </div>
+            <a href="#contact">კონტაქტი</a>
+        </div>
+
+        <div class="xapp-stories">
+            <button class="xstory" data-title="X6 Pro" data-price="79₾ / თვეში" data-img="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90" data-link="/product/x6-pro">
+                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=300&q=85">
+                <span>X6 Pro</span>
+            </button>
+
+            <button class="xstory" data-title="X3 Home" data-price="69₾ / თვეში" data-img="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90" data-link="/product/x3-home">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=300&q=85">
+                <span>X3 Home</span>
+            </button>
+
+            <button class="xstory" data-title="M1 Compact" data-price="59₾ / თვეში" data-img="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=90" data-link="/product/m1">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=300&q=85">
+                <span>M1</span>
+            </button>
+
+            <button class="xstory" data-title="Massage Chair" data-price="განვადებით" data-img="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=1200&q=90" data-link="#other">
+                <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?auto=format&fit=crop&w=300&q=85">
+                <span>Massage</span>
+            </button>
+        </div>
+
+        <section class="xhero">
+            <div class="xhero-bg"></div>
+            <div class="xisland">განვადება 79₾-დან თვეში</div>
+            <div class="xhero-content">
+                <small>HOME FITNESS COLLECTION</small>
+                <h1>შენი პრემიუმ დარბაზი სახლში</h1>
+                <p>სარბენი ბილიკები, მასაჟორები და game room პროდუქტები პრემიუმ განვადებით.</p>
+                <a href="/product/x6-pro">X6 Pro-ის ნახვა</a>
+            </div>
+        </section>
+
+        <div class="xmetrics">
+            <div><b>79₾</b><span>თვეში</span></div>
+            <div><b>24</b><span>თვემდე</span></div>
+            <div><b>3</b><span>ბანკი</span></div>
+        </div>
+
+        <div class="xtitle">
+            <h2>პოპულარული მოდელები</h2>
+            <a href="#treadmills">ყველა</a>
+        </div>
+
+        <div class="xproducts">
+            <a href="/product/x6-pro" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90')">
+                <small>BESTSELLER</small>
+                <div><h3>X6 Pro</h3><b>79₾ / თვეში</b></div>
+            </a>
+
+            <a href="/product/x3-home" class="xproduct" style="--img:url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=90')">
+                <small>HOME SERIES</small>
+                <div><h3>X3 Home</h3><b>69₾ / თვეში</b></div>
+            </a>
+        </div>
+
+        <section class="xfinance" id="xfinance">
+            <small>PREMIUM INSTALLMENT</small>
+            <h2>იყიდე დღეს, გადაიხადე მარტივად</h2>
+            <div><span>TBC</span><span>BOG</span><span>Credo</span></div>
+            <a href="#installment">განვადების დათვლა</a>
+        </section>
+
+    </div>
+    
+<nav class="xapp-nav">
+    <a href="#" class="active">
+        <i><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5"></path><path d="M5.5 10.5V20h13v-9.5"></path></svg></i>
+        <span>მთავარი</span>
+    </a>
+    <a href="#treadmills">
+        <i><svg viewBox="0 0 24 24"><path d="M7 7h10l1 13H6L7 7z"></path><path d="M9 7a3 3 0 0 1 6 0"></path></svg></i>
+        <span>პროდუქტები</span>
+    </a>
+    <a href="#installment">
+        <i><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"></rect><path d="M3 10h18"></path></svg></i>
+        <span>განვადება</span>
+    </a>
+    <a href="#contact">
+        <i><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg></i>
+        <span>კონტაქტი</span>
+    </a>
+</nav>
+
+
+    <div class="xstory-modal" id="xStoryModal">
+        <div class="xstory-phone">
+            <div class="xprogress"><span></span></div>
+            <button class="xclose" type="button">×</button>
+            <button class="xprev" type="button"></button>
+            <button class="xnext" type="button"></button>
+            <img id="xStoryImg" src="">
+            <div class="xstory-info">
+                <h3 id="xStoryTitle"></h3>
+                <p id="xStoryPrice"></p>
+                <a id="xStoryLink" href="#">პროდუქტის ნახვა</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.xapp{display:none}
+
+@media(max-width:768px){
+    body{background:#050507!important;overflow-x:hidden!important}
+    body > header, body > section, body > footer{display:none!important}
+
+    .xapp{
+        display:block!important;
+        min-height:100vh;
+        color:#fff;
+        font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;
+        background:radial-gradient(circle at 20% -10%,rgba(255,255,255,.12),transparent 32%),linear-gradient(180deg,#0b0b10,#030304);
+    }
+
+    .xapp-shell{padding:16px 16px 124px}
+
+    .xapp-header{
+        position:sticky;top:0;z-index:1000;
+        display:flex;align-items:center;justify-content:space-between;
+        padding:10px 0 14px;
+        background:rgba(5,5,7,.78);
+        backdrop-filter:blur(26px);
+    }
+    .xapp-header span{display:block;color:#777;font-size:10px;font-weight:900;letter-spacing:.8px}
+    .xapp-header strong{font-size:27px;letter-spacing:-1.3px}
+    .xapp-header strong span{display:inline;color:#aaa}
+    .xapp-header a{background:#fff;color:#111;padding:11px 15px;border-radius:999px;font-size:12px;font-weight:900}
+
+    .xapp-stories{
+        display:flex;gap:14px;overflow-x:auto;
+        padding:4px 0 18px;
+        scrollbar-width:none;
+    }
+    .xapp-stories::-webkit-scrollbar,.xproducts::-webkit-scrollbar{display:none}
+
+    .xstory{
+        min-width:76px;background:none;border:0;color:#fff;text-align:center;padding:0;
+    }
+    .xstory img{
+        width:72px;height:72px;border-radius:50%;object-fit:cover;
+        padding:3px;background:#050507;
+        border:2px solid rgba(255,255,255,.72);
+        box-shadow:0 15px 35px rgba(0,0,0,.45);
+    }
+    .xstory span{display:block;margin-top:7px;font-size:11px;font-weight:900;color:rgba(255,255,255,.72)}
+
+    .xhero{
+        position:relative;min-height:510px;border-radius:42px;overflow:hidden;
+        border:1px solid rgba(255,255,255,.13);
+        box-shadow:0 40px 110px rgba(0,0,0,.56);
+        display:flex;flex-direction:column;justify-content:space-between;
+        padding:20px;
+    }
+    .xhero-bg{
+        position:absolute;inset:0;
+        background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.18),rgba(0,0,0,.96)),url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=90') center/cover;
+    }
+    .xisland{
+        position:relative;z-index:2;width:max-content;margin:0 auto;
+        padding:10px 16px;border-radius:999px;
+        background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.13);
+        font-size:12px;font-weight:900;color:rgba(255,255,255,.84);
+    }
+    .xhero-content{position:relative;z-index:2}
+    .xhero-content small{display:inline-flex;padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.12);font-size:11px;font-weight:900;margin-bottom:14px}
+    .xhero h1{font-size:44px;line-height:.9;letter-spacing:-2.4px;margin:0;color:#fff}
+    .xhero p{color:rgba(255,255,255,.72);line-height:1.55;font-size:15px;margin:16px 0 20px}
+    .xhero a,.xfinance a,.xapp-cta{
+        height:56px;border-radius:999px;background:#fff;color:#080808;
+        display:flex;align-items:center;justify-content:center;
+        font-weight:900;text-decoration:none;
+    }
+
+    .xmetrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 26px}
+    .xmetrics div{border-radius:25px;padding:15px 12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1)}
+    .xmetrics b{display:block;font-size:22px}
+    .xmetrics span{color:#888;font-size:11px;font-weight:900}
+
+    .xtitle{display:flex;align-items:end;justify-content:space-between;margin-bottom:14px}
+    .xtitle h2{margin:0;font-size:27px;letter-spacing:-1px}
+    .xtitle a{color:#aaa;font-size:12px;font-weight:900}
+
+    .xproducts{display:flex;gap:14px;overflow-x:auto;margin:0 -16px 28px;padding:0 16px 8px}
+    .xproduct{
+        min-width:84%;height:280px;border-radius:36px;padding:18px;
+        display:flex;flex-direction:column;justify-content:space-between;
+        background:linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.94)),var(--img) center/cover;
+        color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.12);
+        box-shadow:0 28px 90px rgba(0,0,0,.42);
+    }
+    .xproduct small{width:max-content;padding:8px 12px;border-radius:999px;background:rgba(0,0,0,.45);font-size:11px;font-weight:900}
+    .xproduct h3{font-size:34px;margin:0 0 8px;letter-spacing:-1.5px}
+    .xproduct b{font-size:22px}
+
+    .xfinance{border-radius:38px;padding:22px;background:linear-gradient(135deg,#16161d,#08080c);border:1px solid rgba(255,255,255,.11)}
+    .xfinance small{color:#777;font-size:11px;font-weight:900}
+    .xfinance h2{font-size:33px;line-height:.98;letter-spacing:-1.7px;margin:10px 0 18px}
+    .xfinance div{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:18px}
+    .xfinance span{height:52px;border-radius:20px;background:rgba(255,255,255,.08);display:grid;place-items:center;font-weight:900}
+
+    .xapp-cta{position:fixed;left:16px;right:16px;bottom:88px;z-index:99999;box-shadow:0 20px 55px rgba(255,255,255,.15)}
+    .xapp-nav{
+        position:fixed;left:12px;right:12px;bottom:12px;height:68px;z-index:99999;
+        border-radius:28px;background:rgba(18,18,24,.88);border:1px solid rgba(255,255,255,.13);
+        backdrop-filter:blur(28px);display:flex;align-items:center;justify-content:space-around;
+    }
+    .xapp-nav a{color:#85858f;font-size:11px;font-weight:900;text-decoration:none}
+    .xapp-nav a.active{color:#fff}
+
+    .xstory-modal{position:fixed;inset:0;z-index:999999;background:#000;display:none}
+    .xstory-modal.show{display:block}
+    .xstory-phone{position:relative;width:100%;height:100%}
+    .xstory-phone img{width:100%;height:100%;object-fit:cover;filter:brightness(.72)}
+    .xprogress{position:absolute;top:14px;left:14px;right:14px;height:4px;background:rgba(255,255,255,.25);border-radius:999px;z-index:4;overflow:hidden}
+    .xprogress span{display:block;height:100%;width:0;background:#fff}
+    .xstory-modal.show .xprogress span{animation:xprog 6s linear forwards}
+    @keyframes xprog{to{width:100%}}
+    .xclose{position:absolute;top:25px;right:18px;z-index:5;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.3);color:#fff;font-size:28px}
+    .xprev,.xnext{position:absolute;top:70px;bottom:0;width:50%;z-index:4;border:0;background:transparent}
+    .xprev{left:0}.xnext{right:0}
+    .xstory-info{position:absolute;left:22px;right:22px;bottom:34px;z-index:5;color:#fff}
+    .xstory-info h3{font-size:38px;letter-spacing:-1.5px;margin:0 0 8px}
+    .xstory-info p{font-size:20px;font-weight:900;margin:0 0 18px}
+    .xstory-info a{height:54px;border-radius:999px;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;font-weight:900}
+}
+
+/* ===== PREMIUM POLISH FIX ===== */
+@media(max-width:768px){
+    .xapp{
+        background:
+            radial-gradient(circle at 15% -8%,rgba(255,255,255,.13),transparent 30%),
+            radial-gradient(circle at 88% 6%,rgba(255,23,68,.24),transparent 28%),
+            radial-gradient(circle at 16% 48%,rgba(0,170,255,.13),transparent 24%),
+            linear-gradient(180deg,#090910 0%,#050508 48%,#020203 100%) !important;
+    }
+
+    .xapp-shell{
+        padding-bottom:104px !important;
+    }
+
+    .xapp-header{
+        padding-top:16px !important;
+        padding-bottom:18px !important;
+    }
+
+    .xapp-header a{
+        background:rgba(255,255,255,.12) !important;
+        color:#fff !important;
+        border:1px solid rgba(255,255,255,.15) !important;
+        backdrop-filter:blur(20px);
+    }
+
+    .xapp-stories{
+        margin:0 -16px !important;
+        padding:4px 16px 20px !important;
+        gap:15px !important;
+        overflow-x:auto !important;
+        overflow-y:hidden !important;
+        -webkit-overflow-scrolling:touch !important;
+        scroll-snap-type:x proximity !important;
+        touch-action:pan-x !important;
+    }
+
+    .xstory{
+        flex:0 0 auto !important;
+        scroll-snap-align:start !important;
+    }
+
+    .xstory img{
+        background:
+            linear-gradient(#050507,#050507) padding-box,
+            linear-gradient(135deg,#fff,#ff1744,#ff8a00,#00d4ff) border-box !important;
+        border:2px solid transparent !important;
+        box-shadow:0 14px 36px rgba(255,23,68,.22),0 18px 42px rgba(0,0,0,.44) !important;
+    }
+
+    .xhero{
+        background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.015)) !important;
+    }
+
+    .xhero:after{
+        content:"";
+        position:absolute;
+        inset:auto 18px 18px 18px;
+        height:120px;
+        border-radius:34px;
+        background:linear-gradient(135deg,rgba(255,23,68,.22),rgba(0,212,255,.12));
+        filter:blur(34px);
+        opacity:.72;
+        pointer-events:none;
+    }
+
+    .xisland{
+        background:rgba(255,255,255,.12) !important;
+        backdrop-filter:blur(22px);
+    }
+
+    .xmetrics div,
+    .xfinance{
+        background:linear-gradient(145deg,rgba(255,255,255,.105),rgba(255,255,255,.035)) !important;
+        border-color:rgba(255,255,255,.12) !important;
+        box-shadow:0 22px 70px rgba(0,0,0,.28);
+    }
+
+    .xproduct{
+        position:relative;
+        overflow:hidden;
+    }
+
+    .xproduct:after{
+        content:"";
+        position:absolute;
+        inset:0;
+        background:radial-gradient(circle at 78% 18%,rgba(255,255,255,.18),transparent 25%);
+        pointer-events:none;
+    }
+
+    .xproduct small{
+        background:rgba(255,255,255,.13) !important;
+        border:1px solid rgba(255,255,255,.16);
+        backdrop-filter:blur(16px);
+    }
+
+    .xapp-nav{
+        bottom:8px !important;
+        height:74px !important;
+        border-radius:30px !important;
+        padding:6px 8px !important;
+        background:rgba(14,14,20,.82) !important;
+        box-shadow:0 22px 75px rgba(0,0,0,.58);
+    }
+
+    .xapp-nav a{
+        min-width:68px;
+        height:58px;
+        display:flex !important;
+        flex-direction:column;
+        align-items:center;
+        justify-content:center;
+        gap:5px;
+        border-radius:22px;
+        transition:.25s ease;
+    }
+
+    .xapp-nav a.active{
+        background:rgba(255,255,255,.10);
+        color:#fff !important;
+    }
+
+    .xapp-nav i{
+        width:22px;
+        height:22px;
+        display:grid;
+        place-items:center;
+    }
+
+    .xapp-nav svg{
+        width:21px;
+        height:21px;
+        fill:none;
+        stroke:currentColor;
+        stroke-width:2;
+        stroke-linecap:round;
+        stroke-linejoin:round;
+    }
+
+    .xapp-nav span{
+        font-size:10px;
+        font-weight:900;
+        line-height:1;
+    }
+}
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+    const stories = Array.from(document.querySelectorAll('.xstory'));
+    const modal = document.getElementById('xStoryModal');
+    if(!stories.length || !modal) return;
+
+    const img = document.getElementById('xStoryImg');
+    const title = document.getElementById('xStoryTitle');
+    const price = document.getElementById('xStoryPrice');
+    const link = document.getElementById('xStoryLink');
+    const progress = modal.querySelector('.xprogress span');
+    let current = 0;
+    let timer = null;
+
+    function openStory(i){
+        current = (i + stories.length) % stories.length;
+        const s = stories[current].dataset;
+        img.src = s.img;
+        title.textContent = s.title;
+        price.textContent = s.price;
+        link.href = s.link;
+        modal.classList.add('show');
+        progress.style.animation = 'none';
+        progress.offsetHeight;
+        progress.style.animation = '';
+        clearTimeout(timer);
+        timer = setTimeout(() => openStory(current + 1), 6000);
+    }
+
+    stories.forEach((btn,i)=>btn.addEventListener('click',()=>openStory(i)));
+    modal.querySelector('.xclose').addEventListener('click',()=>{modal.classList.remove('show');clearTimeout(timer)});
+    modal.querySelector('.xprev').addEventListener('click',()=>openStory(current - 1));
+    modal.querySelector('.xnext').addEventListener('click',()=>openStory(current + 1));
+});
+</script>

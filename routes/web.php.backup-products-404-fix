@@ -1,0 +1,207 @@
+<?php
+
+
+use App\Http\Controllers\Admin\MdAdminController;
+use App\Http\Controllers\Admin\AdminProductController;
+use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\AdminReviewController;
+use App\Http\Controllers\Admin\AdminStoryController;
+use App\Http\Controllers\Admin\AdminNewsController;
+
+Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
+    Route::get('/login', [AuthController::class, 'login'])->name('login');
+    Route::post('/login', [AuthController::class, 'attempt'])->name('login.attempt');
+    Route::get('/logout', [AuthController::class, 'logout'])->name('logout');
+
+    Route::middleware('mdadmin.auth')->group(function () {
+        Route::get('/', [MdAdminController::class, 'dashboard'])->name('dashboard');
+
+        Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
+        Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
+        Route::post('/products', [AdminProductController::class, 'store'])->name('products.store');
+        Route::get('/products/{product}/edit', [AdminProductController::class, 'edit'])->name('products.edit');
+        Route::put('/products/{product}', [AdminProductController::class, 'update'])->name('products.update');
+        Route::delete('/products/{product}', [AdminProductController::class, 'destroy'])->name('products.destroy');
+
+        Route::get('/news', [AdminNewsController::class, 'index'])->name('news.index');
+        Route::get('/news/create', [AdminNewsController::class, 'create'])->name('news.create');
+        Route::post('/news', [AdminNewsController::class, 'store'])->name('news.store');
+        Route::get('/news/{id}/edit', [AdminNewsController::class, 'edit'])->name('news.edit');
+        Route::put('/news/{id}', [AdminNewsController::class, 'update'])->name('news.update');
+        Route::delete('/news/{id}', [AdminNewsController::class, 'destroy'])->name('news.destroy');
+
+        Route::get('/stories', [AdminStoryController::class, 'index'])->name('stories.index');
+        Route::get('/stories/create', [AdminStoryController::class, 'create'])->name('stories.create');
+        Route::post('/stories', [AdminStoryController::class, 'store'])->name('stories.store');
+        Route::get('/stories/{id}/edit', [AdminStoryController::class, 'edit'])->name('stories.edit');
+        Route::put('/stories/{id}', [AdminStoryController::class, 'update'])->name('stories.update');
+        Route::delete('/stories/{id}', [AdminStoryController::class, 'destroy'])->name('stories.destroy');
+
+        Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
+        Route::get('/reviews/create', [AdminReviewController::class, 'create'])->name('reviews.create');
+        Route::post('/reviews', [AdminReviewController::class, 'store'])->name('reviews.store');
+        Route::get('/reviews/{id}/edit', [AdminReviewController::class, 'edit'])->name('reviews.edit');
+        Route::put('/reviews/{id}', [AdminReviewController::class, 'update'])->name('reviews.update');
+        Route::delete('/reviews/{id}', [AdminReviewController::class, 'destroy'])->name('reviews.destroy');
+    });
+});
+
+Route::get('/lang/{locale}', function ($locale) {
+    abort_unless(in_array($locale, ['ka', 'en', 'ru'], true), 404);
+
+    session()->forget('locale');
+    session()->put('locale', $locale);
+    session()->save();
+
+    return redirect('/');
+})->name('lang.switch');
+
+
+Route::get('/', function () {
+    $featuredNews = \App\Models\News::where('is_active', 1)
+        ->where('is_featured', 1)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->latest('published_at')
+        ->latest('id')
+        ->first();
+
+    $latestNews = \App\Models\News::where('is_active', 1)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->latest('published_at')
+        ->latest('id')
+        ->take(6)
+        ->get();
+
+    return view('home', compact('featuredNews', 'latestNews'));
+});
+
+Route::get('/news/{slug}', function ($slug) {
+    $news = \App\Models\News::where('slug', $slug)
+        ->where('is_active', 1)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->firstOrFail();
+
+    $latestNews = \App\Models\News::where('is_active', 1)
+        ->where('id', '!=', $news->id)
+        ->where(function ($q) {
+            $q->whereNull('published_at')->orWhere('published_at', '<=', now());
+        })
+        ->latest('published_at')
+        ->latest('id')
+        ->take(3)
+        ->get();
+
+    return view('news.show', compact('news', 'latestNews'));
+})->name('news.show');
+
+
+Route::get('/category/massage', function () {
+    $products = \App\Models\Product::where('is_active', 1)
+        ->where('category_key', 'massage')
+        ->latest('id')
+        ->get();
+
+    return view('categories.massage', compact('products'));
+})->name('category.massage');
+
+
+Route::get('/product/{slug}', function ($slug) {
+    if ($slug === 'pro-billiard-table') {
+        $product = \App\Models\Product::where('slug', $slug)->where('is_active', 1)->first();
+        return view('products.billiard-table', compact('product'));
+    }
+
+    if ($slug === 'pro-tennis-table') {
+        $product = \App\Models\Product::where('slug', $slug)->where('is_active', 1)->first();
+        return view('products.tennis-table', compact('product'));
+    }
+
+    $dbProduct = \App\Models\Product::where('slug', $slug)
+        ->where('is_active', 1)
+        ->first();
+
+    if ($dbProduct) {
+        $image = $dbProduct->image;
+
+        if ($image && !str_starts_with($image, 'http')) {
+            $image = asset('storage/'.$image);
+        }
+
+        if (!$image) {
+            $image = 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=80';
+        }
+
+        $gallery = [];
+
+        if (is_array($dbProduct->gallery)) {
+            foreach ($dbProduct->gallery as $item) {
+                if (!$item) continue;
+
+                if (str_starts_with($item, 'http')) {
+                    $gallery[] = $item;
+                } else {
+                    $gallery[] = asset('storage/'.$item);
+                }
+            }
+        }
+
+        if (empty($gallery)) {
+            $gallery = [$image, $image, $image];
+        }
+
+        $product = [
+            'db_id' => $dbProduct->id,
+            'name' => $dbProduct->name,
+            'price' => $dbProduct->price ?: 'ფასი შეთანხმებით',
+            'month' => $dbProduct->monthly_price ?: '',
+            'month_bog' => $dbProduct->bog_monthly ?: $dbProduct->monthly_price,
+            'month_credo' => $dbProduct->credo_monthly ?: $dbProduct->monthly_price,
+            'image' => $image,
+            'gallery' => $gallery,
+            'description' => $dbProduct->description ?: $dbProduct->short_description,
+            'specs' => is_array($dbProduct->specs) ? $dbProduct->specs : [],
+        ];
+
+        return view('products.show', [
+            'product' => $product,
+        ]);
+    }
+
+    $products = [
+        'x6-pro' => [
+            'db_id' => null,
+            'name' => 'MDSHOP X6 Pro',
+            'price' => '2,999₾',
+            'month' => '79₾',
+            'month_bog' => '82₾',
+            'month_credo' => '76₾',
+            'image' => 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=80',
+            'gallery' => [
+                'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1200&q=80',
+                'https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=1200&q=80',
+            ],
+            'description' => 'პრემიუმ სარბენი ბილიკი სახლისთვის. ძლიერი ძრავი, კომფორტული სირბილის ზედაპირი და თანამედროვე დიზაინი ყოველდღიური ვარჯიშისთვის.',
+            'specs' => [
+                'სიჩქარე' => '0–14 კმ/სთ',
+                'დასაკეცი სისტემა' => 'კი',
+                'ეკრანი' => 'LCD Display',
+                'გამოყენება' => 'სახლი / ოფისი',
+            ],
+        ],
+    ];
+
+    abort_unless(isset($products[$slug]), 404);
+
+    return view('products.show', [
+        'product' => $products[$slug],
+    ]);
+})->name('product.show');
+
+

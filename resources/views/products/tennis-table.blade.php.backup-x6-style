@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }} — MDSHOP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;background:#050505;color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+:root{--red:#ff1744;--red2:#ff4d4d;--card:#101010;--line:#242424;--muted:#a7a7a7}
+
+.nav{
+    position:fixed;left:50%;top:18px;transform:translateX(-50%);
+    width:min(1180px,calc(100% - 28px));height:66px;z-index:50;
+    border-radius:999px;background:rgba(8,8,8,.72);backdrop-filter:blur(22px);
+    border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:space-between;
+    padding:0 18px;box-shadow:0 20px 80px rgba(0,0,0,.35)
+}
+.brand{font-size:23px;font-weight:1000;letter-spacing:-1px}
+.nav-links{display:flex;gap:8px}
+.nav-links a{padding:11px 14px;border-radius:999px;color:#ccc;font-weight:900;font-size:13px}
+.nav-links a:hover{background:rgba(255,255,255,.08);color:#fff}
+.nav-cta{height:42px;padding:0 17px;border-radius:999px;background:linear-gradient(135deg,var(--red),var(--red2));display:flex;align-items:center;font-weight:1000}
+
+.hero{
+    min-height:100vh;padding:120px 5% 60px;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;
+    background:
+        radial-gradient(circle at 78% 18%,rgba(255,23,68,.24),transparent 32%),
+        radial-gradient(circle at 18% 78%,rgba(255,23,68,.12),transparent 30%),
+        linear-gradient(180deg,#070707,#030303);
+    position:relative;overflow:hidden
+}
+.hero:before{
+    content:"";position:absolute;left:6%;right:6%;bottom:40px;height:1px;
+    background:linear-gradient(90deg,transparent,rgba(255,255,255,.16),transparent)
+}
+.kicker{
+    display:inline-flex;padding:9px 13px;border-radius:999px;background:rgba(255,23,68,.12);
+    border:1px solid rgba(255,23,68,.28);color:#ff5e78;font-size:12px;font-weight:1000;letter-spacing:.08em
+}
+h1{font-size:78px;line-height:.88;letter-spacing:-5px;margin:18px 0}
+.lead{max-width:620px;color:#d3d3d3;font-size:18px;line-height:1.72}
+.hero-actions{display:flex;gap:12px;margin-top:30px}
+.btn{height:56px;padding:0 23px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:1000;border:0}
+.btn-red{background:linear-gradient(135deg,var(--red),var(--red2));color:#fff;box-shadow:0 18px 45px rgba(255,23,68,.28)}
+.btn-dark{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#fff}
+.hero-visual{
+    min-height:590px;border-radius:46px;position:relative;overflow:hidden;
+    background:
+        linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.92)),
+        url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=1600&q=90') center/cover;
+    border:1px solid rgba(255,255,255,.13);box-shadow:0 45px 150px rgba(0,0,0,.58)
+}
+.hero-visual:after{
+    content:"";position:absolute;inset:auto 40px 48px 40px;height:12px;border-radius:50%;
+    background:rgba(255,23,68,.35);filter:blur(18px)
+}
+.ball{
+    position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;right:70px;top:70px;
+    box-shadow:0 0 38px rgba(255,255,255,.75);animation:ballMove 4s ease-in-out infinite
+}
+@keyframes ballMove{
+    0%,100%{transform:translate(0,0)}
+    50%{transform:translate(-80px,90px)}
+}
+.float{
+    position:absolute;padding:15px 17px;border-radius:24px;background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.13);
+    backdrop-filter:blur(16px);box-shadow:0 18px 55px rgba(0,0,0,.42)
+}
+.float b{display:block;font-size:21px;color:#fff}.float span{font-size:12px;color:#ff6f87;font-weight:1000}
+.f1{top:26px;left:26px}.f2{bottom:28px;left:26px}.f3{right:26px;bottom:28px}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:0 5%;margin-top:-32px;position:relative;z-index:4}
+.stat{padding:24px;border-radius:28px;background:rgba(16,16,16,.86);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(20px)}
+.stat b{display:block;font-size:28px;color:#fff}.stat span{color:var(--muted);font-size:13px;font-weight:800}
+
+.section{padding:90px 5%}
+.head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.head h2{font-size:52px;line-height:.95;letter-spacing:-2.5px}
+.head p{max-width:480px;color:var(--muted);line-height:1.65}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feature{
+    min-height:240px;border-radius:34px;padding:24px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));
+    border:1px solid rgba(255,255,255,.09);position:relative;overflow:hidden
+}
+.feature:after{content:"";position:absolute;right:-45px;bottom:-45px;width:140px;height:140px;border-radius:50%;background:rgba(255,23,68,.13);filter:blur(8px)}
+.feature i{font-style:normal;font-size:34px}
+.feature h3{font-size:23px;margin:22px 0 10px}
+.feature p{color:var(--muted);line-height:1.55}
+
+.showcase{padding:0 5% 90px;display:grid;grid-template-columns:1.05fr .95fr;gap:22px}
+.show-img{
+    min-height:620px;border-radius:44px;background:
+    linear-gradient(180deg,transparent,rgba(0,0,0,.88)),
+    url('https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=1600&q=90') center/cover;
+    border:1px solid rgba(255,255,255,.1)
+}
+.show-info{border-radius:44px;background:#101010;border:1px solid rgba(255,255,255,.1);padding:36px;display:flex;flex-direction:column;justify-content:center}
+.show-info h2{font-size:50px;line-height:.98;letter-spacing:-2px}
+.show-info p{margin-top:16px;color:#aaa;line-height:1.75}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
+.spec{padding:18px;border-radius:22px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.spec b{display:block;font-size:21px}.spec span{color:#999;font-size:13px}
+
+.offer{
+    margin:0 5% 90px;border-radius:46px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;
+    background:
+    radial-gradient(circle at right,rgba(255,23,68,.24),transparent 35%),
+    linear-gradient(135deg,#121212,#070707);
+    border:1px solid rgba(255,255,255,.1)
+}
+.price{font-size:54px;font-weight:1000;color:var(--red);letter-spacing:-2px;margin-top:16px}
+.month{font-size:18px;color:#ddd;font-weight:900;margin-top:8px}
+.banks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bank{padding:22px;border-radius:26px;background:rgba(255,255,255,.065);border:1px solid rgba(255,255,255,.09)}
+.bank b{font-size:28px}.bank span{display:block;margin-top:8px;color:#ff6f87;font-weight:1000}
+
+.cta{
+    margin:0 5% 80px;border-radius:46px;padding:44px;text-align:center;
+    background:linear-gradient(135deg,var(--red),#4b0715);box-shadow:0 35px 120px rgba(255,23,68,.2)
+}
+.cta h2{font-size:54px;letter-spacing:-2.5px}.cta p{margin:12px auto 24px;max-width:680px;color:#ffd9df;line-height:1.65}
+.cta .btn-red{background:#fff;color:#111}
+
+@media(max-width:900px){
+    .nav{top:10px;height:58px}.nav-links{display:none}.brand{font-size:21px}
+    .hero{grid-template-columns:1fr;min-height:auto;padding:92px 16px 34px;gap:24px}
+    h1{font-size:46px;letter-spacing:-2px}
+    .lead{font-size:15px}
+    .hero-actions{flex-direction:column}.btn{width:100%}
+    .hero-visual{min-height:390px;border-radius:34px}
+    .stats{grid-template-columns:1fr 1fr;padding:0 16px;margin-top:16px}
+    .section{padding:54px 16px}.head{display:block}.head h2{font-size:36px}.head p{margin-top:12px}
+    .feature-grid{grid-template-columns:1fr}
+    .showcase{grid-template-columns:1fr;padding:0 16px 54px}
+    .show-img{min-height:360px;border-radius:34px}.show-info{border-radius:34px;padding:24px}.show-info h2{font-size:34px}
+    .specs{grid-template-columns:1fr}
+    .offer{margin:0 16px 54px;grid-template-columns:1fr;padding:24px;border-radius:34px}
+    .price{font-size:40px}.banks{grid-template-columns:1fr}
+    .cta{margin:0 16px 54px;padding:28px;border-radius:34px}.cta h2{font-size:34px}
+}
+</style>
+</head>
+<body>
+@php
+    $price = $product->price ?? '1899₾';
+    $month = $product->monthly_price ?? '59₾';
+@endphp
+
+<nav class="nav">
+    <a class="brand" href="/">MDSHOP</a>
+    <div class="nav-links">
+        <a href="#features">უპირატესობები</a>
+        <a href="#showcase">დეტალები</a>
+        <a href="#installment">განვადება</a>
+    </div>
+    <a class="nav-cta" href="#order">შეკვეთა</a>
+</nav>
+
+<section class="hero">
+    <div>
+        <span class="kicker">PRO TABLE TENNIS</span>
+        <h1>ტენისის მაგიდა<br>პრემიუმ სივრცისთვის</h1>
+        <p class="lead">საკლუბო სტილის მაგიდა სახლისთვის, ოფისისთვის და გასართობი სივრცისთვის. ძლიერი კონსტრუქცია, დასაკეცი სისტემა და MDSHOP-ის პრემიუმ ვიზუალი.</p>
+        <div class="hero-actions">
+            <a class="btn btn-red" href="#order">შეკვეთა</a>
+            <a class="btn btn-dark" href="#features">მეტის ნახვა</a>
+        </div>
+    </div>
+
+    <div class="hero-visual">
+        <div class="ball"></div>
+        <div class="float f1"><b>Club Feel</b><span>საკლუბო თამაში</span></div>
+        <div class="float f2"><b>Foldable</b><span>მარტივი შენახვა</span></div>
+        <div class="float f3"><b>Installment</b><span>TBC • BOG • Credo</span></div>
+    </div>
+</section>
+
+<div class="stats">
+    <div class="stat"><b>Indoor</b><span>სახლი / ოფისი</span></div>
+    <div class="stat"><b>Fold</b><span>დასაკეცი სისტემა</span></div>
+    <div class="stat"><b>Steel</b><span>გამძლე ჩარჩო</span></div>
+    <div class="stat"><b>24 თვე</b><span>განვადება</span></div>
+</div>
+
+<section class="section" id="features">
+    <div class="head">
+        <div>
+            <span class="kicker">WHY THIS TABLE</span>
+            <h2>თამაში, რომელიც სივრცეს ცვლის</h2>
+        </div>
+        <p>ერთი პროდუქტი, მაგრამ სრულფასოვანი landing — ვიზუალი, ნდობა, უპირატესობა და შეკვეთის ღილაკი ერთ გვერდზე.</p>
+    </div>
+
+    <div class="feature-grid">
+        <div class="feature"><i>🏓</i><h3>სწორი ასხლეტა</h3><p>ზედაპირი შექმნილია სტაბილური და სასიამოვნო თამაშისთვის.</p></div>
+        <div class="feature"><i>▣</i><h3>დასაკეცი ფორმა</h3><p>თამაშის შემდეგ მარტივად იკეცება და იკავებს ნაკლებ ადგილს.</p></div>
+        <div class="feature"><i>●</i><h3>ბორბლები</h3><p>გადაადგილება მარტივია სახლში, ოფისში ან დარბაზში.</p></div>
+        <div class="feature"><i>◆</i><h3>პრემიუმ დიზაინი</h3><p>შავი და წითელი ვიზუალი იდეალურად ჯდება MDSHOP ბრენდში.</p></div>
+    </div>
+</section>
+
+<section class="showcase" id="showcase">
+    <div class="show-img"></div>
+    <div class="show-info">
+        <span class="kicker">PRODUCT SHOWCASE</span>
+        <h2>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }}</h2>
+        <p>{{ $product->description ?? 'პრემიუმ ტენისის მაგიდა სახლისთვის, ოფისისთვის ან გასართობი სივრცისთვის. დასაკეცი სისტემა, ბორბლები და ძლიერი ჩარჩო.' }}</p>
+
+        <div class="specs">
+            <div class="spec"><b>Foldable</b><span>დასაკეცი სისტემა</span></div>
+            <div class="spec"><b>Lock Wheels</b><span>ფიქსირებადი ბორბლები</span></div>
+            <div class="spec"><b>Steel Frame</b><span>ძლიერი ჩარჩო</span></div>
+            <div class="spec"><b>Indoor Use</b><span>სახლი / ოფისი</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="offer" id="installment">
+    <div>
+        <span class="kicker">MDSHOP OFFER</span>
+        <h2 style="font-size:46px;line-height:1;letter-spacing:-2px;margin-top:16px;">შეიძინე განვადებით</h2>
+        <div class="price">{{ $price }}</div>
+        <div class="month">თვეში {{ $month }}-დან</div>
+    </div>
+
+    <div class="banks">
+        <div class="bank"><b>TBC</b><span>{{ $month }}</span></div>
+        <div class="bank"><b>BOG</b><span>{{ $product->bog_monthly ?? '62₾' }}</span></div>
+        <div class="bank"><b>Credo</b><span>{{ $product->credo_monthly ?? '57₾' }}</span></div>
+    </div>
+</section>
+
+<section class="cta" id="order">
+    <h2>შეუკვეთე დღეს</h2>
+    <p>დაამატე შენს სახლში ან ოფისში პრემიუმ გასართობი ზონა. დაგეხმარებით შერჩევაში, გადახდასა და მიწოდებაში.</p>
+    <a class="btn btn-red" href="tel:500059926">კონსულტაცია / შეკვეთა</a>
+</section>
+
+</body>
+</html>

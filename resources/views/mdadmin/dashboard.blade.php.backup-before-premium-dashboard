@@ -1,0 +1,141 @@
+@extends('mdadmin.layout')
+
+@section('content')
+<div class="top">
+    <div>
+        <h1>Premium Admin Dashboard</h1>
+        <p style="margin:8px 0 0;color:#94a3b8;">MDSHOP CRM / Leads / Products Overview</p>
+    </div>
+    <a class="btn" href="{{ route('mdadmin.products.create') }}">+ პროდუქტი</a>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <div>Products</div>
+        <div class="num">{{ $productsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>News</div>
+        <div class="num">{{ $newsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>Stories</div>
+        <div class="num">{{ $storiesCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>Reviews</div>
+        <div class="num">{{ $reviewsCount }}</div>
+    </div>
+</div>
+
+<div class="grid" style="margin-top:18px;">
+    <div class="card">
+        <div>Today's Leads</div>
+        <div class="num">{{ $todayLeadsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>New Leads</div>
+        <div class="num">{{ $newLeadsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>Called</div>
+        <div class="num">{{ $calledLeadsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>Approved</div>
+        <div class="num">{{ $approvedLeadsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>Rejected</div>
+        <div class="num">{{ $rejectedLeadsCount }}</div>
+    </div>
+
+    <div class="card">
+        <div>Conversion</div>
+        <div class="num">{{ $conversionRate }}%</div>
+    </div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.2fr .8fr;gap:18px;margin-top:22px;">
+    <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:18px;">Top Products Statistics</h2>
+            <span style="color:#94a3b8;font-size:13px;">Top 10 by leads</span>
+        </div>
+
+        <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;">
+                <thead>
+                    <tr style="color:#94a3b8;text-align:left;font-size:13px;">
+                        <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,.18);">Product</th>
+                        <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,.18);">Leads</th>
+                        <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,.18);">Orders</th>
+                        <th style="padding:10px;border-bottom:1px solid rgba(148,163,184,.18);">Installments</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @forelse($topProducts as $item)
+                        <tr>
+                            <td style="padding:12px 10px;border-bottom:1px solid rgba(148,163,184,.10);font-weight:700;">
+                                {{ $item->product_title }}
+                            </td>
+                            <td style="padding:12px 10px;border-bottom:1px solid rgba(148,163,184,.10);">
+                                {{ $item->leads_count }}
+                            </td>
+                            <td style="padding:12px 10px;border-bottom:1px solid rgba(148,163,184,.10);">
+                                {{ $item->orders_count }}
+                            </td>
+                            <td style="padding:12px 10px;border-bottom:1px solid rgba(148,163,184,.10);">
+                                {{ $item->installments_count }}
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="4" style="padding:18px;color:#94a3b8;">ჯერ ლიდები არ არის.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
+            <h2 style="margin:0;font-size:18px;">Latest Leads</h2>
+            <a href="{{ route('mdadmin.orders.index') }}" style="color:#ef4444;text-decoration:none;font-weight:800;font-size:13px;">View all</a>
+        </div>
+
+        @forelse($latestLeads as $lead)
+            <a href="{{ route('mdadmin.orders.edit', $lead) }}" style="display:block;text-decoration:none;color:inherit;padding:12px 0;border-bottom:1px solid rgba(148,163,184,.12);">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;">
+                    <strong>{{ $lead->customer_name }}</strong>
+                    <span style="font-size:12px;color:#94a3b8;">#{{ $lead->id }}</span>
+                </div>
+                <div style="margin-top:5px;color:#94a3b8;font-size:13px;">
+                    {{ $lead->customer_phone }} • {{ $lead->product_title ?: 'No product' }}
+                </div>
+                <div style="margin-top:5px;font-size:12px;color:#94a3b8;">
+                    {{ strtoupper($lead->type) }} • {{ strtoupper($lead->status) }} • {{ $lead->created_at?->format('Y-m-d H:i') }}
+                </div>
+            </a>
+        @empty
+            <div style="padding:18px;color:#94a3b8;">ჯერ ლიდები არ არის.</div>
+        @endforelse
+    </div>
+</div>
+
+<style>
+@media (max-width: 900px) {
+    div[style*="grid-template-columns:1.2fr .8fr"] {
+        grid-template-columns: 1fr !important;
+    }
+}
+</style>
+@endsection

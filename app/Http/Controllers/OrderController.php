@@ -3,11 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\Order;
+use App\Services\TelegramService;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
 {
-    public function store(Request $request)
+    public function store(Request $request, TelegramService $telegram)
     {
         $data = $request->validate([
             'type' => 'required|in:order,installment',
@@ -24,7 +25,7 @@ class OrderController extends Controller
             'comment' => 'nullable|string',
         ]);
 
-        Order::create([
+        $order = Order::create([
             'type' => $data['type'],
             'status' => Order::STATUS_NEW,
 
@@ -41,6 +42,8 @@ class OrderController extends Controller
             'comment' => $data['comment'] ?? null,
             'source' => 'website',
         ]);
+
+        $telegram->sendNewOrderNotification($order);
 
         if (($data['type'] ?? 'order') === 'installment') {
             $redirectUrl = $this->bankRedirectUrl($data['bank'] ?? null);

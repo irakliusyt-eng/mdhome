@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="{{ app()->getLocale() }}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }} — MDSHOP</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;background:#030303;color:#fff;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:26px 20px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+.brand{font-size:28px;font-weight:1000;letter-spacing:-1px}
+.back{padding:13px 18px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);font-weight:900}
+.hero{min-height:560px;border-radius:48px;padding:42px;display:grid;grid-template-columns:1fr .95fr;gap:30px;align-items:center;background:radial-gradient(circle at 72% 18%,rgba(255,23,68,.24),transparent 34%),linear-gradient(135deg,#111,#050505);border:1px solid rgba(255,255,255,.12);box-shadow:0 45px 140px rgba(0,0,0,.62);overflow:hidden;position:relative}
+.kicker{display:inline-flex;padding:10px 14px;border-radius:999px;background:rgba(255,23,68,.13);border:1px solid rgba(255,23,68,.28);color:#ff4d6d;font-size:12px;font-weight:1000;letter-spacing:.08em}
+h1{font-size:60px;line-height:.9;letter-spacing:-3px;margin:18px 0}
+.lead{max-width:620px;color:#cfcfcf;font-size:18px;line-height:1.7}
+.actions{display:flex;gap:12px;margin-top:28px}
+.btn{height:54px;padding:0 22px;border-radius:18px;display:inline-flex;align-items:center;justify-content:center;font-weight:1000}
+.btn-main{background:linear-gradient(135deg,#ff1744,#ff4d4d);color:#fff;box-shadow:0 18px 45px rgba(255,23,68,.28)}
+.btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13)}
+.visual{position:relative;min-height:430px;border-radius:40px;background:linear-gradient(180deg,rgba(0,0,0,.03),rgba(0,0,0,.9)),url('https://images.unsplash.com/photo-1611251135345-18c56206b863?auto=format&fit=crop&w=1400&q=90') center/cover;border:1px solid rgba(255,255,255,.14)}
+.ball{position:absolute;width:34px;height:34px;border-radius:50%;background:#fff;right:58px;top:70px;box-shadow:0 0 35px rgba(255,255,255,.6)}
+.float{position:absolute;padding:14px 16px;border-radius:22px;background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(16px)}
+.float b{display:block;font-size:20px;color:#ff4d6d}
+.float span{font-size:12px;color:#ddd;font-weight:800}
+.f1{top:24px;left:24px}.f2{bottom:28px;left:24px}.f3{bottom:28px;right:24px}
+.trust{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:30px}
+.trust div,.spec,.install-card{padding:18px;border-radius:24px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.08)}
+.trust b,.spec b{display:block;font-size:18px}.trust span,.spec span{color:#999;font-size:13px}
+.section{margin-top:58px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:22px}
+.section-head h2{font-size:44px;letter-spacing:-2px}
+.section-head p{max-width:450px;color:#999;line-height:1.6}
+.spec-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.showcase{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:stretch}
+.big-photo{min-height:470px;border-radius:40px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.85)),url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=1400&q=90') center/cover;border:1px solid rgba(255,255,255,.1)}
+.info{border-radius:40px;background:#101010;border:1px solid rgba(255,255,255,.1);padding:32px}
+.info h2{font-size:42px;line-height:1;letter-spacing:-1.6px}
+.info p{margin-top:14px;color:#aaa;line-height:1.7}
+.price{font-size:40px;font-weight:1000;color:#ff1744;margin-top:22px}
+.month{color:#ccc;font-weight:900;margin-top:6px}
+.install{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.install-card b{font-size:24px;color:#fff}.install-card span{display:block;margin-top:6px;color:#ff4d6d;font-weight:1000}
+.cta{margin-top:58px;border-radius:42px;padding:36px;background:linear-gradient(135deg,#ff1744,#4b0715);box-shadow:0 35px 100px rgba(255,23,68,.18)}
+.cta h2{font-size:44px;letter-spacing:-2px}.cta p{margin-top:10px;color:#ffd9df;line-height:1.6}
+@media(max-width:900px){
+.wrap{padding:16px 14px 90px}
+.hero{grid-template-columns:1fr;min-height:auto;padding:24px;border-radius:36px}
+h1{font-size:43px;letter-spacing:-1.7px}
+.lead{font-size:15px}
+.actions{flex-direction:column}.btn{width:100%}
+.visual{min-height:350px;border-radius:30px}
+trust{}
+.trust,.spec-grid,.install{grid-template-columns:1fr 1fr}
+.section-head{display:block}.section-head h2{font-size:34px}.section-head p{margin-top:10px}
+.showcase{grid-template-columns:1fr}.big-photo{min-height:320px}.info{padding:24px;border-radius:30px}.info h2{font-size:32px}
+.cta{padding:26px;border-radius:32px}.cta h2{font-size:32px}
+}
+</style>
+</head>
+<body>
+@php
+    $price = $product->price ?? '1899₾';
+    $month = $product->monthly_price ?? '59₾';
+@endphp
+
+<div class="wrap">
+    <div class="top">
+        <a class="brand" href="/">MDSHOP</a>
+        <a class="back" href="/">← მთავარზე</a>
+    </div>
+
+    <section class="hero">
+        <div>
+            <span class="kicker">PRO TABLE TENNIS</span>
+            <h1>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }}</h1>
+            <p class="lead">პროფესიონალური ტენისის მაგიდა სახლისთვის, ოფისისთვის ან გასართობი სივრცისთვის. ძლიერი კონსტრუქცია, დასაკეცი სისტემა და პრემიუმ ვიზუალი.</p>
+            <div class="actions">
+                <a class="btn btn-main" href="#order">შეკვეთა</a>
+                <a class="btn btn-ghost" href="#specs">მონაცემები</a>
+            </div>
+        </div>
+
+        <div class="visual">
+            <div class="ball"></div>
+            <div class="float f1"><b>Competition</b><span>საკლუბო ხარისხი</span></div>
+            <div class="float f2"><b>Foldable</b><span>მარტივი შენახვა</span></div>
+            <div class="float f3"><b>Installment</b><span>TBC • BOG • Credo</span></div>
+        </div>
+    </section>
+
+    <div class="trust">
+        <div><b>ძლიერი ზედაპირი</b><span>სტაბილური ბურთის ასხლეტა</span></div>
+        <div><b>დასაკეცი დიზაინი</b><span>კომპაქტური შენახვა</span></div>
+        <div><b>ბორბლები</b><span>მარტივი გადაადგილება</span></div>
+        <div><b>განვადება</b><span>24 თვემდე</span></div>
+    </div>
+
+    <section class="section" id="specs">
+        <div class="section-head">
+            <div>
+                <span class="kicker">FEATURES</span>
+                <h2>რატომ ეს მაგიდა?</h2>
+            </div>
+            <p>შექმნილია აქტიური თამაშისთვის — მყარი ჩარჩო, კომფორტული ზომა და პრემიუმ დიზაინი.</p>
+        </div>
+
+        <div class="spec-grid">
+            <div class="spec"><b>Indoor</b><span>სახლი / ოფისი</span></div>
+            <div class="spec"><b>Fold System</b><span>დასაკეცი მექანიზმი</span></div>
+            <div class="spec"><b>Steel Frame</b><span>გამძლე კონსტრუქცია</span></div>
+            <div class="spec"><b>Lock Wheels</b><span>ფიქსირებადი ბორბლები</span></div>
+        </div>
+    </section>
+
+    <section class="section showcase">
+        <div class="big-photo"></div>
+        <div class="info" id="order">
+            <span class="kicker">MDSHOP OFFER</span>
+            <h2>საკლუბო ხარისხის ტენისი შენს სივრცეში</h2>
+            <p>{{ $product->description ?? 'იდეალურია ოჯახისთვის, ოფისისთვის, სასტუმროსთვის ან გასართობი ზონისთვის. მაგიდა მარტივად იკეცება და გადაადგილდება.' }}</p>
+
+            <div class="price">{{ $price }}</div>
+            <div class="month">განვადებით თვეში {{ $month }}-დან</div>
+
+            <div class="install">
+                <div class="install-card"><b>TBC</b><span>{{ $month }}</span></div>
+                <div class="install-card"><b>BOG</b><span>{{ $product->bog_monthly ?? '62₾' }}</span></div>
+                <div class="install-card"><b>Credo</b><span>{{ $product->credo_monthly ?? '57₾' }}</span></div>
+            </div>
+
+            <div class="actions">
+                <a class="btn btn-main" href="tel:500059926">დარეკვა</a>
+                <a class="btn btn-ghost" href="/">სხვა პროდუქტები</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <h2>შეუკვეთე დღეს</h2>
+        <p>მიიღე კონსულტაცია, შეარჩიე გადახდის ფორმა და დაამატე პრემიუმ გასართობი სივრცე შენს სახლში ან ოფისში.</p>
+        <div class="actions">
+            <a class="btn btn-main" style="background:#fff;color:#111" href="tel:500059926">კონსულტაცია</a>
+            <a class="btn btn-ghost" href="/">მთავარზე დაბრუნება</a>
+        </div>
+    </section>
+</div>
+</body>
+</html>
