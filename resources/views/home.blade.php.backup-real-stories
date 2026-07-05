@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDSHOP | Premium Fitness Store</title>
+<title>MDHOME | Premium Fitness Store</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -856,7 +856,7 @@ body.light .story-product{
 </div>
 
 <div class="hero-card">
-<div class="price-chip">MDSHOP X6 Pro · 2,999₾</div>
+<div class="price-chip">MDHOME X6 Pro · 2,999₾</div>
 </div>
 </div>
 </section>
@@ -872,53 +872,53 @@ body.light .story-product{
 
         <div class="stories-scroll">
             <a class="story-product" href="#treadmills">
-                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=80" alt="MDSHOP X6 Pro">
+                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=80" alt="MDHOME X6 Pro">
                 <div class="story-bank-card story-tbc">
                     <small>TBC BANK</small>
                     <strong>79₾ / თვეში</strong>
                 </div>
                 <div class="story-tag">24 თვემდე</div>
                 <div class="story-product-content">
-                    <h3>MDSHOP X6 Pro</h3>
+                    <h3>MDHOME X6 Pro</h3>
                     <div class="story-price"><b>2,999₾</b><span>განვადება</span></div>
                 </div>
             </a>
 
             <a class="story-product" href="#treadmills">
-                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" alt="MDSHOP X3 Home">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=700&q=80" alt="MDHOME X3 Home">
                 <div class="story-bank-card story-bog">
                     <small>საქართველოს ბანკი</small>
                     <strong>69₾ / თვეში</strong>
                 </div>
                 <div class="story-tag">სწრაფი განაცხადი</div>
                 <div class="story-product-content">
-                    <h3>MDSHOP X3 Home</h3>
+                    <h3>MDHOME X3 Home</h3>
                     <div class="story-price"><b>2,249₾</b><span>განვადება</span></div>
                 </div>
             </a>
 
             <a class="story-product" href="#treadmills">
-                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80" alt="MDSHOP M1">
+                <img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=700&q=80" alt="MDHOME M1">
                 <div class="story-bank-card story-credo">
                     <small>CREDO BANK</small>
                     <strong>59₾ / თვეში</strong>
                 </div>
                 <div class="story-tag">ბიუჯეტური</div>
                 <div class="story-product-content">
-                    <h3>MDSHOP M1</h3>
+                    <h3>MDHOME M1</h3>
                     <div class="story-price"><b>1,699₾</b><span>განვადება</span></div>
                 </div>
             </a>
 
             <a class="story-product" href="#treadmills">
-                <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=80" alt="MDSHOP X8 Elite">
+                <img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=700&q=80" alt="MDHOME X8 Elite">
                 <div class="story-bank-card story-tbc">
                     <small>TBC BANK</small>
                     <strong>89₾ / თვეში</strong>
                 </div>
                 <div class="story-tag">Premium</div>
                 <div class="story-product-content">
-                    <h3>MDSHOP X8 Elite</h3>
+                    <h3>MDHOME X8 Elite</h3>
                     <div class="story-price"><b>3,499₾</b><span>განვადება</span></div>
                 </div>
             </a>
@@ -981,7 +981,7 @@ body.light .story-product{
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP X6 Pro</h3>
+<h3>MDHOME X6 Pro</h3>
 <p>ყველაზე მოთხოვნადი მოდელი ყოველდღიური ვარჯიშისთვის.</p>
 <div class="price">2,999₾</div>
 <div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
@@ -989,7 +989,7 @@ body.light .story-product{
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP X3 Home</h3>
+<h3>MDHOME X3 Home</h3>
 <p>კომპაქტური მოდელი სახლისთვის.</p>
 <div class="price">2,249₾</div>
 <div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
@@ -997,7 +997,7 @@ body.light .story-product{
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1570829460005-c840387bb1ca?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP M1</h3>
+<h3>MDHOME M1</h3>
 <p>ხელმისაწვდომი და მარტივი არჩევანი.</p>
 <div class="price">1,699₾</div>
 <div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
@@ -1101,12 +1101,12 @@ body.light .story-product{
 
 <footer id="contact">
 <div class="container footer-grid">
-<div><h3>MDSHOP</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
+<div><h3>MDHOME</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
 <div><h3>კატეგორიები</h3><a>სარბენი ბილიკები</a><br><a>მასაჟორები</a><br><a>ბილიარდი</a></div>
 <div><h3>ინფორმაცია</h3><a>მიწოდება</a><br><a>გარანტია</a><br><a>💳 თვეში 79₾-დან</a></div>
-<div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
+<div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdhome.ge</p></div>
 </div>
-<div class="container copy">© 2026 MDSHOP</div>
+<div class="container copy">© 2026 MDHOME</div>
 </footer>
 
 <script>

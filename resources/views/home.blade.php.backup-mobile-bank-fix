@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDSHOP | Premium Fitness Store</title>
+<title>MDHOME | Premium Fitness Store</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -1123,7 +1123,7 @@ body.light .polaroid-board p{
 </div>
 
 <div class="hero-card">
-<div class="price-chip">MDSHOP X6 Pro · 2,999₾</div>
+<div class="price-chip">MDHOME X6 Pro · 2,999₾</div>
 </div>
 </div>
 </section>
@@ -1308,7 +1308,7 @@ body.light .polaroid-board p{
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP X6 Pro</h3>
+<h3>MDHOME X6 Pro</h3>
 <p>ყველაზე მოთხოვნადი მოდელი ყოველდღიური ვარჯიშისთვის.</p>
 <div class="price">2,999₾</div>
 <div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
@@ -1316,7 +1316,7 @@ body.light .polaroid-board p{
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP X3 Home</h3>
+<h3>MDHOME X3 Home</h3>
 <p>კომპაქტური მოდელი სახლისთვის.</p>
 <div class="price">2,249₾</div>
 <div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
@@ -1324,7 +1324,7 @@ body.light .polaroid-board p{
 
 <div class="product">
 <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1570829460005-c840387bb1ca?auto=format&fit=crop&w=700&q=90')"></div>
-<h3>MDSHOP M1</h3>
+<h3>MDHOME M1</h3>
 <p>ხელმისაწვდომი და მარტივი არჩევანი.</p>
 <div class="price">1,699₾</div>
 <div class="product-actions"><a class="btn btn-buy" href="#">ყიდვა</a><a class="btn btn-install" href="#installment">💳 თვეში 79₾-დან</a></div>
@@ -1428,12 +1428,12 @@ body.light .polaroid-board p{
 
 <footer id="contact">
 <div class="container footer-grid">
-<div><h3>MDSHOP</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
+<div><h3>MDHOME</h3><p>პრემიუმ ონლაინ მაღაზია სარბენი ბილიკებისთვის და სპორტული ინვენტარისთვის.</p></div>
 <div><h3>კატეგორიები</h3><a>სარბენი ბილიკები</a><br><a>მასაჟორები</a><br><a>ბილიარდი</a></div>
 <div><h3>ინფორმაცია</h3><a>მიწოდება</a><br><a>გარანტია</a><br><a>💳 თვეში 79₾-დან</a></div>
-<div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
+<div><h3>კონტაქტი</h3><p>+995 555 123 456</p><p>info@mdhome.ge</p></div>
 </div>
-<div class="container copy">© 2026 MDSHOP</div>
+<div class="container copy">© 2026 MDHOME</div>
 </footer>
 
 <script>

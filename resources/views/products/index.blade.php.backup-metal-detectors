@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>პროდუქცია | MDSHOP</title>
+<title>პროდუქცია | MDHOME</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#030506;color:#fff}
@@ -49,12 +49,12 @@ h1{font-size:64px;line-height:.9;letter-spacing:-3px;margin:18px 0}
 <div class="page">
     <div class="wrap">
         <div class="top">
-            <a class="logo" href="/">MDSHOP</a>
+            <a class="logo" href="/">MDHOME</a>
             <a class="back" href="/">← მთავარზე</a>
         </div>
 
         <section class="hero">
-            <span class="kicker">MDSHOP PRODUCTS</span>
+            <span class="kicker">MDHOME PRODUCTS</span>
             <h1>პროდუქცია</h1>
             <p class="lead">ყველა პრემიუმ პროდუქტი ერთ სივრცეში — სარბენი ბილიკები, მასაჟორები, ტენისის მაგიდა, ბილიარდი და სხვა სპორტული ინვენტარი.</p>
         </section>

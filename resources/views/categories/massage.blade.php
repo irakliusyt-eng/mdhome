@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>პრემიუმ მასაჟორები — MDSHOP</title>
+    <title>პრემიუმ მასაჟორები — MDHOME</title>
     <style>
         *{box-sizing:border-box;margin:0;padding:0}
         body{font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;background:#030303;color:#fff;overflow-x:hidden}
@@ -77,7 +77,7 @@
 <body>
 <div class="wrap">
     <div class="top">
-        <a class="brand" href="/">MDSHOP</a>
+        <a class="brand" href="/">MDHOME</a>
         <a class="back" href="/">← მთავარზე</a>
     </div>
 

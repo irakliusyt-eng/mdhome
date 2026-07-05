@@ -87,7 +87,7 @@ return [
     'installment_calculate' => 'Рассчитать',
     'installment_word' => 'рассрочка',
     'installment_result_text' => 'Примерно в месяц · demo расчет рассрочки 0%',
-    'dfc_badge' => 'MDSHOP SMART FITNESS',
+    'dfc_badge' => 'MDHOME SMART FITNESS',
     'dfc_title' => 'Live Fitness Console',
     'dfc_text' => 'Пользователь может контролировать тренировку прямо на сайте — время, калории, километры, дневная цель и рекомендуемая модель.',
     'dfc_weight' => 'Вес',

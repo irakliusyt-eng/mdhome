@@ -174,7 +174,7 @@
         
         <section class="md-app-v2" id="app-v2">
             <div class="mdv2-head">
-                <span>MDSHOP SMART APP</span>
+                <span>MDHOME SMART APP</span>
                 <h2>შენი ფიტნეს ასისტენტი</h2>
                 <p>აირჩიე მიზანი, შეასრულე გამოწვევა და ნახე რომელი მოდელი გერგება ყველაზე კარგად.</p>
             </div>
@@ -614,7 +614,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 
-/* MDSHOP APP V2 */
+/* MDHOME APP V2 */
 
 document.addEventListener('DOMContentLoaded',function(){
     const summaryTitle=document.getElementById('mdv2SummaryTitle');

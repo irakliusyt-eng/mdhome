@@ -245,7 +245,7 @@ Route::get('/product/{slug}', function ($slug) {
     $products = [
         'x6-pro' => [
             'db_id' => null,
-            'name' => 'MDSHOP X6 Pro',
+            'name' => 'MDHOME X6 Pro',
             'price' => '2,999₾',
             'month' => '79₾',
             'month_bog' => '82₾',

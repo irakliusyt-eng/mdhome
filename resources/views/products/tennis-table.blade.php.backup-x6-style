@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }} — MDSHOP</title>
+<title>{{ $product->name ?? 'MDHOME Pro Tennis Table' }} — MDHOME</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -150,7 +150,7 @@ h1{font-size:78px;line-height:.88;letter-spacing:-5px;margin:18px 0}
 @endphp
 
 <nav class="nav">
-    <a class="brand" href="/">MDSHOP</a>
+    <a class="brand" href="/">MDHOME</a>
     <div class="nav-links">
         <a href="#features">უპირატესობები</a>
         <a href="#showcase">დეტალები</a>
@@ -163,7 +163,7 @@ h1{font-size:78px;line-height:.88;letter-spacing:-5px;margin:18px 0}
     <div>
         <span class="kicker">PRO TABLE TENNIS</span>
         <h1>ტენისის მაგიდა<br>პრემიუმ სივრცისთვის</h1>
-        <p class="lead">საკლუბო სტილის მაგიდა სახლისთვის, ოფისისთვის და გასართობი სივრცისთვის. ძლიერი კონსტრუქცია, დასაკეცი სისტემა და MDSHOP-ის პრემიუმ ვიზუალი.</p>
+        <p class="lead">საკლუბო სტილის მაგიდა სახლისთვის, ოფისისთვის და გასართობი სივრცისთვის. ძლიერი კონსტრუქცია, დასაკეცი სისტემა და MDHOME-ის პრემიუმ ვიზუალი.</p>
         <div class="hero-actions">
             <a class="btn btn-red" href="#order">შეკვეთა</a>
             <a class="btn btn-dark" href="#features">მეტის ნახვა</a>
@@ -198,7 +198,7 @@ h1{font-size:78px;line-height:.88;letter-spacing:-5px;margin:18px 0}
         <div class="feature"><i>🏓</i><h3>სწორი ასხლეტა</h3><p>ზედაპირი შექმნილია სტაბილური და სასიამოვნო თამაშისთვის.</p></div>
         <div class="feature"><i>▣</i><h3>დასაკეცი ფორმა</h3><p>თამაშის შემდეგ მარტივად იკეცება და იკავებს ნაკლებ ადგილს.</p></div>
         <div class="feature"><i>●</i><h3>ბორბლები</h3><p>გადაადგილება მარტივია სახლში, ოფისში ან დარბაზში.</p></div>
-        <div class="feature"><i>◆</i><h3>პრემიუმ დიზაინი</h3><p>შავი და წითელი ვიზუალი იდეალურად ჯდება MDSHOP ბრენდში.</p></div>
+        <div class="feature"><i>◆</i><h3>პრემიუმ დიზაინი</h3><p>შავი და წითელი ვიზუალი იდეალურად ჯდება MDHOME ბრენდში.</p></div>
     </div>
 </section>
 
@@ -206,7 +206,7 @@ h1{font-size:78px;line-height:.88;letter-spacing:-5px;margin:18px 0}
     <div class="show-img"></div>
     <div class="show-info">
         <span class="kicker">PRODUCT SHOWCASE</span>
-        <h2>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }}</h2>
+        <h2>{{ $product->name ?? 'MDHOME Pro Tennis Table' }}</h2>
         <p>{{ $product->description ?? 'პრემიუმ ტენისის მაგიდა სახლისთვის, ოფისისთვის ან გასართობი სივრცისთვის. დასაკეცი სისტემა, ბორბლები და ძლიერი ჩარჩო.' }}</p>
 
         <div class="specs">
@@ -220,7 +220,7 @@ h1{font-size:78px;line-height:.88;letter-spacing:-5px;margin:18px 0}
 
 <section class="offer" id="installment">
     <div>
-        <span class="kicker">MDSHOP OFFER</span>
+        <span class="kicker">MDHOME OFFER</span>
         <h2 style="font-size:46px;line-height:1;letter-spacing:-2px;margin-top:16px;">შეიძინე განვადებით</h2>
         <div class="price">{{ $price }}</div>
         <div class="month">თვეში {{ $month }}-დან</div>

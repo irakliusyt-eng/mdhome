@@ -87,7 +87,7 @@ return [
     'installment_calculate' => 'Calculate',
     'installment_word' => 'Installment',
     'installment_result_text' => 'Approx. per month · 0% installment demo calculation',
-    'dfc_badge' => 'MDSHOP SMART FITNESS',
+    'dfc_badge' => 'MDHOME SMART FITNESS',
     'dfc_title' => 'Live Fitness Console',
     'dfc_text' => 'Customers can control the workout directly from the site — time, calories, distance, daily goal and recommended model.',
     'dfc_weight' => 'Weight',

@@ -36,7 +36,7 @@ return [
     'basketball' => 'Баскетбол',
     'basketball_card_text' => 'Инвентарь для двора и зала',
     'billiards_room' => 'Для премиальной комнаты',
-    'journal_kicker' => 'MDSHOP FITNESS JOURNAL',
+    'journal_kicker' => 'MDHOME FITNESS JOURNAL',
     'journal_title' => 'Тренировки, питание и результаты в одном месте',
     'journal_text' => 'Советы, планы и идеи для тех, кто хочет прийти в форму дома.',
     'journal_treadmill' => 'Беговая дорожка',

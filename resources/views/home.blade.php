@@ -3,9 +3,91 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDSHOP | Premium Fitness Store</title>
+<title>MDHOME | Premium Fitness Store</title>
 
 <style>
+
+100%{transform:translateX(240%)}}
+
+
+100%{transform:translateX(240%)}}
+
+
+100%{transform:translateX(240%)}}
+
+100%{transform:translateX(240%)}}
+
+100%{transform:translateX(240%)}
+}
+/* Image/layout flash lock */
+html{
+    background:#060606!important;
+}
+body{
+    background:#060606!important;
+}
+img{
+    max-width:100%;
+    height:auto;
+}
+.hero,
+.category-slider,
+.slide,
+.orbit-board,
+.pcard,
+.product-card,
+.pimg,
+.cat-img,
+.other,
+.md-journal-img,
+.story-card,
+.insta-story-inner{
+    overflow:hidden;
+    background-color:#111!important;
+}
+.hero,
+.category-slider{
+    min-height:620px;
+}
+.pimg,
+.cat-img,
+.md-journal-img{
+    background-size:cover!important;
+    background-position:center!important;
+    background-repeat:no-repeat!important;
+}
+.orbit-center img,
+.slide-product img,
+.story-card img,
+.insta-story-inner img{
+    display:block!important;
+    width:100%!important;
+    height:100%!important;
+    object-fit:cover!important;
+}
+
+/* Refresh flash fix: hide mobile app immediately on desktop */
+@media (min-width: 769px){
+    body > .xapp,
+    body > .mobile-app,
+    body > .app-mobile,
+    body > .mobile-only-app{
+        display:none!important;
+        visibility:hidden!important;
+        height:0!important;
+        min-height:0!important;
+        overflow:hidden!important;
+    }
+}
+@media (max-width: 768px){
+    body > header,
+    body > main,
+    body > footer,
+    body > .desktop-site{
+        display:none!important;
+    }
+}
+
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
 --red:#ff1744;
@@ -2921,17 +3003,176 @@ html.md-lang-changing body{
     .md-contact-card h2{font-size:31px}
     .md-contact-actions{grid-template-columns:1fr}
 }
+
+@media (max-width: 768px){
+
+    .bank-calc{
+        margin: 22px 14px !important;
+        padding: 18px !important;
+        border-radius: 28px !important;
+        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)) !important;
+        border: 1px solid rgba(255,255,255,.14) !important;
+        box-shadow: 0 24px 70px rgba(0,0,0,.35) !important;
+        overflow: hidden !important;
+    }
+
+    body.light .bank-calc{
+        background: linear-gradient(180deg, #ffffff, #f4f7fb) !important;
+        border-color: #e5e9f0 !important;
+        box-shadow: 0 20px 55px rgba(20,30,50,.12) !important;
+    }
+
+    .bank-calc h2,
+    .bank-calc .section-title{
+        font-size: 22px !important;
+        line-height: 1.2 !important;
+        margin-bottom: 10px !important;
+        text-align: left !important;
+    }
+
+    .bank-calc p{
+        font-size: 14px !important;
+        line-height: 1.55 !important;
+        opacity: .82 !important;
+    }
+
+    .bank-calc input,
+    .bank-calc select{
+        width: 100% !important;
+        height: 56px !important;
+        border-radius: 18px !important;
+        font-size: 16px !important;
+        padding: 0 16px !important;
+        margin-top: 10px !important;
+        background: rgba(255,255,255,.09) !important;
+        border: 1px solid rgba(255,255,255,.14) !important;
+        color: inherit !important;
+        outline: none !important;
+    }
+
+    body.light .bank-calc input,
+    body.light .bank-calc select{
+        background: #fff !important;
+        border-color: #dde4ee !important;
+    }
+
+    .bank-calc button{
+        width: 100% !important;
+        height: 58px !important;
+        border-radius: 20px !important;
+        margin-top: 14px !important;
+        font-size: 16px !important;
+        font-weight: 900 !important;
+        border: none !important;
+        background: linear-gradient(135deg, #ff2f2f, #ff7a18) !important;
+        color: #fff !important;
+        box-shadow: 0 14px 35px rgba(255,55,55,.30) !important;
+    }
+
+    .bank-result,
+    .installment-result,
+    #bankResult,
+    #installmentResult{
+        margin-top: 16px !important;
+        padding: 16px !important;
+        border-radius: 22px !important;
+        background: rgba(255,255,255,.08) !important;
+        border: 1px solid rgba(255,255,255,.12) !important;
+        font-size: 15px !important;
+        line-height: 1.6 !important;
+    }
+
+    body.light .bank-result,
+    body.light .installment-result,
+    body.light #bankResult,
+    body.light #installmentResult{
+        background: #fff !important;
+        border-color: #e3e8f0 !important;
+    }
+
+    .bank-calc .calc-grid,
+    .bank-calc .form-grid,
+    .bank-calc .bank-grid{
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+
+}
+
+/* Hide product names only on first orbit slider cards */
+.slide-treadmill .cs-orbit-card div b{
+    display:none!important;
+}
+.slide-treadmill .cs-orbit-card div{
+    justify-content:center!important;
+}
+
+/* First slider - hide monthly labels under orbit images */
+.slide-treadmill .cs-orbit-card span{
+    display:none!important;
+}
+
+/* First-paint loader — must be parsed as part of <head> CSSOM so it is
+   already styled the instant <body> starts rendering. Nothing before it
+   in <body> can flash unstyled because this rule exists before body parsing begins. */
+#mdIntroScreen{
+position:fixed!important;inset:0!important;z-index:999999999!important;
+background:radial-gradient(circle at 50% 35%,rgba(255,23,68,.25),transparent 34%),linear-gradient(180deg,#080808,#000)!important;
+display:flex!important;align-items:center!important;justify-content:center!important;
+opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+transition:opacity .35s ease,visibility .35s ease!important;
+}
+#mdIntroScreen.md-hide{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#mdIntroScreen .box{display:flex;flex-direction:column;align-items:center;gap:18px}
+#mdIntroScreen .ring{width:64px;height:64px;border-radius:50%;border:4px solid rgba(255,255,255,.14);border-top-color:#ff1744;border-right-color:#ff4d6d;animation:spin .75s linear infinite;box-shadow:0 0 40px rgba(255,23,68,.35)}
+#mdIntroScreen .logo{font-size:36px;font-weight:950;letter-spacing:-1.5px;color:#fff;animation:pulse 1.2s ease-in-out infinite}
+#mdIntroScreen .logo span{color:#ff1744}
+#mdIntroScreen .line{width:170px;height:4px;border-radius:999px;background:rgba(255,255,255,.12);overflow:hidden}
+#mdIntroScreen .line:before{content:"";display:block;width:45%;height:100%;background:linear-gradient(90deg,#ff1744,#ff8aa0);animation:line 1s ease-in-out infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(1.05)}}
+@keyframes line{0%{transform:translateX(-120%)}100%{transform:translateX(250%)}}
 </style>
 
 </head>
 
 <body>
+<div id="mdIntroScreen">
+  <div class="box">
+    <div class="ring"></div>
+    <div class="logo">MD<span>HOME</span></div>
+    <div class="line"></div>
+  </div>
+</div>
+<script>
+(function(){
+  var MIN_MS = 450;      // premium feel: never flash-hide instantly even on warm cache
+  var MAX_MS = 5000;     // safety net: never trap the user behind the loader
+  var shownAt = Date.now();
+  var done = false;
+  function hide(){
+    if(done) return;
+    done = true;
+    var l = document.getElementById('mdIntroScreen');
+    if(!l) return;
+    var wait = Math.max(0, MIN_MS - (Date.now() - shownAt));
+    setTimeout(function(){
+      l.classList.add('md-hide');
+      setTimeout(function(){ l.remove(); }, 450);
+    }, wait);
+  }
+  window.addEventListener('load', hide);
+  setTimeout(hide, MAX_MS);
+})();
+</script>
+
 @include('mobile-app', ['latestNews' => $latestNews ?? collect(), 'featuredNews' => $featuredNews ?? null])
 
 
 <header>
 <div class="container nav">
-<div class="logo">MD<span>SHOP</span></div>
+<div class="logo">MD<span>HOME</span></div>
 <nav class="menu">
 <a href="/product/x6-pro">{{ __("messages.menu_treadmills") }}</a>
 <a href="#calc">{{ __("messages.menu_calculator") }}</a>
@@ -2973,7 +3214,7 @@ html.md-lang-changing body{
     </div>
 </div>
 
-<a href="#" id="openContactModal">{{ __("messages.menu_contact") }}</a>
+<a href="#" id="openContactModal" class="js-open-contact">{{ __("messages.menu_contact") }}</a>
 </nav>
 
 <div class="md-lang-switcher">
@@ -3271,7 +3512,7 @@ html.md-lang-changing body{
 document.addEventListener("DOMContentLoaded", function(){
     const stories = [
         {
-            title:"MDSHOP X6 Pro",
+            title:"MDHOME X6 Pro",
             price:"2,999₾",
             month:"79₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_1") }}",
@@ -3279,7 +3520,7 @@ document.addEventListener("DOMContentLoaded", function(){
             link:"/product/x6-pro"
         },
         {
-            title:"MDSHOP X3 Home",
+            title:"MDHOME X3 Home",
             price:"2,249₾",
             month:"69₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_2") }}",
@@ -3287,7 +3528,7 @@ document.addEventListener("DOMContentLoaded", function(){
             link:"/product/x3-home"
         },
         {
-            title:"MDSHOP M1",
+            title:"MDHOME M1",
             price:"1,699₾",
             month:"59₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_3") }}",
@@ -3295,7 +3536,7 @@ document.addEventListener("DOMContentLoaded", function(){
             link:"/product/m1"
         },
         {
-            title:"MDSHOP X8 Elite",
+            title:"MDHOME X8 Elite",
             price:"3,499₾",
             month:"89₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_4") }}",
@@ -3306,7 +3547,7 @@ document.addEventListener("DOMContentLoaded", function(){
         ,
         {
             title:@json($extraStory->title),
-            price:@json($extraStory->button_text ?: 'MDSHOP'),
+            price:@json($extraStory->button_text ?: 'MDHOME'),
             month:@json($extraStory->subtitle ?: 'Story'),
             desc:@json($extraStory->subtitle ?: ''),
             img:@json($extraStory->image ?: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1100&q=90'),
@@ -3502,7 +3743,7 @@ document.addEventListener("DOMContentLoaded", function(){
 @else
     <div class="product">
         <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
-        <h3>MDSHOP X6 Pro</h3>
+        <h3>MDHOME X6 Pro</h3>
         <p>{{ __("messages.treadmills_product1_text") }}</p>
         <div class="price">2,999₾</div>
         <div class="product-actions"><a class="btn btn-buy" href="/product/x6-pro">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
@@ -3951,7 +4192,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- MDSHOP Fitness Journal Section -->
+<!-- MDHOME Fitness Journal Section -->
 @if(isset($latestNews) && $latestNews->count())
 <section class="md-fitness-journal-section">
     <div class="md-journal-head">
@@ -3971,9 +4212,9 @@ document.addEventListener('DOMContentLoaded',function(){
             <article class="md-journal-card {{ $index === 0 ? 'md-journal-featured' : '' }}">
                 <div class="md-journal-img" style="background-image:url('{{ $jImg }}')"></div>
                 <div class="md-journal-content">
-                    <span>{{ $item->is_featured ? 'FEATURED' : 'MDSHOP JOURNAL' }}</span>
-                    <h3>{{ $item->title }}</h3>
-                    <p>{{ \Illuminate\Support\Str::limit($item->excerpt ?: $item->content, 115) }}</p>
+                    <span>{{ $item->is_featured ? 'FEATURED' : 'MDHOME JOURNAL' }}</span>
+                    <h3>{{ $item->localized_title }}</h3>
+                    <p>{{ \Illuminate\Support\Str::limit($item->localized_excerpt ?: $item->localized_content, 115) }}</p>
                     <a href="{{ route('news.show', $item->slug) }}">{{ __("messages.journal_card_link") }}</a>
                 </div>
             </article>
@@ -4103,17 +4344,17 @@ document.addEventListener('DOMContentLoaded',function(){
     }
 }
 </style>
-<!-- /MDSHOP Fitness Journal Section -->
+<!-- /MDHOME Fitness Journal Section -->
 
 
 <footer id="contact">
 <div class="container footer-grid">
-<div><h3>MDSHOP</h3><p>{{ __("messages.footer_about") }}</p></div>
-<div><h3>{{ __("messages.footer_categories") }}</h3><a>{{ __("messages.footer_treadmills") }}</a><br><a>{{ __("messages.footer_massagers") }}</a><br><a>{{ __("messages.footer_billiards") }}</a></div>
-<div><h3>{{ __("messages.footer_info") }}</h3><a>{{ __("messages.footer_delivery") }}</a><br><a>{{ __("messages.footer_warranty") }}</a><br><a>💳 {{ __("messages.footer_installment") }}</a></div>
-<div><h3>{{ __("messages.footer_contact") }}</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
+<div><h3>MDHOME</h3><p>{{ __("messages.footer_about") }}</p></div>
+<div><h3>{{ __("messages.footer_categories") }}</h3><a href="{{ route('products.index', ['category' => 'treadmills']) }}">{{ __("messages.footer_treadmills") }}</a><br><a href="{{ route('products.index', ['category' => 'massage']) }}">{{ __("messages.footer_massagers") }}</a><br><a href="{{ route('products.index', ['category' => 'billiard']) }}">{{ __("messages.footer_billiards") }}</a></div>
+<div><h3>{{ __("messages.footer_info") }}</h3><a href="#" class="js-open-contact">{{ __("messages.footer_delivery") }}</a><br><a href="#" class="js-open-contact">{{ __("messages.footer_warranty") }}</a><br><a href="#installment">{{ __("messages.footer_installment") }}</a></div>
+<div><h3>{{ __("messages.footer_contact") }}</h3><p>+995 551 39 99 78</p><p>+995 555 33 14 93</p><p>info@mdshop.ge</p></div>
 </div>
-<div class="container copy">© 2026 MDSHOP</div>
+<div class="container copy">© 2026 MDHOME</div>
 
 
 
@@ -4341,7 +4582,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <div class="md-contact-card">
         <button class="md-contact-close" id="closeContactModal" type="button">×</button>
 
-        <span class="md-contact-kicker">MDSHOP CONTACT</span>
+        <span class="md-contact-kicker">MDHOME CONTACT</span>
         <h2>კონტაქტი</h2>
         <p>დაგვიკავშირდით კონსულტაციისთვის, შეკვეთისთვის ან განვადების პირობების გასაგებად.</p>
 
@@ -4350,7 +4591,7 @@ document.addEventListener("DOMContentLoaded", function(){
                 <div class="md-contact-ico">✉</div>
                 <div>
                     <small>ელ-ფოსტა</small>
-                    <a href="mailto:info@mdshop.ge">info@mdshop.ge</a>
+                    <a href="mailto:info@mdhome.ge">info@mdhome.ge</a>
                 </div>
             </div>
 
@@ -4374,23 +4615,25 @@ document.addEventListener("DOMContentLoaded", function(){
 
         <div class="md-contact-actions">
             <a class="md-contact-btn red" href="tel:+995551399978">დარეკვა</a>
-            <a class="md-contact-btn dark" href="mailto:info@mdshop.ge">ელ-ფოსტა</a>
+            <a class="md-contact-btn dark" href="mailto:info@mdhome.ge">ელ-ფოსტა</a>
         </div>
     </div>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", function(){
-    const openBtn = document.getElementById("openContactModal");
+    const openBtns = document.querySelectorAll(".js-open-contact");
     const modal = document.getElementById("mdContactModal");
     const closeBtn = document.getElementById("closeContactModal");
 
-    if(!openBtn || !modal || !closeBtn) return;
+    if(!openBtns.length || !modal || !closeBtn) return;
 
-    openBtn.addEventListener("click", function(e){
-        e.preventDefault();
-        modal.classList.add("active");
-        document.body.style.overflow = "hidden";
+    openBtns.forEach(function(openBtn){
+        openBtn.addEventListener("click", function(e){
+            e.preventDefault();
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        });
     });
 
     closeBtn.addEventListener("click", function(){
@@ -4414,121 +4657,10 @@ document.addEventListener("DOMContentLoaded", function(){
 });
 </script>
 
+
+@include('partials.auto-translate')
+
+
 </body>
 </html>
-
-<style>
-@media (max-width: 768px){
-
-    .bank-calc{
-        margin: 22px 14px !important;
-        padding: 18px !important;
-        border-radius: 28px !important;
-        background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.04)) !important;
-        border: 1px solid rgba(255,255,255,.14) !important;
-        box-shadow: 0 24px 70px rgba(0,0,0,.35) !important;
-        overflow: hidden !important;
-    }
-
-    body.light .bank-calc{
-        background: linear-gradient(180deg, #ffffff, #f4f7fb) !important;
-        border-color: #e5e9f0 !important;
-        box-shadow: 0 20px 55px rgba(20,30,50,.12) !important;
-    }
-
-    .bank-calc h2,
-    .bank-calc .section-title{
-        font-size: 22px !important;
-        line-height: 1.2 !important;
-        margin-bottom: 10px !important;
-        text-align: left !important;
-    }
-
-    .bank-calc p{
-        font-size: 14px !important;
-        line-height: 1.55 !important;
-        opacity: .82 !important;
-    }
-
-    .bank-calc input,
-    .bank-calc select{
-        width: 100% !important;
-        height: 56px !important;
-        border-radius: 18px !important;
-        font-size: 16px !important;
-        padding: 0 16px !important;
-        margin-top: 10px !important;
-        background: rgba(255,255,255,.09) !important;
-        border: 1px solid rgba(255,255,255,.14) !important;
-        color: inherit !important;
-        outline: none !important;
-    }
-
-    body.light .bank-calc input,
-    body.light .bank-calc select{
-        background: #fff !important;
-        border-color: #dde4ee !important;
-    }
-
-    .bank-calc button{
-        width: 100% !important;
-        height: 58px !important;
-        border-radius: 20px !important;
-        margin-top: 14px !important;
-        font-size: 16px !important;
-        font-weight: 900 !important;
-        border: none !important;
-        background: linear-gradient(135deg, #ff2f2f, #ff7a18) !important;
-        color: #fff !important;
-        box-shadow: 0 14px 35px rgba(255,55,55,.30) !important;
-    }
-
-    .bank-result,
-    .installment-result,
-    #bankResult,
-    #installmentResult{
-        margin-top: 16px !important;
-        padding: 16px !important;
-        border-radius: 22px !important;
-        background: rgba(255,255,255,.08) !important;
-        border: 1px solid rgba(255,255,255,.12) !important;
-        font-size: 15px !important;
-        line-height: 1.6 !important;
-    }
-
-    body.light .bank-result,
-    body.light .installment-result,
-    body.light #bankResult,
-    body.light #installmentResult{
-        background: #fff !important;
-        border-color: #e3e8f0 !important;
-    }
-
-    .bank-calc .calc-grid,
-    .bank-calc .form-grid,
-    .bank-calc .bank-grid{
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 12px !important;
-    }
-
-}
-</style>
-
-<style>
-/* Hide product names only on first orbit slider cards */
-.slide-treadmill .cs-orbit-card div b{
-    display:none!important;
-}
-.slide-treadmill .cs-orbit-card div{
-    justify-content:center!important;
-}
-</style>
-
-<style>
-/* First slider - hide monthly labels under orbit images */
-.slide-treadmill .cs-orbit-card span{
-    display:none!important;
-}
-</style>
 

@@ -73,7 +73,7 @@
             <div class="xhero-content">
                 
                 
-                <a href="{{ route('products.index', ['category' => 'treadmills']) }}">სარბენი ბილიკების ნახვა</a>
+                <a href="{{ route('products.index', ['category' => 'treadmills']) }}">{{ __("messages.mobile_hero_view_treadmills") }}</a>
             </div>
         </section>
 
@@ -128,9 +128,9 @@
                 @endphp
 
                 <a href="/product/{{ $product->slug }}" class="xproduct" style="--img:url('{{ $mobileProductImage }}')">
-                    <small>{{ $product->category_key === 'treadmills' ? 'Treadmill' : 'MDSHOP' }}</small>
+                    <small>{{ $product->category_key === 'treadmills' ? 'Treadmill' : 'MDHOME' }}</small>
                     <div>
-                        <h3>{{ $product->name }}</h3>
+                        <h3>{{ $product->localized_name }}</h3>
                         <b>{{ $product->monthly_price ?: $product->price }} / {{ __("messages.month_short") }}</b>
                         <div class="xproduct-actions">
                             <span>{{ __("messages.story_buy") }}</span>
@@ -380,9 +380,9 @@
                     <a href="{{ route('news.show', $item->slug) }}" class="xmobile-journal-card" style="text-decoration:none;color:inherit;">
                         <div class="xmobile-journal-img" style="background-image:url('{{ $mNewsImg }}')"></div>
                         <div>
-                            <span>{{ $item->is_featured ? 'FEATURED' : 'MDSHOP JOURNAL' }}</span>
-                            <h3>{{ $item->title }}</h3>
-                            <p>{{ \Illuminate\Support\Str::limit($item->excerpt ?: $item->content, 90) }}</p>
+                            <span>{{ $item->is_featured ? 'FEATURED' : 'MDHOME JOURNAL' }}</span>
+                            <h3>{{ $item->localized_title }}</h3>
+                            <p>{{ \Illuminate\Support\Str::limit($item->localized_excerpt ?: $item->localized_content, 90) }}</p>
                         </div>
                     </a>
                 @endforeach
@@ -788,7 +788,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 
-/* MDSHOP APP V2 */
+/* MDHOME APP V2 */
 
 document.addEventListener('DOMContentLoaded',function(){
     const summaryTitle=document.getElementById('mdv2SummaryTitle');
@@ -1263,3 +1263,5 @@ document.addEventListener('DOMContentLoaded', function () {
     .xmobile-lang-switcher{display:none!important}
 }
 </style>
+
+@include('partials.auto-translate')

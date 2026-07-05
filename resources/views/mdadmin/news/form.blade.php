@@ -20,12 +20,23 @@
 
     <div class="grid">
         <div>
-            <label>სათაური</label>
+            <label>სათაური (ქართული)</label>
             <input name="title" value="{{ old('title', $item->title ?? '') }}" required>
         </div>
         <div>
             <label>Slug</label>
             <input name="slug" value="{{ old('slug', $item->slug ?? '') }}" placeholder="ცარიელი დატოვე და ავტომატურად შეიქმნება">
+        </div>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+        <div>
+            <label>Title (English)</label>
+            <input name="title_en" value="{{ old('title_en', $item->title_en ?? '') }}" placeholder="ცარიელი დატოვე და ქართული გამოჩნდება">
+        </div>
+        <div>
+            <label>Заголовок (Русский)</label>
+            <input name="title_ru" value="{{ old('title_ru', $item->title_ru ?? '') }}" placeholder="ცარიელი დატოვე და ქართული გამოჩნდება">
         </div>
     </div>
 
@@ -40,13 +51,35 @@
     </div>
 
     <div style="margin-top:18px">
-        <label>მოკლე ტექსტი</label>
+        <label>მოკლე ტექსტი (ქართული)</label>
         <textarea name="excerpt" rows="4">{{ old('excerpt', $item->excerpt ?? '') }}</textarea>
     </div>
 
+    <div class="grid" style="margin-top:12px">
+        <div>
+            <label>Short text (English)</label>
+            <textarea name="excerpt_en" rows="4">{{ old('excerpt_en', $item->excerpt_en ?? '') }}</textarea>
+        </div>
+        <div>
+            <label>Краткий текст (Русский)</label>
+            <textarea name="excerpt_ru" rows="4">{{ old('excerpt_ru', $item->excerpt_ru ?? '') }}</textarea>
+        </div>
+    </div>
+
     <div style="margin-top:18px">
-        <label>სრული ტექსტი</label>
+        <label>სრული ტექსტი (ქართული)</label>
         <textarea name="content" rows="10">{{ old('content', $item->content ?? '') }}</textarea>
+    </div>
+
+    <div class="grid" style="margin-top:12px">
+        <div>
+            <label>Full text (English)</label>
+            <textarea name="content_en" rows="10">{{ old('content_en', $item->content_en ?? '') }}</textarea>
+        </div>
+        <div>
+            <label>Полный текст (Русский)</label>
+            <textarea name="content_ru" rows="10">{{ old('content_ru', $item->content_ru ?? '') }}</textarea>
+        </div>
     </div>
 
     <div class="grid" style="margin-top:18px">

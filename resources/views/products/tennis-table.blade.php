@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }} | MDSHOP</title>
+<title>{{ $product->name ?? 'MDHOME Pro Tennis Table' }} | MDHOME</title>
 
 <style>
 *{box-sizing:border-box}
@@ -392,7 +392,7 @@ h1{
 
 <body>
 @php
-    $name = $product->name ?? 'MDSHOP Pro Tennis Table';
+    $name = $product->name ?? 'MDHOME Pro Tennis Table';
     $price = $product->price ?? '1899₾';
     $month = $product->monthly_price ?? '59₾';
     $bog = $product->bog_monthly ?? '62₾';
@@ -412,7 +412,7 @@ h1{
 <div class="page">
     <nav class="nav">
         <div class="navin">
-            <a class="logo" href="/">MDSHOP</a>
+            <a class="logo" href="/">MDHOME</a>
             <div class="navlinks">
                 <a href="#specs">მონაცემები</a>
                 <a href="#reviews">შეფასებები</a>
@@ -550,7 +550,7 @@ h1{
             <div class="title">
                 <div>
                     <h2>სხვა მოდელები</h2>
-                    <p>მსგავსი პრემიუმ პროდუქტები MDSHOP-დან</p>
+                    <p>მსგავსი პრემიუმ პროდუქტები MDHOME-დან</p>
                 </div>
             </div>
 
@@ -561,7 +561,7 @@ h1{
                 </a>
                 <a class="related-card" href="/product/x6-pro">
                     <div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=900&q=90')"></div>
-                    <div class="related-body"><h3>MDSHOP X6 Pro</h3><p>სარბენი ბილიკი</p></div>
+                    <div class="related-body"><h3>MDHOME X6 Pro</h3><p>სარბენი ბილიკი</p></div>
                 </a>
                 <a class="related-card" href="/">
                     <div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=900&q=90')"></div>
@@ -597,5 +597,6 @@ document.addEventListener('DOMContentLoaded', function(){
     if(months) months.addEventListener('change', calcInstallment);
 });
 </script>
+@include('partials.auto-translate')
 </body>
 </html>

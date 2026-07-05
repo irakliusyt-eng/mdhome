@@ -614,7 +614,7 @@ document.addEventListener('DOMContentLoaded',function(){
 });
 
 
-/* MDSHOP APP V2 */
+/* MDHOME APP V2 */
 
 document.addEventListener('DOMContentLoaded',function(){
     const summaryTitle=document.getElementById('mdv2SummaryTitle');

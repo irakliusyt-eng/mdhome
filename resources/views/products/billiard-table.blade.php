@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $product->name ?? 'MDSHOP Pro Billiard Table' }} | MDSHOP</title>
+<title>{{ $product->name ?? 'MDHOME Pro Billiard Table' }} | MDHOME</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#030506;color:#fff}
@@ -88,7 +88,7 @@ h1{margin:0 0 14px;font-size:clamp(38px,4.5vw,62px);line-height:.98;letter-spaci
 </head>
 <body>
 @php
-    $name = $product->name ?? 'MDSHOP Pro Billiard Table';
+    $name = $product->name ?? 'MDHOME Pro Billiard Table';
     $price = $product->price ?? '2799₾';
     $month = $product->monthly_price ?? '79₾';
     $bog = $product->bog_monthly ?? '82₾';
@@ -103,7 +103,7 @@ h1{margin:0 0 14px;font-size:clamp(38px,4.5vw,62px);line-height:.98;letter-spaci
 @endphp
 
 <div class="page">
-<nav class="nav"><div class="navin"><a class="logo" href="/">MDSHOP</a><div class="navlinks"><a href="#specs">მონაცემები</a><a href="#reviews">შეფასებები</a><a href="#related">სხვა მოდელები</a></div><div class="navicons"><a class="iconbtn" href="/">⌂</a><a class="iconbtn" href="#related">♡</a></div></div></nav>
+<nav class="nav"><div class="navin"><a class="logo" href="/">MDHOME</a><div class="navlinks"><a href="#specs">მონაცემები</a><a href="#reviews">შეფასებები</a><a href="#related">სხვა მოდელები</a></div><div class="navicons"><a class="iconbtn" href="/">⌂</a><a class="iconbtn" href="#related">♡</a></div></div></nav>
 
 <main class="wrap">
 <section class="hero">
@@ -197,7 +197,7 @@ h1{margin:0 0 14px;font-size:clamp(38px,4.5vw,62px);line-height:.98;letter-spaci
     <div class="related">
         <a class="related-card" href="/product/pro-tennis-table"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1534158914592-062992fbe900?auto=format&fit=crop&w=900&q=90')"></div><div class="related-body"><h3>ტენისის მაგიდა</h3><p>Pro Table Tennis</p></div></a>
         <a class="related-card" href="/category/massage"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1600334129128-685c5582fd35?auto=format&fit=crop&w=900&q=90')"></div><div class="related-body"><h3>მასაჟორები</h3><p>Home Spa კატეგორია</p></div></a>
-        <a class="related-card" href="/product/x6-pro"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=900&q=90')"></div><div class="related-body"><h3>MDSHOP X6 Pro</h3><p>სარბენი ბილიკი</p></div></a>
+        <a class="related-card" href="/product/x6-pro"><div class="related-img" style="background-image:url('https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=900&q=90')"></div><div class="related-body"><h3>MDHOME X6 Pro</h3><p>სარბენი ბილიკი</p></div></a>
     </div>
 </section>
 
@@ -225,5 +225,6 @@ document.addEventListener('DOMContentLoaded',function(){
     document.getElementById('installmentMonths')?.addEventListener('change',calcInstallment);
 });
 </script>
+@include('partials.auto-translate')
 </body>
 </html>

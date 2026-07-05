@@ -87,7 +87,7 @@ return [
     'installment_calculate' => 'დათვლა',
     'installment_word' => 'განვადება',
     'installment_result_text' => 'თვეში დაახლოებით · 0% განვადების demo კალკულაცია',
-    'dfc_badge' => 'MDSHOP SMART FITNESS',
+    'dfc_badge' => 'MDHOME SMART FITNESS',
     'dfc_title' => 'Live Fitness Console',
     'dfc_text' => 'მომხმარებელი პირდაპირ საიტიდან აკონტროლებს ვარჯიშს — დრო, კალორია, კილომეტრი, დღიური მიზანი და რეკომენდებული მოდელი.',
     'dfc_weight' => 'წონა',

@@ -36,7 +36,7 @@ return [
     'basketball' => 'კალათბურთი',
     'basketball_card_text' => 'ეზოსა და დარბაზის ინვენტარი',
     'billiards_room' => 'პრემიუმ ოთახისთვის',
-    'journal_kicker' => 'MDSHOP FITNESS JOURNAL',
+    'journal_kicker' => 'MDHOME FITNESS JOURNAL',
     'journal_title' => 'ვარჯიში, კვება და შედეგები ერთ სივრცეში',
     'journal_text' => 'რჩევები, გეგმები და იდეები მათთვის, ვისაც ფორმაში ჩადგომა სახლში უნდა.',
     'journal_treadmill' => 'სარბენი ბილიკი',

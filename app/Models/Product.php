@@ -8,6 +8,8 @@ class Product extends Model
 {
     protected $fillable = [
         'name',
+        'name_en',
+        'name_ru',
         'slug',
         'category_key',
         'price',
@@ -36,5 +38,18 @@ class Product extends Model
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function getLocalizedNameAttribute(): ?string
+    {
+        $locale = app()->getLocale();
+
+        if ($locale === 'ka') {
+            return $this->name;
+        }
+
+        $translated = $this->{"name_{$locale}"} ?? null;
+
+        return $translated !== null && $translated !== '' ? $translated : $this->name;
     }
 }

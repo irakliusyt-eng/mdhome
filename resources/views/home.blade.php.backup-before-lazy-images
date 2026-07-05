@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MDSHOP | Premium Fitness Store</title>
+<title>MDHOME | Premium Fitness Store</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -3275,7 +3275,7 @@ html.md-lang-changing body{
 document.addEventListener("DOMContentLoaded", function(){
     const stories = [
         {
-            title:"MDSHOP X6 Pro",
+            title:"MDHOME X6 Pro",
             price:"2,999₾",
             month:"79₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_1") }}",
@@ -3283,7 +3283,7 @@ document.addEventListener("DOMContentLoaded", function(){
             link:"/product/x6-pro"
         },
         {
-            title:"MDSHOP X3 Home",
+            title:"MDHOME X3 Home",
             price:"2,249₾",
             month:"69₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_2") }}",
@@ -3291,7 +3291,7 @@ document.addEventListener("DOMContentLoaded", function(){
             link:"/product/x3-home"
         },
         {
-            title:"MDSHOP M1",
+            title:"MDHOME M1",
             price:"1,699₾",
             month:"59₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_3") }}",
@@ -3299,7 +3299,7 @@ document.addEventListener("DOMContentLoaded", function(){
             link:"/product/m1"
         },
         {
-            title:"MDSHOP X8 Elite",
+            title:"MDHOME X8 Elite",
             price:"3,499₾",
             month:"89₾ / {{ __("messages.month_short") }}",
             desc:"{{ __("messages.story_desc_4") }}",
@@ -3310,7 +3310,7 @@ document.addEventListener("DOMContentLoaded", function(){
         ,
         {
             title:@json($extraStory->title),
-            price:@json($extraStory->button_text ?: 'MDSHOP'),
+            price:@json($extraStory->button_text ?: 'MDHOME'),
             month:@json($extraStory->subtitle ?: 'Story'),
             desc:@json($extraStory->subtitle ?: ''),
             img:@json($extraStory->image ?: 'https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=1100&q=90'),
@@ -3506,7 +3506,7 @@ document.addEventListener("DOMContentLoaded", function(){
 @else
     <div class="product">
         <div class="pimg" style="background-image:url('https://images.unsplash.com/photo-1593079831268-3381b0db4a77?auto=format&fit=crop&w=700&q=90')"></div>
-        <h3>MDSHOP X6 Pro</h3>
+        <h3>MDHOME X6 Pro</h3>
         <p>{{ __("messages.treadmills_product1_text") }}</p>
         <div class="price">2,999₾</div>
         <div class="product-actions"><a class="btn btn-buy" href="/product/x6-pro">{{ __("messages.story_buy") }}</a><a class="btn btn-install" href="#installment">💳 {{ __("messages.treadmills_installment_from") }}</a></div>
@@ -3955,7 +3955,7 @@ document.addEventListener('DOMContentLoaded',function(){
 
 
 
-<!-- MDSHOP Fitness Journal Section -->
+<!-- MDHOME Fitness Journal Section -->
 @if(isset($latestNews) && $latestNews->count())
 <section class="md-fitness-journal-section">
     <div class="md-journal-head">
@@ -3975,7 +3975,7 @@ document.addEventListener('DOMContentLoaded',function(){
             <article class="md-journal-card {{ $index === 0 ? 'md-journal-featured' : '' }}">
                 <div class="md-journal-img" style="background-image:url('{{ $jImg }}')"></div>
                 <div class="md-journal-content">
-                    <span>{{ $item->is_featured ? 'FEATURED' : 'MDSHOP JOURNAL' }}</span>
+                    <span>{{ $item->is_featured ? 'FEATURED' : 'MDHOME JOURNAL' }}</span>
                     <h3>{{ $item->title }}</h3>
                     <p>{{ \Illuminate\Support\Str::limit($item->excerpt ?: $item->content, 115) }}</p>
                     <a href="{{ route('news.show', $item->slug) }}">{{ __("messages.journal_card_link") }}</a>
@@ -4107,17 +4107,17 @@ document.addEventListener('DOMContentLoaded',function(){
     }
 }
 </style>
-<!-- /MDSHOP Fitness Journal Section -->
+<!-- /MDHOME Fitness Journal Section -->
 
 
 <footer id="contact">
 <div class="container footer-grid">
-<div><h3>MDSHOP</h3><p>{{ __("messages.footer_about") }}</p></div>
+<div><h3>MDHOME</h3><p>{{ __("messages.footer_about") }}</p></div>
 <div><h3>{{ __("messages.footer_categories") }}</h3><a>{{ __("messages.footer_treadmills") }}</a><br><a>{{ __("messages.footer_massagers") }}</a><br><a>{{ __("messages.footer_billiards") }}</a></div>
 <div><h3>{{ __("messages.footer_info") }}</h3><a>{{ __("messages.footer_delivery") }}</a><br><a>{{ __("messages.footer_warranty") }}</a><br><a>💳 {{ __("messages.footer_installment") }}</a></div>
-<div><h3>{{ __("messages.footer_contact") }}</h3><p>+995 555 123 456</p><p>info@mdshop.ge</p></div>
+<div><h3>{{ __("messages.footer_contact") }}</h3><p>+995 555 123 456</p><p>info@mdhome.ge</p></div>
 </div>
-<div class="container copy">© 2026 MDSHOP</div>
+<div class="container copy">© 2026 MDHOME</div>
 
 
 
@@ -4345,7 +4345,7 @@ document.addEventListener("DOMContentLoaded", function(){
     <div class="md-contact-card">
         <button class="md-contact-close" id="closeContactModal" type="button">×</button>
 
-        <span class="md-contact-kicker">MDSHOP CONTACT</span>
+        <span class="md-contact-kicker">MDHOME CONTACT</span>
         <h2>კონტაქტი</h2>
         <p>დაგვიკავშირდით კონსულტაციისთვის, შეკვეთისთვის ან განვადების პირობების გასაგებად.</p>
 
@@ -4354,7 +4354,7 @@ document.addEventListener("DOMContentLoaded", function(){
                 <div class="md-contact-ico">✉</div>
                 <div>
                     <small>ელ-ფოსტა</small>
-                    <a href="mailto:info@mdshop.ge">info@mdshop.ge</a>
+                    <a href="mailto:info@mdhome.ge">info@mdhome.ge</a>
                 </div>
             </div>
 
@@ -4378,7 +4378,7 @@ document.addEventListener("DOMContentLoaded", function(){
 
         <div class="md-contact-actions">
             <a class="md-contact-btn red" href="tel:+995551399978">დარეკვა</a>
-            <a class="md-contact-btn dark" href="mailto:info@mdshop.ge">ელ-ფოსტა</a>
+            <a class="md-contact-btn dark" href="mailto:info@mdhome.ge">ელ-ფოსტა</a>
         </div>
     </div>
 </div>

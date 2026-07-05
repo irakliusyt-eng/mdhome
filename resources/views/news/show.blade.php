@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ $news->title }} — MDSHOP</title>
-    <meta name="description" content="{{ $news->excerpt }}">
+    <title>{{ $news->localized_title }} — MDHOME</title>
+    <meta name="description" content="{{ $news->localized_excerpt }}">
     <style>
         :root{--bg:#050505;--card:#101010;--line:#222;--text:#fff;--muted:#9b9b9b;--red:#ff1744;--red2:#ff5a1f}
         *{box-sizing:border-box;margin:0;padding:0}
@@ -46,8 +46,8 @@
 <body>
     <div class="wrap">
         <div class="top">
-            <a class="brand" href="/">MDSHOP</a>
-            <a class="back" href="/">← მთავარზე</a>
+            <a class="brand" href="/">MDHOME</a>
+            <a class="back" href="/">{{ __("messages.news_back_home") }}</a>
         </div>
 
         @php
@@ -59,19 +59,19 @@
         <article class="hero">
             <div class="image" style="background-image:url('{{ $img }}')"></div>
             <div class="hero-content">
-                <span class="badge">{{ $news->is_featured ? 'FEATURED NEWS' : 'MDSHOP JOURNAL' }}</span>
-                <h1>{{ $news->title }}</h1>
+                <span class="badge">{{ $news->is_featured ? __("messages.news_badge_featured") : __("messages.news_badge_journal") }}</span>
+                <h1>{{ $news->localized_title }}</h1>
                 <div class="date">{{ optional($news->published_at)->format('d.m.Y') }}</div>
-                @if($news->excerpt)
-                    <div class="excerpt">{{ $news->excerpt }}</div>
+                @if($news->localized_excerpt)
+                    <div class="excerpt">{{ $news->localized_excerpt }}</div>
                 @endif
-                <div class="content">{{ $news->content }}</div>
+                <div class="content">{{ $news->localized_content }}</div>
             </div>
         </article>
 
         @if($latestNews->count())
             <section class="latest">
-                <h2>Latest News</h2>
+                <h2>{{ __("messages.news_latest_title") }}</h2>
                 <div class="grid">
                     @foreach($latestNews as $item)
                         @php
@@ -82,8 +82,8 @@
                         <a class="card" href="{{ route('news.show', $item->slug) }}">
                             <div class="card-img" style="background-image:url('{{ $itemImg }}')"></div>
                             <div class="card-body">
-                                <h3>{{ $item->title }}</h3>
-                                <p>{{ \Illuminate\Support\Str::limit($item->excerpt ?: $item->content, 90) }}</p>
+                                <h3>{{ $item->localized_title }}</h3>
+                                <p>{{ \Illuminate\Support\Str::limit($item->localized_excerpt ?: $item->localized_content, 90) }}</p>
                             </div>
                         </a>
                     @endforeach

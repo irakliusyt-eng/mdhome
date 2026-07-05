@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $product->landing_title ?: $product->name }} | MDSHOP</title>
+<title>{{ $product->landing_title ?: $product->name }} | MDHOME</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
@@ -85,7 +85,7 @@ h1{font-size:clamp(42px,5vw,78px);line-height:.9;letter-spacing:-4px;margin:18px
 <div class="page">
     <nav class="nav">
         <div class="navin">
-            <a class="logo" href="/">MDSHOP</a>
+            <a class="logo" href="/">MDHOME</a>
             <a class="btn-top" href="#order">შეკვეთა</a>
         </div>
     </nav>
@@ -101,7 +101,7 @@ h1{font-size:clamp(42px,5vw,78px);line-height:.9;letter-spacing:-4px;margin:18px
                     <div class="metric"><b>Premium</b><span>ხარისხი</span></div>
                     <div class="metric"><b>24 თვე</b><span>განვადება</span></div>
                     <div class="metric"><b>Fast</b><span>მიწოდება</span></div>
-                    <div class="metric"><b>MDSHOP</b><span>გარანტია</span></div>
+                    <div class="metric"><b>MDHOME</b><span>გარანტია</span></div>
                 </div>
 
                 <div class="offer">
@@ -150,7 +150,7 @@ h1{font-size:clamp(42px,5vw,78px);line-height:.9;letter-spacing:-4px;margin:18px
             <div class="features">
                 <div class="feature"><i>◆</i><h3>{{ $product->landing_badge_1 ?: 'Premium Design' }}</h3><p>გამორჩეული ვიზუალი და კომფორტული გამოყენება.</p></div>
                 <div class="feature"><i>●</i><h3>{{ $product->landing_badge_2 ?: 'Easy Payment' }}</h3><p>შესაძლებელია განვადებით შეძენა რამდენიმე ბანკით.</p></div>
-                <div class="feature"><i>▣</i><h3>{{ $product->landing_badge_3 ?: 'MDSHOP Support' }}</h3><p>კონსულტაცია, შეკვეთა და მიწოდების ორგანიზება.</p></div>
+                <div class="feature"><i>▣</i><h3>{{ $product->landing_badge_3 ?: 'MDHOME Support' }}</h3><p>კონსულტაცია, შეკვეთა და მიწოდების ორგანიზება.</p></div>
             </div>
         </section>
 
@@ -161,5 +161,6 @@ h1{font-size:clamp(42px,5vw,78px);line-height:.9;letter-spacing:-4px;margin:18px
         </section>
     </main>
 </div>
+@include('partials.auto-translate')
 </body>
 </html>

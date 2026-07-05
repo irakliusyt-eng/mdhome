@@ -3,7 +3,7 @@
 @section('content')
 <div class="dash-hero">
     <div>
-        <div class="dash-kicker">MDSHOP CRM</div>
+        <div class="dash-kicker">MDHOME CRM</div>
         <h1>Premium Admin Dashboard</h1>
         <p>Leads, orders, products and daily performance overview.</p>
     </div>

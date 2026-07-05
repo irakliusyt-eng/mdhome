@@ -87,7 +87,7 @@ return [
     'installment_calculate' => 'დათვლა',
     'installment_word' => 'განვადება',
     'installment_result_text' => 'თვეში დაახლოებით · 0% განვადების demo კალკულაცია',
-    'dfc_badge' => 'MDSHOP SMART FITNESS',
+    'dfc_badge' => 'MDHOME SMART FITNESS',
     'dfc_title' => 'Live Fitness Console',
     'dfc_text' => 'მომხმარებელი პირდაპირ საიტიდან აკონტროლებს ვარჯიშს — დრო, კალორია, კილომეტრი, დღიური მიზანი და რეკომენდებული მოდელი.',
     'dfc_weight' => 'წონა',
@@ -128,7 +128,7 @@ return [
     'journal_card3_title' => 'რამდენი კალორია იწვება 10,000 ნაბიჯზე?',
     'journal_card3_text' => 'მარტივი ახსნა წონის, სიჩქარის და ყოველდღიური აქტივობის მიხედვით.',
     'journal_card_link' => 'წაიკითხე →',
-    'journal_kicker' => 'MDSHOP FITNESS JOURNAL',
+    'journal_kicker' => 'MDHOME FITNESS JOURNAL',
     'journal_title' => 'ფიტნეს ჟურნალი',
     'journal_text' => 'რჩევები წონის კლებისთვის, ვარჯიშისთვის და სწორი პროდუქტის არჩევისთვის.',
 ];

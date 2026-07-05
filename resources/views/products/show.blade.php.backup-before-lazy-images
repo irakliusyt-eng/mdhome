@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $product['name'] }} | MDSHOP</title>
+<title>{{ $product['name'] }} | MDHOME</title>
 
 <style>
 *{box-sizing:border-box}
@@ -645,7 +645,7 @@ h1{
 
 <header class="nav">
     <div class="navin">
-        <a href="/" class="logo">MDSHOP</a>
+        <a href="/" class="logo">MDHOME</a>
         <nav class="navlinks">
             <a href="/">მთავარი</a>
             <a href="#banks">განვადება</a>
@@ -841,7 +841,7 @@ h1{
         <div class="card">
             <div class="cardpic"><img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
-                <h3>MDSHOP X3 Home</h3>
+                <h3>MDHOME X3 Home</h3>
                 <div class="cardprice">69₾ <small>/ თვეში</small></div>
                 <a class="cardbtn" href="/product/x3-home">ნახვა <span>→</span></a>
             </div>
@@ -850,7 +850,7 @@ h1{
         <div class="card">
             <div class="cardpic"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
-                <h3>MDSHOP M1</h3>
+                <h3>MDHOME M1</h3>
                 <div class="cardprice">59₾ <small>/ თვეში</small></div>
                 <a class="cardbtn" href="/product/m1">ნახვა <span>→</span></a>
             </div>
@@ -859,7 +859,7 @@ h1{
         <div class="card">
             <div class="cardpic"><img src="https://images.unsplash.com/photo-1599058917212-d750089bc07e?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
-                <h3>MDSHOP X8 Elite</h3>
+                <h3>MDHOME X8 Elite</h3>
                 <div class="cardprice">89₾ <small>/ თვეში</small></div>
                 <a class="cardbtn" href="/product/x8-elite">ნახვა <span>→</span></a>
             </div>
@@ -868,7 +868,7 @@ h1{
         <div class="card">
             <div class="cardpic"><img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?auto=format&fit=crop&w=800&q=80" alt=""></div>
             <div class="cardbody">
-                <h3>MDSHOP X5</h3>
+                <h3>MDHOME X5</h3>
                 <div class="cardprice">72₾ <small>/ თვეში</small></div>
                 <a class="cardbtn" href="tel:500059926">შეკვეთა <span>→</span></a>
             </div>

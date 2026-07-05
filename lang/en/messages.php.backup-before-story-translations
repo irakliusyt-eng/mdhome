@@ -36,7 +36,7 @@ return [
     'basketball' => 'Basketball',
     'basketball_card_text' => 'Equipment for the yard and gym',
     'billiards_room' => 'For a premium room',
-    'journal_kicker' => 'MDSHOP FITNESS JOURNAL',
+    'journal_kicker' => 'MDHOME FITNESS JOURNAL',
     'journal_title' => 'Training, nutrition and results in one place',
     'journal_text' => 'Tips, plans and ideas for people who want to get in shape at home.',
     'journal_treadmill' => 'Treadmill',

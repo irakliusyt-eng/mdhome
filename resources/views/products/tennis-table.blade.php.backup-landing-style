@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }} — MDSHOP</title>
+<title>{{ $product->name ?? 'MDHOME Pro Tennis Table' }} — MDHOME</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,"Inter",Arial,sans-serif;background:#030303;color:#fff;overflow-x:hidden}
@@ -68,14 +68,14 @@ trust{}
 
 <div class="wrap">
     <div class="top">
-        <a class="brand" href="/">MDSHOP</a>
+        <a class="brand" href="/">MDHOME</a>
         <a class="back" href="/">← მთავარზე</a>
     </div>
 
     <section class="hero">
         <div>
             <span class="kicker">PRO TABLE TENNIS</span>
-            <h1>{{ $product->name ?? 'MDSHOP Pro Tennis Table' }}</h1>
+            <h1>{{ $product->name ?? 'MDHOME Pro Tennis Table' }}</h1>
             <p class="lead">პროფესიონალური ტენისის მაგიდა სახლისთვის, ოფისისთვის ან გასართობი სივრცისთვის. ძლიერი კონსტრუქცია, დასაკეცი სისტემა და პრემიუმ ვიზუალი.</p>
             <div class="actions">
                 <a class="btn btn-main" href="#order">შეკვეთა</a>
@@ -118,7 +118,7 @@ trust{}
     <section class="section showcase">
         <div class="big-photo"></div>
         <div class="info" id="order">
-            <span class="kicker">MDSHOP OFFER</span>
+            <span class="kicker">MDHOME OFFER</span>
             <h2>საკლუბო ხარისხის ტენისი შენს სივრცეში</h2>
             <p>{{ $product->description ?? 'იდეალურია ოჯახისთვის, ოფისისთვის, სასტუმროსთვის ან გასართობი ზონისთვის. მაგიდა მარტივად იკეცება და გადაადგილდება.' }}</p>
 
