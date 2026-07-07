@@ -41,7 +41,7 @@ a{text-decoration:none;color:inherit}
 }
 .logo{font-size:25px;font-weight:950;letter-spacing:-.05em}
 .navlinks{display:flex;gap:32px;color:rgba(255,255,255,.72);font-size:14px;font-weight:750}
-.navicons{display:flex;gap:12px;align-items:center}
+.navicons{display:flex;gap:8px;align-items:center}
 .iconbtn{
     width:38px;height:38px;
     border-radius:50%;
@@ -206,21 +206,73 @@ h1{
 .actions{
     display:grid;
     grid-template-columns:1fr 1fr;
-    gap:12px;
-    margin-top:12px;
+    gap:14px;
+    margin-top:16px;
 }
 .btn{
-    height:56px;
-    border-radius:18px;
+    height:64px;
+    border-radius:22px;
     display:flex;
     align-items:center;
     justify-content:center;
-    gap:9px;
+    gap:10px;
     font-weight:950;
-    border:1px solid rgba(255,255,255,.13);
+    font-size:17px;
+    letter-spacing:-.02em;
+    cursor:pointer;
+    border:0;
+    outline:0;
+    -webkit-tap-highlight-color:transparent;
+    user-select:none;
+    transition:transform .2s cubic-bezier(.22,1,.36,1), box-shadow .2s ease, background .2s ease, border-color .2s ease;
 }
-.buy{background:#12e8f2;color:#001013;box-shadow:0 14px 40px rgba(18,232,242,.22)}
-.install{background:rgba(255,255,255,.045)}
+.btn .btn-icon{
+    width:22px;
+    height:22px;
+    flex:none;
+    stroke:currentColor;
+}
+.btn span{
+    display:flex;
+    align-items:center;
+}
+.btn:active{
+    transform:scale(.975) translateY(1px);
+}
+.buy{
+    background:linear-gradient(135deg,#25f5ff 0%,#14e5ef 48%,#08b7c2 100%);
+    color:#001417;
+    box-shadow:
+        0 18px 42px rgba(18,232,242,.30),
+        0 4px 14px rgba(18,232,242,.22),
+        inset 0 1px 0 rgba(255,255,255,.55);
+}
+.buy:hover{
+    transform:translateY(-2px);
+    box-shadow:
+        0 24px 52px rgba(18,232,242,.38),
+        0 5px 16px rgba(18,232,242,.28),
+        inset 0 1px 0 rgba(255,255,255,.65);
+}
+.install{
+    background:linear-gradient(145deg,rgba(38,44,50,.96),rgba(15,18,22,.96));
+    color:#f7fcff;
+    border:1px solid rgba(255,255,255,.16);
+    box-shadow:
+        0 16px 34px rgba(0,0,0,.38),
+        inset 0 1px 0 rgba(255,255,255,.09);
+}
+.install .btn-icon{
+    color:#22f6ff;
+}
+.install:hover{
+    transform:translateY(-2px);
+    border-color:rgba(34,246,255,.46);
+    box-shadow:
+        0 22px 48px rgba(0,0,0,.46),
+        0 0 20px rgba(34,246,255,.13),
+        inset 0 1px 0 rgba(255,255,255,.12);
+}
 .benefits{
     display:grid;
     grid-template-columns:repeat(3,1fr);
@@ -338,7 +390,7 @@ h1{
 .cta h2{margin:0 0 7px;font-size:25px}
 .cta p{margin:0;color:rgba(255,255,255,.62)}
 .phone{
-    height:62px;
+    height:54px;
     border-radius:20px;
     background:#12e8f2;
     color:#001013;
@@ -369,8 +421,22 @@ h1{
     justify-content:center;
     font-weight:950;
 }
-.mobilebar .m-buy{background:#12e8f2;color:#001013}
-.mobilebar .m-install{background:rgba(255,255,255,.08)}
+.mobilebar .m-buy{
+    background:linear-gradient(135deg,#26f4ff 0%,#14dce7 100%);
+    color:#001417;
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:
+        0 10px 26px rgba(18,232,242,.28),
+        inset 0 1px 0 rgba(255,255,255,.45);
+}
+.mobilebar .m-install{
+    background:linear-gradient(180deg,#23272d 0%,#181b20 100%);
+    color:#ffffff;
+    border:1px solid rgba(34,246,255,.28);
+    box-shadow:
+        0 10px 24px rgba(0,0,0,.35),
+        inset 0 1px 0 rgba(255,255,255,.06);
+}
 @media(max-width:980px){
     .navlinks{display:none}
     .hero{grid-template-columns:1fr;padding:28px 0 26px;min-height:auto}
@@ -390,7 +456,8 @@ h1{
     .navicons .iconbtn:nth-child(1),
     .navicons .iconbtn:nth-child(2){display:none}
     .mainpic,.mainpic img{min-height:330px}
-    .pic-badges{grid-template-columns:1fr;left:14px;right:14px;bottom:14px}
+    .pic-badges{grid-template-columns:1fr;left:16px;
+    right:16px;bottom:14px}
     h1{font-size:39px}
     .desc{font-size:15px}
     .metrics{grid-template-columns:repeat(2,1fr)}
@@ -584,15 +651,24 @@ h1{
     cursor:pointer;
     transition:.2s ease;
 }
-.bank-card i{
+.bank-logo{
     width:34px;
     height:34px;
     border-radius:12px;
-    display:grid;
-    place-items:center;
-    font-style:normal;
-    font-weight:950;
+    display:block;
+    object-fit:cover;
+    background:#fff;
 }
+.bank-logo.contain{
+    object-fit:contain;
+    padding:3px;
+    box-sizing:border-box;
+}
+.bank-radio-combo{grid-column:1 / -1}
+.bank-card.bank-combo{flex-direction:row;align-items:center;gap:12px;min-height:auto;padding:12px 16px}
+.bank-combo-logos{display:flex;gap:6px;flex-shrink:0}
+.bank-card.bank-combo .bank-logo{width:30px;height:30px}
+.bank-combo-text{display:flex;flex-direction:column;gap:2px}
 .bank-card span{font-size:13px;font-weight:900}
 .bank-card small{color:rgba(255,255,255,.48);font-size:11px}
 .bank-radio input:checked + .bank-card{
@@ -600,9 +676,6 @@ h1{
     background:rgba(18,232,242,.10);
     box-shadow:0 0 0 4px rgba(18,232,242,.08);
 }
-.bank-tbc i{background:#0077ff}
-.bank-bog i{background:#ff6e24}
-.bank-credo i{background:#22c55e;color:#03120a}
 .order-submit{
     margin-top:4px;
     border:0;
@@ -635,6 +708,231 @@ h1{
     .order-box h3{font-size:24px}
     .order-row{grid-template-columns:1fr}
     .bank-cards{grid-template-columns:1fr}
+}
+
+
+.mobilebar svg,
+.mobilebar .m-action-icon,
+.mobilebar .btn-icon{
+    width:20px !important;
+    height:20px !important;
+    min-width:20px !important;
+    max-width:20px !important;
+    min-height:20px !important;
+    max-height:20px !important;
+    flex:0 0 20px !important;
+    display:block !important;
+}
+.mobilebar button{
+    flex-direction:row !important;
+}
+
+
+/* FINAL MOBILE STICKY BAR FIX */
+@media(max-width:560px){
+    .mobilebar{
+        display:grid !important;
+        left:16px !important;
+        right:16px !important;
+        bottom:calc(14px + env(safe-area-inset-bottom)) !important;
+        grid-template-columns:1fr 1fr !important;
+        gap:10px !important;
+        padding:8px !important;
+        border-radius:24px !important;
+        background:rgba(10,12,16,.88) !important;
+    }
+
+    .mobilebar button{
+        height:54px !important;
+        min-height:54px !important;
+        border-radius:18px !important;
+        display:flex !important;
+        flex-direction:row !important;
+        align-items:center !important;
+        justify-content:center !important;
+        gap:9px !important;
+        padding:0 14px !important;
+        font-size:15.5px !important;
+        font-weight:900 !important;
+        line-height:1 !important;
+        text-align:center !important;
+    }
+
+    .mobilebar svg,
+    .mobilebar .m-action-icon,
+    .mobilebar .btn-icon{
+        width:19px !important;
+        height:19px !important;
+        min-width:19px !important;
+        max-width:19px !important;
+        min-height:19px !important;
+        max-height:19px !important;
+        flex:0 0 19px !important;
+        display:block !important;
+        position:static !important;
+        margin:0 !important;
+    }
+
+    .mobilebar button span{
+        display:block !important;
+        font-size:15.5px !important;
+        font-weight:900 !important;
+        line-height:1 !important;
+        margin:0 !important;
+        padding:0 !important;
+    }
+
+    .mobilebar .m-buy{
+        background:linear-gradient(135deg,#25f4ff 0%,#13dce7 100%) !important;
+        color:#001417 !important;
+        border:0 !important;
+        box-shadow:0 12px 28px rgba(18,232,242,.28) !important;
+    }
+
+    .mobilebar .m-install{
+        background:linear-gradient(180deg,#24282e 0%,#15191e 100%) !important;
+        color:#fff !important;
+        border:1px solid rgba(34,246,255,.35) !important;
+        box-shadow:0 12px 28px rgba(0,0,0,.38) !important;
+    }
+}
+
+
+/* MOBILE ORDER MODAL COMPACT + NO HORIZONTAL OVERFLOW */
+@media(max-width:640px){
+    html,body{
+        overflow-x:hidden !important;
+        max-width:100% !important;
+    }
+
+    .order-modal{
+        width:100vw !important;
+        max-width:100vw !important;
+        overflow-x:hidden !important;
+        padding:12px !important;
+        box-sizing:border-box !important;
+        align-items:flex-start !important;
+        overscroll-behavior:contain !important;
+    }
+
+    .order-modal.active{
+        overflow-y:auto !important;
+        -webkit-overflow-scrolling:touch !important;
+    }
+
+    .order-box{
+        width:100% !important;
+        max-width:100% !important;
+        margin:10px auto calc(90px + env(safe-area-inset-bottom)) !important;
+        padding:18px 16px 16px !important;
+        border-radius:24px !important;
+        box-sizing:border-box !important;
+        overflow-x:hidden !important;
+    }
+
+    .order-box:before{
+        width:150px !important;
+        height:150px !important;
+        right:-55px !important;
+        top:-60px !important;
+    }
+
+    .order-close{
+        width:38px !important;
+        height:38px !important;
+        right:12px !important;
+        top:12px !important;
+        font-size:22px !important;
+    }
+
+    .order-box h3{
+        font-size:24px !important;
+        line-height:1.08 !important;
+        margin:0 44px 6px 0 !important;
+    }
+
+    .order-box p{
+        font-size:14px !important;
+        line-height:1.42 !important;
+        margin:0 0 14px !important;
+    }
+
+    .order-form{
+        gap:10px !important;
+        width:100% !important;
+        max-width:100% !important;
+        overflow-x:hidden !important;
+    }
+
+    .order-row{
+        grid-template-columns:1fr !important;
+        gap:10px !important;
+        width:100% !important;
+        max-width:100% !important;
+    }
+
+    .order-form input,
+    .order-form select,
+    .order-form textarea{
+        width:100% !important;
+        max-width:100% !important;
+        box-sizing:border-box !important;
+        border-radius:15px !important;
+        padding:13px 14px !important;
+        font-size:16px !important;
+        transform:none !important;
+    }
+
+    .order-form input:focus,
+    .order-form select:focus,
+    .order-form textarea:focus{
+        transform:none !important;
+        box-shadow:0 0 0 3px rgba(18,232,242,.10) !important;
+    }
+
+    .bank-choice-title{
+        margin:2px 0 -2px !important;
+    }
+
+    .bank-cards{
+        grid-template-columns:1fr !important;
+        gap:8px !important;
+        width:100% !important;
+        max-width:100% !important;
+    }
+
+    .bank-card{
+        min-height:auto !important;
+        padding:11px 13px !important;
+        border-radius:16px !important;
+        gap:5px !important;
+    }
+
+    .bank-card.bank-combo{
+        padding:11px 13px !important;
+    }
+
+    .bank-logo{
+        width:30px !important;
+        height:30px !important;
+        border-radius:10px !important;
+    }
+
+    .order-form textarea{
+        min-height:72px !important;
+        resize:none !important;
+    }
+
+    .order-submit{
+        padding:14px !important;
+        border-radius:16px !important;
+        margin-top:2px !important;
+    }
+
+    .order-secure{
+        font-size:11px !important;
+        line-height:1.35 !important;
+    }
 }
 
 </style>
@@ -760,8 +1058,21 @@ h1{
             </div>
 
             <div class="actions">
-                <button class="btn buy js-order-open" type="button" data-type="order">🛒 ყიდვა</button>
-                <button class="btn install js-order-open" type="button" data-type="installment">💳 განვადებით ყიდვა</button>
+                <button class="btn buy js-order-open" type="button" data-type="order">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                        <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H7"></path>
+                    </svg>
+                    <span>ყიდვა</span>
+                </button>
+                <button class="btn install js-order-open" type="button" data-type="installment">
+                    <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+                        <path d="M2 10h20"></path>
+                    </svg>
+                    <span>განვადებით ყიდვა</span>
+                </button>
             </div>
         </div>
     </div>
@@ -914,31 +1225,45 @@ h1{
 
             <input type="text" name="delivery_address" placeholder="მიწოდების მისამართი">
 
-            <div class="bank-choice-title">აირჩიეთ ბანკი / გადახდის მეთოდი</div>
+            <div class="bank-choice-title" id="bankChoiceTitle">გადახდის მეთოდი</div>
 
-            <div class="bank-cards">
-                <label class="bank-radio">
-                    <input type="radio" name="bank" value="TBC">
-                    <span class="bank-card bank-tbc">
-                        <i>T</i>
-                        <span>TBC</span>
-                        <small>გადახდა / განვადება</small>
+            <div class="bank-cards" id="bankCards">
+                <label class="bank-radio bank-radio-combo" id="bankTbcOption">
+                    <input type="radio" name="bank" value="TBC" id="bankTBC" checked>
+                    <span class="bank-card bank-combo">
+                        <span class="bank-combo-logos">
+                            <img class="bank-logo contain" src="{{ asset('images/banks/tbc.jpg') }}" alt="TBC">
+                            <img class="bank-logo" src="{{ asset('images/banks/bog.png') }}" alt="BOG">
+                        </span>
+                        <span class="bank-combo-text">
+                            <span>ბარათით გადახდა</span>
+                            <small>დაცული გადახდა</small>
+                        </span>
                     </span>
                 </label>
 
-                <label class="bank-radio">
-                    <input type="radio" name="bank" value="BOG">
+                <label class="bank-radio" id="bankTbcInstallmentOption" style="display:none">
+                    <input type="radio" name="bank" value="TBC" id="bankTbcInstallment">
+                    <span class="bank-card bank-tbc">
+                        <img class="bank-logo contain" src="{{ asset('images/banks/tbc.jpg') }}" alt="TBC">
+                        <span>TBC</span>
+                        <small>განვადება</small>
+                    </span>
+                </label>
+
+                <label class="bank-radio" id="bankBogOption" style="display:none">
+                    <input type="radio" name="bank" value="BOG" id="bankBOG">
                     <span class="bank-card bank-bog">
-                        <i>B</i>
+                        <img class="bank-logo" src="{{ asset('images/banks/bog.png') }}" alt="BOG">
                         <span>BOG</span>
                         <small>საქართველოს ბანკი</small>
                     </span>
                 </label>
 
-                <label class="bank-radio">
-                    <input type="radio" name="bank" value="Credo">
+                <label class="bank-radio" id="bankCredoOption" style="display:none">
+                    <input type="radio" name="bank" value="Credo" id="bankCredo">
                     <span class="bank-card bank-credo">
-                        <i>C</i>
+                        <img class="bank-logo contain" src="{{ asset('images/banks/credo.jpg') }}" alt="Credo">
                         <span>Credo</span>
                         <small>განვადება</small>
                     </span>
@@ -962,8 +1287,21 @@ h1{
 </div>
 
 <div class="mobilebar">
-    <button class="m-buy js-order-open" type="button" data-type="order">ყიდვა</button>
-    <button class="m-install js-order-open" type="button" data-type="installment">განვადება</button>
+    <button class="m-action m-buy js-order-open" type="button" data-type="order">
+        <svg class="m-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="20" r="1"></circle>
+            <circle cx="18" cy="20" r="1"></circle>
+            <path d="M3 4h2l2.2 10.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 7H7"></path>
+        </svg>
+        <span>ყიდვა</span>
+    </button>
+    <button class="m-action m-install js-order-open" type="button" data-type="installment">
+        <svg class="m-action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="5" width="20" height="14" rx="2.5"></rect>
+            <path d="M2 10h20"></path>
+        </svg>
+        <span>განვადება</span>
+    </button>
 </div>
 
 </div>
@@ -997,6 +1335,15 @@ h1{
     const title = document.getElementById('orderTitle');
     const monthsField = document.getElementById('monthsField');
     const subtitle = document.getElementById('orderSubtitle');
+    const bankChoiceTitle = document.getElementById('bankChoiceTitle');
+    const bankTbcOption = document.getElementById('bankTbcOption');
+    const bankTbcInstallmentOption = document.getElementById('bankTbcInstallmentOption');
+    const bankBogOption = document.getElementById('bankBogOption');
+    const bankCredoOption = document.getElementById('bankCredoOption');
+    const bankTBC = document.getElementById('bankTBC');
+    const bankTbcInstallment = document.getElementById('bankTbcInstallment');
+    const bankBOG = document.getElementById('bankBOG');
+    const bankCredo = document.getElementById('bankCredo');
 
     document.querySelectorAll('.js-order-open').forEach(btn => {
         btn.addEventListener('click', function(){
@@ -1007,6 +1354,15 @@ h1{
                 title.textContent = 'განვადების მოთხოვნა';
                 if (subtitle) subtitle.textContent = 'აირჩიეთ ბანკი და თვეები — განაცხადი შეინახება MDADMIN-ში.';
                 if (monthsField) monthsField.style.display = 'block';
+
+                if (bankChoiceTitle) bankChoiceTitle.style.display = 'block';
+                if (bankTbcOption) bankTbcOption.style.display = 'none';
+                if (bankTbcInstallmentOption) bankTbcInstallmentOption.style.display = '';
+                if (bankBogOption) bankBogOption.style.display = '';
+                if (bankCredoOption) bankCredoOption.style.display = '';
+                if (bankTBC) bankTBC.checked = false;
+                if (bankTbcInstallment) bankTbcInstallment.checked = false;
+                if (bankBOG) bankBOG.checked = true;
             } else {
                 title.textContent = 'შეკვეთის გაფორმება';
                 if (subtitle) subtitle.textContent = 'შეავსეთ მონაცემები და გააგრძელეთ გადახდაზე.';
@@ -1014,6 +1370,16 @@ h1{
                     monthsField.style.display = 'none';
                     monthsField.value = '';
                 }
+
+                if (bankChoiceTitle) bankChoiceTitle.style.display = 'block';
+                if (bankTbcOption) bankTbcOption.style.display = '';
+                if (bankTbcInstallmentOption) bankTbcInstallmentOption.style.display = 'none';
+                if (bankBogOption) bankBogOption.style.display = 'none';
+                if (bankCredoOption) bankCredoOption.style.display = 'none';
+                if (bankTbcInstallment) bankTbcInstallment.checked = false;
+                if (bankTBC) bankTBC.checked = true;
+                if (bankBOG) bankBOG.checked = false;
+                if (bankCredo) bankCredo.checked = false;
             }
 
             modal.classList.add('active');
@@ -1035,3 +1401,4 @@ h1{
 @include('partials.auto-translate')
 </body>
 </html>
+
