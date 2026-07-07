@@ -11,6 +11,11 @@ class Order extends Model
     public const STATUS_APPROVED = 'approved';
     public const STATUS_REJECTED = 'rejected';
 
+    public const PAYMENT_STATUS_PENDING = 'pending';
+    public const PAYMENT_STATUS_APPROVED = 'approved';
+    public const PAYMENT_STATUS_DECLINED = 'declined';
+    public const PAYMENT_STATUS_ERROR = 'error';
+
     protected $fillable = [
         'product_id',
         'landing_page_id',
@@ -31,6 +36,20 @@ class Order extends Model
         'called_at',
         'approved_at',
         'rejected_at',
+        'amount',
+        'currency',
+        'flitt_order_id',
+        'flitt_payment_id',
+        'bog_order_id',
+        'credo_order_code',
+        'tbc_session_id',
+        'payment_status',
+        'paid_at',
+    ];
+
+    protected $casts = [
+        'amount' => 'decimal:2',
+        'paid_at' => 'datetime',
     ];
 
     public static function statuses(): array

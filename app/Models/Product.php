@@ -52,4 +52,32 @@ class Product extends Model
 
         return $translated !== null && $translated !== '' ? $translated : $this->name;
     }
+
+    /**
+     * Parses a display price string like "2,999₾" into a numeric GEL amount.
+     * Returns null for non-numeric prices (e.g. "ფასი შეთანხმებით"), meaning
+     * the product isn't payable online.
+     */
+    public static function parsePriceString(?string $price): ?float
+    {
+        if ($price === null || $price === '') {
+            return null;
+        }
+
+        $clean = preg_replace('/[^\d.,]/u', '', $price);
+        $clean = str_replace(',', '', $clean);
+
+        if ($clean === '' || !is_numeric($clean)) {
+            return null;
+        }
+
+        $amount = (float) $clean;
+
+        return $amount > 0 ? $amount : null;
+    }
+
+    public function getNumericPriceAttribute(): ?float
+    {
+        return static::parsePriceString($this->price);
+    }
 }

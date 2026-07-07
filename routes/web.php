@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\OrderController;
+use App\Http\Controllers\PaymentController;
 
 
 use App\Http\Controllers\Admin\MdAdminController;
@@ -17,6 +18,13 @@ use App\Http\Controllers\Admin\AdminFeaturedProductController;
 use App\Http\Controllers\Admin\AdminOtherCategoryController;
 
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+
+Route::post('/payment/callback', [PaymentController::class, 'callback'])->name('payment.callback');
+Route::get('/payment/return/{flittOrderId}', [PaymentController::class, 'return'])->name('payment.return');
+
+Route::post('/payment/bog-callback', [PaymentController::class, 'bogCallback'])->name('payment.bog.callback');
+Route::get('/payment/bog/success', [PaymentController::class, 'bogSuccess'])->name('payment.bog.success');
+Route::get('/payment/bog/fail', [PaymentController::class, 'bogFail'])->name('payment.bog.fail');
 
 Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
     Route::get('/login', [AuthController::class, 'login'])->name('login');
@@ -46,6 +54,10 @@ Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
         Route::get('/orders/{order}/edit', [AdminOrderController::class, 'edit'])->name('orders.edit');
         Route::put('/orders/{order}', [AdminOrderController::class, 'update'])->name('orders.update');
         Route::delete('/orders/{order}', [AdminOrderController::class, 'destroy'])->name('orders.destroy');
+        Route::post('/orders/{order}/check-credo-status', [AdminOrderController::class, 'checkCredoStatus'])->name('orders.check-credo-status');
+        Route::post('/orders/{order}/check-tbc-status', [AdminOrderController::class, 'checkTbcStatus'])->name('orders.check-tbc-status');
+        Route::post('/orders/{order}/confirm-tbc-installment', [AdminOrderController::class, 'confirmTbcInstallment'])->name('orders.confirm-tbc-installment');
+        Route::post('/orders/{order}/cancel-tbc-installment', [AdminOrderController::class, 'cancelTbcInstallment'])->name('orders.cancel-tbc-installment');
 
         Route::get('/products', [AdminProductController::class, 'index'])->name('products.index');
         Route::get('/products/create', [AdminProductController::class, 'create'])->name('products.create');
@@ -272,5 +284,4 @@ Route::get('/product/{slug}', function ($slug) {
         'product' => $products[$slug],
     ]);
 })->name('product.show');
-
 

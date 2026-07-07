@@ -20,6 +20,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'mdadmin.auth' => MdAdminAuth::class,
         ]);
+
+        $middleware->validateCsrfTokens(except: [
+            'payment/callback',
+            'payment/bog-callback',
+        ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

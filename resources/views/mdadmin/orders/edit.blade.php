@@ -9,6 +9,13 @@
     <a class="btn-back" href="{{ route('mdadmin.orders.index') }}">← Back</a>
 </div>
 
+@if(session('success'))
+    <div style="background:#064e3b;color:#d1fae5;padding:14px 18px;border-radius:14px;margin-bottom:18px">{{ session('success') }}</div>
+@endif
+@if(session('error'))
+    <div style="background:#4a1010;color:#fecaca;padding:14px 18px;border-radius:14px;margin-bottom:18px">{{ session('error') }}</div>
+@endif
+
 <div class="order-grid">
     <div class="panel">
         <h2>Lead Info</h2>
@@ -21,7 +28,34 @@
         <div class="info-row"><span>Source</span><strong>{{ $order->source }}</strong></div>
         <div class="info-row"><span>Bank</span><strong>{{ $order->bank ?: '—' }}</strong></div>
         <div class="info-row"><span>Months</span><strong>{{ $order->months ?: '—' }}</strong></div>
+        <div class="info-row"><span>Amount</span><strong>{{ $order->amount ? $order->amount.' '.$order->currency : '—' }}</strong></div>
+        <div class="info-row"><span>Payment method</span><strong>{{ $order->payment_method ?: '—' }}</strong></div>
+        <div class="info-row"><span>Payment status</span><strong>{{ $order->payment_status ?: '—' }}</strong></div>
         <div class="info-row"><span>Created</span><strong>{{ $order->created_at->format('d.m.Y H:i') }}</strong></div>
+
+        @if($order->credo_order_code)
+            <form method="POST" action="{{ route('mdadmin.orders.check-credo-status', $order) }}" style="margin-top:16px">
+                @csrf
+                <button type="submit" style="width:100%;border:0;background:#059669;color:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer">Check Credo Status</button>
+            </form>
+        @endif
+
+        @if($order->tbc_session_id)
+            <form method="POST" action="{{ route('mdadmin.orders.check-tbc-status', $order) }}" style="margin-top:16px">
+                @csrf
+                <button type="submit" style="width:100%;border:0;background:#059669;color:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer">Check TBC Status</button>
+            </form>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+                <form method="POST" action="{{ route('mdadmin.orders.confirm-tbc-installment', $order) }}">
+                    @csrf
+                    <button type="submit" style="width:100%;border:0;background:#2563eb;color:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer">Confirm</button>
+                </form>
+                <form method="POST" action="{{ route('mdadmin.orders.cancel-tbc-installment', $order) }}">
+                    @csrf
+                    <button type="submit" style="width:100%;border:0;background:#b91c1c;color:#fff;border-radius:14px;padding:12px;font-weight:800;cursor:pointer">Cancel</button>
+                </form>
+            </div>
+        @endif
 
         @if($order->comment)
             <div class="comment-box">
