@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\LandingLeadController;
 
 
 use App\Http\Controllers\Admin\MdAdminController;
@@ -11,13 +12,16 @@ use App\Http\Controllers\Admin\AdminReviewController;
 use App\Http\Controllers\Admin\AdminStoryController;
 use App\Http\Controllers\Admin\AdminNewsController;
 use App\Http\Controllers\Admin\AdminLandingController;
+use App\Http\Controllers\Admin\AdminLandingLeadController;
 use App\Http\Controllers\Admin\AdminOrderController;
 use App\Http\Controllers\Admin\AdminHomepageSlideController;
 use App\Http\Controllers\Admin\AdminPopularCategoryController;
 use App\Http\Controllers\Admin\AdminFeaturedProductController;
 use App\Http\Controllers\Admin\AdminOtherCategoryController;
+use App\Http\Controllers\Admin\AdminInstallmentSettingsController;
 
 Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
+Route::post('/landing-leads', [LandingLeadController::class, 'store'])->name('landing-leads.store');
 
 Route::post('/payment/callback', [PaymentController::class, 'callback'])->name('payment.callback');
 Route::get('/payment/return/{flittOrderId}', [PaymentController::class, 'return'])->name('payment.return');
@@ -87,6 +91,13 @@ Route::prefix('mdadmin')->name('mdadmin.')->group(function () {
         Route::get('/landings/{landing}/edit', [AdminLandingController::class, 'edit'])->name('landings.edit');
         Route::put('/landings/{landing}', [AdminLandingController::class, 'update'])->name('landings.update');
         Route::delete('/landings/{landing}', [AdminLandingController::class, 'destroy'])->name('landings.destroy');
+
+        Route::get('/landing-leads', [AdminLandingLeadController::class, 'index'])->name('landing-leads.index');
+        Route::put('/landing-leads/{landingLead}', [AdminLandingLeadController::class, 'update'])->name('landing-leads.update');
+        Route::delete('/landing-leads/{landingLead}', [AdminLandingLeadController::class, 'destroy'])->name('landing-leads.destroy');
+
+        Route::get('/installment-settings', [AdminInstallmentSettingsController::class, 'edit'])->name('installment-settings.edit');
+        Route::put('/installment-settings', [AdminInstallmentSettingsController::class, 'update'])->name('installment-settings.update');
 
         Route::get('/reviews', [AdminReviewController::class, 'index'])->name('reviews.index');
         Route::get('/reviews/create', [AdminReviewController::class, 'create'])->name('reviews.create');

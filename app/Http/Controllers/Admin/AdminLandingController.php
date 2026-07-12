@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\LandingPage;
 use App\Models\Product;
+use App\Models\Review;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -22,6 +23,7 @@ class AdminLandingController extends Controller
         return view('mdadmin.landings.form', [
             'item' => new LandingPage(),
             'products' => Product::where('is_active', 1)->latest('id')->get(),
+            'reviews' => Review::where('is_active', 1)->orderBy('sort_order')->orderByDesc('id')->get(),
             'mode' => 'create',
         ]);
     }
@@ -44,6 +46,7 @@ class AdminLandingController extends Controller
         return view('mdadmin.landings.form', [
             'item' => $landing,
             'products' => Product::where('is_active', 1)->latest('id')->get(),
+            'reviews' => Review::where('is_active', 1)->orderBy('sort_order')->orderByDesc('id')->get(),
             'mode' => 'edit',
         ]);
     }
@@ -92,6 +95,15 @@ class AdminLandingController extends Controller
             'badge_3' => ['nullable', 'string', 'max:255'],
             'cta_text' => ['nullable', 'string', 'max:255'],
             'sort_order' => ['nullable', 'integer'],
+            'lead_form_title' => ['nullable', 'string', 'max:255'],
+            'lead_form_description' => ['nullable', 'string', 'max:1000'],
+            'lead_form_button_text' => ['nullable', 'string', 'max:255'],
+            'lead_form_success_text' => ['nullable', 'string', 'max:500'],
+            'reviews_title' => ['nullable', 'string', 'max:255'],
+            'reviews_count' => ['nullable', 'integer', 'min:1', 'max:12'],
+            'reviews_source' => ['nullable', 'in:auto,manual'],
+            'reviews_manual_ids' => ['nullable', 'array'],
+            'reviews_manual_ids.*' => ['integer', 'exists:reviews,id'],
         ]);
 
         $slug = $request->slug ?: Str::slug($request->title);
@@ -123,6 +135,18 @@ class AdminLandingController extends Controller
             'cta_text' => $request->cta_text ?: 'შეკვეთა',
             'is_active' => $request->boolean('is_active'),
             'sort_order' => $request->sort_order ?: 0,
+            'lead_form_enabled' => $request->boolean('lead_form_enabled'),
+            'lead_form_title' => $request->lead_form_title,
+            'lead_form_description' => $request->lead_form_description,
+            'lead_form_button_text' => $request->lead_form_button_text,
+            'lead_form_success_text' => $request->lead_form_success_text,
+            'reviews_enabled' => $request->boolean('reviews_enabled'),
+            'reviews_title' => $request->reviews_title,
+            'reviews_count' => $request->reviews_count ?: 6,
+            'reviews_source' => $request->reviews_source === 'manual' ? 'manual' : 'auto',
+            'reviews_manual_ids' => $request->reviews_source === 'manual'
+                ? array_values(array_map('intval', $request->input('reviews_manual_ids', [])))
+                : [],
         ];
     }
 }

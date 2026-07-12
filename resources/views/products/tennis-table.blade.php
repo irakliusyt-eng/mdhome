@@ -316,6 +316,11 @@ h1{
     width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.14);
     background:rgba(0,0,0,.25);color:#fff;padding:0 12px;font-weight:900;
 }
+.installment-mini-field select{color-scheme:dark}
+.installment-mini-field select option{background:#141414;color:#fff}
+.installment-mini-field select option:hover,
+.installment-mini-field select option:focus,
+.installment-mini-field select option:checked{background:#ff1744;color:#fff}
 .installment-mini-result small{display:block;color:rgba(255,255,255,.55);font-size:12px;font-weight:900}
 .installment-mini-result strong{font-size:20px;color:#ff5f78}
 .installment-mini-note{margin-top:12px;color:rgba(255,255,255,.55);font-size:12px;line-height:1.5}

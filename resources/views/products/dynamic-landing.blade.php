@@ -144,7 +144,6 @@ h1{font-size:clamp(42px,5vw,78px);line-height:.9;letter-spacing:-4px;margin:18px
                 <div>
                     <h2>რატომ ეს პროდუქტი?</h2>
                 </div>
-                <p>ეს სექცია ავტომატურად იქმნება Landing Builder-იდან შევსებული ინფორმაციით.</p>
             </div>
 
             <div class="features">

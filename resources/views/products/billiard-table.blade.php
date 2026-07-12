@@ -68,6 +68,11 @@ h1{margin:0 0 14px;font-size:clamp(38px,4.5vw,62px);line-height:.98;letter-spaci
 .installment-mini-title{font-weight:950;margin-bottom:14px}.installment-mini-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
 .installment-mini-field label{display:block;color:rgba(255,255,255,.55);font-size:12px;font-weight:900;margin-bottom:7px}
 .installment-mini-field input,.installment-mini-field select{width:100%;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(0,0,0,.25);color:#fff;padding:0 12px;font-weight:900}
+.installment-mini-field select{color-scheme:dark}
+.installment-mini-field select option{background:#141414;color:#fff}
+.installment-mini-field select option:hover,
+.installment-mini-field select option:focus,
+.installment-mini-field select option:checked{background:#ff1744;color:#fff}
 .installment-mini-result small{display:block;color:rgba(255,255,255,.55);font-size:12px;font-weight:900}.installment-mini-result strong{font-size:20px;color:#ff5f78}
 .installment-mini-note{margin-top:12px;color:rgba(255,255,255,.55);font-size:12px;line-height:1.5}
 .reviews,.related{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}

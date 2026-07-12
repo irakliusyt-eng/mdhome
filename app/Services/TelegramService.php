@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Models\LandingLead;
 use App\Models\Order;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
@@ -37,6 +38,31 @@ class TelegramService
             . "──────────────\n"
             . "✏️ Open Lead:\n"
             . $adminUrl;
+
+        try {
+            Http::timeout(8)->post("https://api.telegram.org/bot{$token}/sendMessage", [
+                'chat_id' => $chatId,
+                'text' => $message,
+                'disable_web_page_preview' => true,
+            ]);
+        } catch (\Throwable $e) {
+            Log::error('Telegram notification failed: ' . $e->getMessage());
+        }
+    }
+
+    public function sendNewLandingLeadNotification(LandingLead $lead): void
+    {
+        $token = env('TELEGRAM_LANDING_BOT_TOKEN');
+        $chatId = env('TELEGRAM_LANDING_CHAT_ID');
+
+        if (!$token || !$chatId) {
+            Log::warning('Telegram notification skipped: token or chat_id missing.');
+            return;
+        }
+
+        $message = "📥 ახალი მოთხოვნა\n\n"
+            . "👤 სახელი: " . ($lead->name ?: '-') . "\n"
+            . "📞 ტელეფონი: " . ($lead->phone ?: '-');
 
         try {
             Http::timeout(8)->post("https://api.telegram.org/bot{$token}/sendMessage", [

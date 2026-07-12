@@ -474,73 +474,6 @@ h1{
     .mobilebar{display:grid}
 }
 
-.installment-mini{
-    margin-top:14px;
-    padding:14px;
-    border-radius:18px;
-    background:rgba(255,255,255,.045);
-    border:1px solid rgba(255,255,255,.1);
-}
-.installment-mini-title{
-    font-size:13px;
-    color:rgba(255,255,255,.72);
-    font-weight:850;
-    margin-bottom:10px;
-}
-.installment-mini-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr 1fr;
-    gap:10px;
-}
-.installment-mini-field{
-    padding:10px;
-    border-radius:14px;
-    background:#101010;
-    border:1px solid #2a2a2a;
-}
-.installment-mini-field label{
-    display:block;
-    font-size:11px;
-    color:rgba(255,255,255,.5);
-    margin-bottom:5px;
-}
-.installment-mini-field input,
-.installment-mini-field select{
-    width:100%;
-    background:transparent;
-    border:0;
-    outline:0;
-    color:#fff;
-    font-weight:900;
-    font-size:14px;
-}
-.installment-mini-result{
-    padding:10px;
-    border-radius:14px;
-    background:linear-gradient(135deg,var(--red),var(--red2));
-    color:#fff;
-}
-.installment-mini-result small{
-    display:block;
-    font-size:11px;
-    opacity:.82;
-    margin-bottom:4px;
-}
-.installment-mini-result strong{
-    font-size:19px;
-    font-weight:950;
-}
-.installment-mini-note{
-    margin-top:8px;
-    font-size:11px;
-    color:rgba(255,255,255,.46);
-}
-@media(max-width:560px){
-    .installment-mini-grid{grid-template-columns:1fr}
-}
-
-
-
 .order-modal{
     position:fixed;
     inset:0;
@@ -1027,35 +960,7 @@ h1{
             </div>
 
 
-            <div class="installment-mini">
-                <div class="installment-mini-title">განვადების პატარა კალკულატორი</div>
-
-                <div class="installment-mini-grid">
-                    <div class="installment-mini-field">
-                        <label>თანხა</label>
-                        <input id="installmentAmount" type="number" value="{{ preg_replace('/[^0-9]/', '', $product['price']) ?: 2999 }}">
-                    </div>
-
-                    <div class="installment-mini-field">
-                        <label>თვე</label>
-                        <select id="installmentMonths">
-                            <option value="12">12 თვე</option>
-                            <option value="18">18 თვე</option>
-                            <option value="24" selected>24 თვე</option>
-                            <option value="36">36 თვე</option>
-                        </select>
-                    </div>
-
-                    <div class="installment-mini-result">
-                        <small>დაახლოებით</small>
-                        <strong><span id="installmentResult">0₾</span> / თვეში</strong>
-                    </div>
-                </div>
-
-                <div class="installment-mini-note">
-                    * ზუსტი პირობები დამოკიდებულია არჩეულ ბანკზე და დამტკიცებაზე.
-                </div>
-            </div>
+            @include('partials.installment-calculator', ['price' => \App\Models\Product::parsePriceString($product['price']), 'accent' => '#14e5ef', 'accentText' => '#001417'])
 
             <div class="actions">
                 <button class="btn buy js-order-open" type="button" data-type="order">
@@ -1308,27 +1213,6 @@ h1{
 
 <script>
 (function(){
-    const amount = document.getElementById('installmentAmount');
-    const months = document.getElementById('installmentMonths');
-    const result = document.getElementById('installmentResult');
-
-    if(!amount || !months || !result) return;
-
-    function calc(){
-        const a = Number(amount.value || 0);
-        const m = Number(months.value || 24);
-        result.textContent = Math.ceil(a / m) + '₾';
-    }
-
-    amount.addEventListener('input', calc);
-    months.addEventListener('change', calc);
-    calc();
-})();
-</script>
-
-
-<script>
-(function(){
     const modal = document.getElementById('orderModal');
     const close = document.getElementById('orderClose');
     const typeInput = document.getElementById('orderType');
@@ -1352,7 +1236,7 @@ h1{
 
             if (type === 'installment') {
                 title.textContent = 'განვადების მოთხოვნა';
-                if (subtitle) subtitle.textContent = 'აირჩიეთ ბანკი და თვეები — განაცხადი შეინახება MDADMIN-ში.';
+                if (subtitle) subtitle.textContent = 'აირჩიეთ ბანკი და თვეები განვადების გასაფორმებლად.';
                 if (monthsField) monthsField.style.display = 'block';
 
                 if (bankChoiceTitle) bankChoiceTitle.style.display = 'block';

@@ -721,6 +721,12 @@ cursor:pointer;
 .loan-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .loan-fields label{color:var(--text);font-weight:900}
 .loan-fields input,.loan-fields select{margin-top:8px}
+.loan-fields select{color-scheme:dark}
+.loan-fields select option{background:var(--dark2);color:var(--text)}
+.loan-fields select option:hover,
+.loan-fields select option:focus,
+.loan-fields select option:checked{background:var(--red);color:#fff}
+body.light .loan-fields select{color-scheme:light}
 .loan-result-box{
 background:linear-gradient(135deg,var(--red),var(--red2));
 color:#fff;

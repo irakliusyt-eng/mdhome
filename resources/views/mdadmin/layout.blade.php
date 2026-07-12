@@ -142,8 +142,10 @@
             <a href="{{ route('mdadmin.orders.index') }}">Orders <span>→</span></a>
             <a href="{{ route('mdadmin.news.index') }}">News <span>→</span></a>
 <a href="{{ route('mdadmin.landings.index') }}">Landings <span>→</span></a>
+            <a href="{{ route('mdadmin.landing-leads.index') }}">Landing Leads <span>→</span></a>
             <a href="{{ route('mdadmin.stories.index') }}">Stories <span>→</span></a>
             <a href="{{ route('mdadmin.reviews.index') }}">Reviews <span>→</span></a>
+            <a href="{{ route('mdadmin.installment-settings.edit') }}">Installment Calculator <span>→</span></a>
             <a href="{{ route('mdadmin.logout') }}">Logout <span>×</span></a>
         </nav>
     </aside>
